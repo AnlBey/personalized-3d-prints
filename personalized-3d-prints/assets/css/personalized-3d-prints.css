@@ -1,0 +1,65 @@
+/* 3D sahne (sol taraf) */
+.p3dp-stage-wrap { width: 100%; position: relative; }
+.p3dp-stage { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden;
+	background: radial-gradient(120% 90% at 50% 15%, #ffffff 0%, #f4f0f7 55%, #e9e3ee 100%); touch-action: none; }
+.p3dp-stage__canvas, .p3dp-stage__canvas canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; cursor: grab; }
+.p3dp-stage__canvas canvas:active { cursor: grabbing; }
+.p3dp-stage__label { position: absolute; left: 14px; bottom: 12px; background: rgba(255,255,255,.88); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: #3b2f45; pointer-events: none; }
+.p3dp-stage__label:empty { display: none; }
+.p3dp-stage__hint { position: absolute; right: 14px; top: 12px; font-size: 12px; color: #6d6275; background: rgba(255,255,255,.75); border-radius: 999px; padding: 4px 10px; transition: opacity .4s; pointer-events: none; }
+.p3dp-stage__loading { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 14px; color: #6d6275; pointer-events: none; }
+@media (min-width: 900px) { .p3dp-product .p3dp-stage-wrap { position: sticky; top: 24px; } }
+
+/* Sekmeler */
+.p3dp-tabs { display: flex; gap: 6px; margin: 0 0 16px; flex-wrap: wrap; width: 100%; }
+.p3dp-tabs a, .p3dp-tabs span { padding: 8px 14px; border-radius: 999px; border: 1px solid #d9d1df; text-decoration: none; font-size: 14px; color: inherit; }
+.p3dp-tabs .is-active { background: #1c1c1c; border-color: #1c1c1c; color: #fff; }
+
+/* Form (sağ taraf) */
+.p3dp { margin: 0 0 1.5em; display: grid; gap: 16px; width: 100%; }
+.p3dp__field > label { display: block; font-weight: 600; margin-bottom: 6px; }
+.p3dp__field input[type=text], .p3dp__field select { width: 100%; padding: 10px 12px; font-size: 17px; box-sizing: border-box; }
+.p3dp__field input[type=file] { width: 100%; }
+.p3dp__hint { display: block; opacity: .7; margin-top: 4px; font-size: 13px; }
+.p3dp__check { display: inline-flex !important; align-items: center; gap: 6px; font-weight: 400 !important; margin-right: 14px; }
+.p3dp__size { display: flex; align-items: center; gap: 10px; }
+.p3dp__size input[type=range] { flex: 1; accent-color: #7b2cbf; }
+.p3dp__size input[type=number] { width: 76px; padding: 6px; }
+.p3dp.is-source-text .p3dp__logo-field { display: none; }
+.p3dp.is-source-logo .p3dp__text-field { display: none; }
+
+/* Renk seçimi */
+.p3dp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.p3dp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px; border-radius: 999px; border: 1px solid #d9d1df; background: #fff; color: #222; font-size: 13px; cursor: pointer; line-height: 1.4; }
+.p3dp-chip i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); display: inline-block; }
+.p3dp-chip.is-active { border-color: #1c1c1c; box-shadow: 0 0 0 1px #1c1c1c; }
+.p3dp-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.p3dp-swatch { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); cursor: pointer; position: relative; box-sizing: border-box; }
+.p3dp-swatch.is-active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1c1c1c; }
+.p3dp-swatch--custom { width: auto; padding: 0 10px 0 4px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; background: conic-gradient(from 0deg, #f33, #fd3, #3d6, #3cf, #36f, #c3f, #f33); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.p3dp-swatch--custom input { width: 22px; height: 22px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: none; cursor: pointer; }
+
+.p3dp__error { color: #b32d2e; background: #fcf0f1; border-radius: 6px; padding: 8px 10px; }
+.p3dp__summary { width: 100%; border-collapse: collapse; margin: 0; }
+.p3dp__summary th, .p3dp__summary td { padding: 6px 0; border-bottom: 1px solid #eee; text-align: left; }
+.p3dp__summary td { text-align: right; }
+.p3dp__total th, .p3dp__total td { font-size: 1.2em; font-weight: 700; border-bottom: 0; }
+form.cart:has(.p3dp) { flex-wrap: wrap; }
+.single_add_to_cart_button.loading { opacity: .6; }
+
+/* Duvar saati */
+.p3dp-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.p3dp-shape { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border: 1px solid #d9d1df; border-radius: 12px; background: #fff; color: #222; cursor: pointer; font-size: 12px; line-height: 1.25; text-align: center; }
+.p3dp-shape svg { width: 38px; height: 38px; fill: #e9e3ee; stroke: #1c1c1c; stroke-width: 1.6; }
+.p3dp-shape.is-active { border-color: #1c1c1c; box-shadow: 0 0 0 1px #1c1c1c; }
+.p3dp-shape.is-active svg { fill: #1c1c1c; }
+.p3dp-editor { width: 100%; max-width: 420px; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: #2b2b2e; touch-action: none; }
+.p3dp-editor canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.p3dp-editor canvas:active { cursor: grabbing; }
+.p3dp-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 10px; max-width: 420px; }
+.p3dp-sliders label { display: flex; flex-direction: column; font-size: 13px; font-weight: 400 !important; }
+.p3dp-sliders input[type=range] { width: 100%; accent-color: #7b2cbf; }
+.p3dp-editor__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.p3dp-editor__buttons .button { padding: 6px 12px; font-size: 13px; }
+.p3dp-clock-edit[hidden] { display: none !important; }
+.p3dp-moved { margin-top: 16px; }

@@ -1,0 +1,16 @@
+{
+  "name": "personalized-3d-prints",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kişiye Özel Baskı – WooCommerce 3D print designer (build tooling for the browser bundles)",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs && sh scripts/package.sh"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0",
+    "polygon-clipping": "0.15.7",
+    "three": "0.187.0"
+  }
+}
