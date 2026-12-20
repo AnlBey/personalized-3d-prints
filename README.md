@@ -38,21 +38,69 @@ Fiyat her zaman sunucuda yeniden hesaplanır; tarayıcıdan gelen fiyata güveni
 
 Saatler piyasadaki standart kare kuvars mekanizmaya (varsayılan 56×56×16 mm, 1 kalem pil) göre tasarlanır; ölçüler ayarlardan değişir.
 
-### Ekran görüntüleri
+### Ürünler ve fonksiyonları (ekran görüntüleriyle)
 
-| Logo | Anahtarlık |
-|---|---|
-| ![Logo](docs/screenshots/2-logo.jpg) | ![Anahtarlık](docs/screenshots/3-anahtarlik.jpg) |
-| **Fotoğraflı duvar saati** | **Saat öğreten masa saati** |
-| ![Duvar saati](docs/screenshots/4-duvar-saati.jpg) | ![Saat öğreten](docs/screenshots/5-saat-ogreten.jpg) |
-| **Hayvan dostu masa saati** | **Logolu masa saati** |
-| ![Hayvan saat](docs/screenshots/6-hayvan-saat.jpg) | ![Logolu saat](docs/screenshots/7-logolu-saat.jpg) |
-| **Sepet** | **Ayarlar** |
-| ![Sepet](docs/screenshots/9-sepet.jpg) | ![Ayarlar](docs/screenshots/10-ayarlar.jpg) |
+Her ürünün sayfasında solda **3D önizleme** (kendi kendine döner; sürükleyerek çevrilir, tekerlek ya da iki parmakla yakınlaşır, zeminde santimetre ızgarası ve köşede ölçü etiketi vardır), sağda tasarım alanları, altta **canlı fiyat özeti** bulunur. Üstteki sekmelerle diğer tasarım ürünlerine geçilir.
 
-**Sipariş ekranındaki "Baskı Bilgisi" kutusu:**
+#### 🔤 Harf / İsim
+![Harf / İsim](docs/screenshots/1-harf-isim.jpg)
+- Türk alfabesinin **29 harfi** (Ç Ğ İ Ö Ş Ü dahil) ve Q W X; küçük harf yazılsa da Türkçe kurala göre büyütülür (i → İ).
+- **Harf yüksekliği** kaydırma çubuğuyla (varsayılan 2-15 cm, adım ayarlanabilir); model önizlemede canlı büyür.
+- **Renk:** paletten ya da serbest RGB; "Harfleri ayrı ayrı renklendir" ile her harfe ayrı renk.
+- **Fiyat:** harf başına, boyuta göre kademeli (ör. 2-4 cm / 5-9 cm / 10-15 cm); boşluklar ücretsiz; en fazla karakter sayısı ayarlanabilir.
+- **Siparişte:** harf / adet / renk / genişlik-yükseklik-kalınlık tablosu, **slicer ölçeği (%)** ve her harf için sipariş boyutuna **ölçeklenmiş STL**.
+
+#### ⭐ Logo
+![Logo](docs/screenshots/2-logo.jpg)
+- Müşteri **üye olmadan** JPG/PNG yükler (boyut ve en az piksel sınırı ayarlanabilir).
+- Logo tarayıcıda **arka plandan ayrılır**, renkleri bulunur (**1-4 renk**), **3D kabartmaya** çevrilir; her renk paletten/RGB'den değiştirilebilir.
+- Boyut en uzun kenara göre (varsayılan 2-25 cm), kalınlık ayarlanabilir; fiyat boyut kademesine göre.
+- **Siparişte:** orijinal logo dosyası + **her renk için ayrı STL parçası** (gerçek mm ölçüsünde, aynı konumda birleşir: çok renkli baskıya hazır).
+
+#### 🔑 Anahtarlık
+![Anahtarlık](docs/screenshots/3-anahtarlik.jpg)
+- **Logo** ya da **yazı/isim** ile; yazıda **10 yazı tipi** (Nunito, Montserrat, Poppins, Bebas Neue, Comfortaa, Baloo, Righteous, Lobster, Pacifico, Dancing Script) ve **dikey/yatay** yön.
+- Önizlemede taban plaka, delikli kulak, **metal halka ve zincir**; kabartma ve taban rengi ayrı seçilir.
+- Boy 3-8 cm; fiyat = tasarımın fiyatı (logo kademesi ya da harf başı fiyat) + **zincir ücreti**.
+
+#### 🕰️ Fotoğraflı Duvar Saati
+![Fotoğraflı duvar saati](docs/screenshots/4-duvar-saati.jpg)
+- **5 şekil:** yuvarlak, güneş (dalgalı), kare, yatay ve dikey dikdörtgen.
+- **Fotoğraf düzenleyici:** sürükleyerek kaydırma, yakınlaştırma, döndürme, 90° çevirme, parlaklık, kontrast, "kadrana sığdır" ve saat çizgileri.
+- Kadran **"3D boyama"** (HueForge tarzı) olarak 4 filamentle katman katman basılır; önizleme filament TD değerleriyle gerçekçi hesaplanır.
+- Kasa rengi ve akrep-yelkovan rengi seçilir.
+- **Siparişte:** sunucuda üretilen **ön yüz STL'si**, mekanizma yuvalı **kasa STL'si**, orijinal fotoğraf ve **filament geçiş yükseklikleri** yazan baskı notu.
+
+#### 🖼️ Fotoğraflı Masa Saati
+Duvar saatinin 15 cm'lik masa versiyonu; geriye eğimli durması için **arka ayak** (kanala geçer) ve ayak STL'si ekstra.
+
+#### 🧒 Saat Öğreten Masa Saati
+![Saat öğreten masa saati](docs/screenshots/5-saat-ogreten.jpg)
+- Renkli dilimler, saat rakamları ve **dakikalar**; 3 dilim rengi, rakam rengi, kasa rengi ve kadrana **isim**.
+- **Siparişte:** renk renk kadran parçaları, kasa ve ayak STL'leri.
+
+#### 🐻 Hayvan Dostu Masa Saati
+![Hayvan dostu masa saati](docs/screenshots/6-hayvan-saat.jpg)
+- **Ayı, kedi, baykuş, dinozor**; gövde, açık detay, koyu detay ve taban renkleri; tabana **isim** (10 yazı tipi).
+- **Siparişte:** gövde (arkadan mekanizma yuvası, tutunma çıkıntıları, kadran cebi), detay parçaları, ayrı basılan kadran, taban ve **montaj notu**.
+
+#### 🏢 Logolu Masa Saati
+![Logolu masa saati](docs/screenshots/7-logolu-saat.jpg)
+- Logo yükleme (1-3 renk) + **slogan / firma adı**; gövde ve taban rengi. Ofis ve kurumsal hediye için.
+
+Bütün saatler piyasadaki **standart kare kuvars mekanizmaya** (varsayılan 56×56×16 mm, 1 kalem pil, mil deliği ayarlanabilir) göre tasarlanır.
+
+#### 🛒 Sepet ve sipariş
+![Sepet](docs/screenshots/9-sepet.jpg)
+
+Sepette ve siparişte tasarımın özeti (yazı, boyut, renk adları ve kodları, yazı tipi, logo dosya adı) görünür. Sipariş ekranındaki **"Baskı Bilgisi"** kutusu:
 
 ![Baskı bilgisi](docs/screenshots/8-siparis-baski-bilgisi.jpg)
+
+#### ⚙️ Ayarlar (WooCommerce > Kişiye Özel Baskı)
+![Ayarlar](docs/screenshots/10-ayarlar.jpg)
+
+Ürün oluşturma düğmeleri, hazır ürün görselleri, her ürünün boyut ve fiyat kademeleri, saat/kasa/mekanizma/ayak ölçüleri, 3D boyama filamentleri (ad, renk, TD, geçiş yüksekliği), renk paleti, logo dosya sınırları, disk kotası, dosya saklama süresi, tasarım kartları sayfası ve harf STL yükleme (ZIP destekli).
 
 ### Diğer özellikler
 
@@ -65,15 +113,32 @@ Saatler piyasadaki standart kare kuvars mekanizmaya (varsayılan 56×56×16 mm, 
 - **WooCommerce HPOS** (yeni sipariş tabloları) ve blok ödeme sayfası ile uyumlu.
 - **Mobil uyumlu:** iki parmakla döndürme/yakınlaştırma.
 
-### Güvenlik
+### Güvenlik ve test sonuçları
 
-- Fiyat sunucuda hesaplanır; yüklenen modelin gerçek ölçüsü STL'den okunur ve seçilen boyutla karşılaştırılır (küçük boyut fiyatına büyük model sipariş edilemez).
-- Üyeliksiz yüklemeler: sadece gerçek JPG/PNG ve binary STL kabul edilir, dosya adları sunucuda verilir, çalıştırılabilir uzantı oluşmaz, gzip bombasına karşı açılmış boyut sınırlıdır.
-- Dosyalar mümkünse site kökünün **dışında**, değilse tahmin edilemeyen adlı bir klasörde tutulur (nginx'te `.htaccess` çalışmadığı için).
-- Kötüye kullanıma karşı: IP başına (IPv6'da /64 ağı başına) saatlik yükleme sınırı, site geneli saatlik sınır ve bekleyen dosyalar için **disk kotası**.
-- Siparişe dönüşmeyen yüklemeler 3 gün sonra silinir; istersen sipariş dosyaları için de saklama süresi verebilirsin (kişisel veri).
-- Yönetici işlemleri nonce + yetki kontrollü; indirme bağlantıları sipariş kalemine bağlı ve sadece kayıtlı dosyaları verir.
-- `tests/security-tests.py`: yerel bir test sitesine karşı 30+ saldırı senaryosu (PHP dosyası yükleme, polyglot, gzip bombası, fiyat oynama, XSS, yol aşımı, yetkisiz indirme...). **Canlı siteye karşı çalıştırmayın.**
+Eklenti herkesin mağazasına kurulacağı için baştan sona denetlendi ve saldırı senaryolarıyla test edildi. **Sonuç: 32/32 otomatik test + 4 elle yapılan test geçti.** Ayrıntılı rapor: **[docs/GUVENLIK.md](docs/GUVENLIK.md)**
+
+| Saldırı senaryosu | Sonuç |
+|---|---|
+| PHP kodunu logo diye yükleme, PNG+PHP polyglot dosya | ✅ Reddedildi, çalıştırılabilir dosya oluşmadı |
+| Gzip bombası (1 GB), sahte STL, tek seferde 45 MB | ✅ Reddedildi (0,1 sn) |
+| Fiyat oynama: 25 cm model 5 cm fiyatına, logosuz logo siparişi | ✅ Sepete eklenmedi |
+| Geçersiz boyutlar (0, -5, 26, 1e9, abc), tasarımsız `?add-to-cart`, Store API ile ekleme | ✅ Reddedildi |
+| XSS: yazı ve renk alanlarında `<script>`, `<img onerror>`, `<svg onload>` | ✅ Sepet ve siparişte çalıştırılabilir etiket yok |
+| Girişsiz / müşteri hesabıyla dosya indirme ve yönetici işlemleri | ✅ Engellendi (403) |
+| Yol aşımı: `../../wp-config.php`, iç dosyalar, başka kalemin nonce'u | ✅ Engellendi (403/404) |
+| Disk doldurma, aynı IP'den / IPv6 ağından seri yükleme | ✅ Kota (503) ve hız sınırı (429) devreye girdi |
+| URL'den sahte yönetici bildirimi, dizi parametreleri | ✅ Engellendi, 500 hatası yok |
+
+Nasıl korunuyor:
+
+- **Fiyat sunucuda hesaplanır.** Tarayıcıdan gelen fiyata güvenilmez; yüklenen modelin gerçek ölçüsü STL'den okunur ve seçilen boyutla karşılaştırılır.
+- **Sıkı dosya doğrulaması:** sadece gerçek JPG/PNG ve binary STL; dosya adlarını sunucu verir; gzip açılmış boyutu sınırlı.
+- **Özel depolama:** dosyalar mümkünse site kökünün **dışında**, değilse tahmin edilemeyen adlı klasörde; indirme sadece kayıtlı dosyaları verir.
+- **Kötüye kullanım sınırları:** IP başına (IPv6'da /64 ağı başına) ve site geneli saatlik sınır, bekleyen dosyalar için disk kotası, terk edilen yüklemeler 3 günde silinir.
+- **Yetki ve nonce:** her yönetici işleminde; indirme bağlantıları sipariş kalemine bağlı.
+- **Kişisel veri:** sipariş dosyaları için isteğe bağlı saklama süresi.
+
+Testleri kendin çalıştırmak için: [`tests/security-tests.py`](tests/security-tests.py) (**sadece yerel test sitesine karşı**, canlı mağazaya değil).
 
 ### Kurulum
 
@@ -142,9 +207,13 @@ Hata ya da öneri için [Issues](../../issues) bölümünü kullanabilirsin. Kul
 - Works with **block themes** (including the WordPress default theme) and classic themes, **block checkout**, and **HPOS**.
 - Shortcode `[kisiye_ozel_baski]` lists your published design products as cards.
 
-### Security
+### Security and test results
 
-Server-side price and size verification (the real model size is read from the STL), strict upload validation (real JPG/PNG and binary STL only, server-assigned filenames, gzip-bomb limits), private storage outside the web root when possible, per-IP (IPv6 /64) and site-wide hourly rate limits, a disk quota for pending uploads, automatic cleanup of abandoned uploads (3 days) and optional retention for order files, nonce + capability checks on every admin action, and order-item-bound download links that only serve registered files. `tests/security-tests.py` runs 30+ attack scenarios against a **local test site** (never run it against a live shop).
+**32/32 automated attack tests + 4 manual tests passed.** Full report (TR/EN): **[docs/GUVENLIK.md](docs/GUVENLIK.md)**
+
+Tested scenarios include PHP/polyglot uploads, gzip bombs, oversized uploads, price tampering (large model at small-size price), invalid sizes, adding to cart without a design (form and Store API), XSS in text and color fields, logged-out and customer-account access to downloads and admin actions, path traversal and nonce reuse on download links, disk-fill and rate-limit abuse (IPv4 and IPv6 /64), URL-injected admin notices and array parameters.
+
+Protections: server-side price and size verification (real model size read from the STL), strict upload validation (real JPG/PNG and binary STL only, server-assigned filenames, gzip limits), private storage outside the web root when possible, download links bound to the order item that only serve registered files, nonce + capability checks on every admin action, per-IP (IPv6 /64) and site-wide hourly limits, a disk quota for pending uploads, automatic cleanup of abandoned uploads, and optional retention for order files. Run [`tests/security-tests.py`](tests/security-tests.py) against a **local test site only**.
 
 ### Installation
 
