@@ -1,5 +1,5 @@
 === Personalized 3D Prints ===
-Contributors: anlbey
+Contributors: anilk34
 Tags: woocommerce, 3d printing, product designer, personalization, stl
 Requires at least: 6.0
 Tested up to: 7.2
