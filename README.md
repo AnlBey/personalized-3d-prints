@@ -1,233 +1,192 @@
-# Kişiye Özel Baskı · Personalized 3D Prints
+# Personalized 3D Prints · Kişiye Özel Baskı
 
-**WooCommerce için ücretsiz, açık kaynak 3D baskı tasarım eklentisi.**
-Müşterin ürün sayfasında kendi tasarımını yapar, 3D önizlemede çevirip inceler, fiyatı anında görür. Sipariş geldiğinde sana baskıya hazır STL dosyaları gelir.
+🇬🇧 **English** · 🇹🇷 [Türkçe](README.tr.md)
 
-*A free, open-source 3D print designer for WooCommerce. [English below ↓](#english)*
+**A free, open-source 3D print configurator plugin for WooCommerce.**
+Your customer designs their own item on the product page, rotates it in a live 3D preview and sees the price instantly. When the order comes in, you get print-ready STL files.
 
-![Harf / İsim tasarımı](docs/screenshots/1-harf-isim.jpg)
+**🔴 Live demo:** https://curio-3d.com/urun-kategori/ozel-baski-urunleri/
 
-[**⬇ Eklentiyi indir (zip)**](dist/personalized-3d-prints-1.0.0.zip) · [Harf dosyaları](#harf-dosyaları) · [Kurulum](#kurulum) · [SSS](#sss)
+![Demo: type a name, change the size, rotate the model, the price updates instantly](docs/demo.gif)
+
+[**⬇ Download the plugin (zip)**](dist/personalized-3d-prints-1.0.0.zip) · [Letter files](#letter-files) · [Installation](#installation) · [Security report](docs/GUVENLIK.md) · [FAQ](#faq)
+
+> The storefront and admin interface are currently in **Turkish**. Translations are welcome.
 
 ---
 
-## Türkçe
+## What does it do?
 
-### Ne işe yarar?
+It is for anyone who runs a 3D printing business with their own WooCommerce store. Instead of getting "print my name 10 cm, in pink" in your DMs, working out a price and preparing the file by hand:
 
-3D baskı yapıp kendi WooCommerce mağazası olan herkes için. Müşteriden "ismimi 10 cm, pembe bas" mesajını DM'den almak, fiyat hesaplamak, dosyayı hazırlamak yerine:
+1. The customer types their text, uploads a logo or photo, and picks the size and colors on the product page.
+2. The item spins in a **live 3D preview**; dragging the size slider resizes the model and updates the price in real time.
+3. When the order arrives, the order screen shows a **"Print info" (Baskı Bilgisi)** box: preview image, colors (name and #RRGGBB), dimensions and **real-size STL files**. "Download all as ZIP" gives you everything in one file, with a print note.
 
-1. Müşteri ürün sayfasında yazısını yazar, logosunu ya da fotoğrafını yükler, boyutu ve renkleri seçer.
-2. Ürün **canlı 3D önizlemede** döner; boyut çubuğu çekildikçe model büyüyüp küçülür, fiyat anında değişir.
-3. Sipariş geldiğinde sipariş ekranında **"Baskı Bilgisi"** kutusu çıkar: önizleme resmi, renkler (ad ve #RRGGBB), ölçüler ve **gerçek ölçüsünde STL dosyaları**. "Hepsini ZIP indir" ile hepsi tek dosyada, baskı notuyla birlikte iner.
+The price is always recalculated on the server; prices sent by the browser are never trusted.
 
-Fiyat her zaman sunucuda yeniden hesaplanır; tarayıcıdan gelen fiyata güvenilmez.
+## 8 product types
 
-### 8 ürün tipi
-
-| | Ürün | Müşteri ne yapar | Sana ne gelir |
+| | Product | What the customer does | What you receive |
 |---|---|---|---|
-| 🔤 | **Harf / İsim** | Yazıyı yazar (Türk alfabesinin 29 harfi: Ç Ğ İ Ö Ş Ü dahil), harf yüksekliğini (ör. 2-15 cm) ve rengi seçer; istersen her harfe ayrı renk. | Harf/renk/adet tablosu, slicer ölçeği, sipariş boyutuna ölçeklenmiş harf STL'leri |
-| ⭐ | **Logo** | JPG/PNG logosunu **üye olmadan** yükler. Logo arka plandan ayrılır, 1-4 renge indirgenir, 3D kabartmaya çevrilir; her rengi değiştirebilir. | Orijinal logo + her renk için ayrı STL parçası (aynı konumda birleşir) |
-| 🔑 | **Anahtarlık** | Logo ya da yazı (10 yazı tipi, dikey/yatay) ile; taban ve kabartma rengi ayrı. Halka ve zincir önizlemede görünür. | Taban + kabartma STL'leri |
-| 🕰️ | **Fotoğraflı Duvar Saati** | Fotoğrafını yükler, şekli seçer (yuvarlak, güneş, kare, dikdörtgen), fotoğrafı kadrana yerleştirir (kaydır, yakınlaştır, döndür, parlaklık/kontrast). | Ön yüz ("3D boyama" / HueForge tarzı, 4 filament geçiş yükseklikleriyle), kasa STL'si |
-| 🖼️ | **Fotoğraflı Masa Saati** | Duvar saatinin masa versiyonu, arka ayaklı. | Ön yüz, kasa, ayak STL'leri |
-| 🧒 | **Saat Öğreten Masa Saati** | Renkli dilimli, rakamlı, dakikalı kadran; dilim renkleri ve isim. | Kadran parçaları, kasa ve ayak |
-| 🐻 | **Hayvan Dostu Masa Saati** | Ayı, kedi, baykuş ya da dinozor; renkler ve tabana isim. | Gövde, detay, kadran, taban parçaları + montaj notu |
-| 🏢 | **Logolu Masa Saati** | Logo + slogan/firma adı; gövde ve taban rengi. | Gövde, kadran, logo renkleri, taban + montaj notu |
+| 🔤 | **Letters / Name** | Types the text (all 29 letters of the Turkish alphabet, including Ç Ğ İ Ö Ş Ü), picks the letter height (e.g. 2-15 cm) and the color; optionally a different color per letter. | Letter/color/quantity table, slicer scale, letter STLs scaled to the ordered size |
+| ⭐ | **Logo** | Uploads a JPG/PNG logo **without an account**. The logo is separated from the background, reduced to 1-4 colors and turned into a 3D relief; each color can be changed. | Original logo + a separate STL part per color (they line up in place) |
+| 🔑 | **Keychain** | With a logo or text (10 fonts, vertical/horizontal); separate base and relief colors. Ring and chain are shown in the preview. | Base + relief STLs |
+| 🕰️ | **Photo Wall Clock** | Uploads a photo, picks a shape (round, sun, square, rectangle) and places the photo on the face (pan, zoom, rotate, brightness/contrast). | Face ("3D painting" / HueForge style, with 4-filament swap heights) and case STLs |
+| 🖼️ | **Photo Desk Clock** | Desk version of the wall clock, with a back stand. | Face, case and stand STLs |
+| 🧒 | **Teaching Desk Clock** | Face with colored segments, hour numbers and minutes; segment colors and a name. | Face parts, case and stand |
+| 🐻 | **Animal Desk Clock** | Bear, cat, owl or dinosaur; colors and a name on the base. | Body, detail, face and base parts + assembly note |
+| 🏢 | **Logo Desk Clock** | Logo + slogan/company name; body and base color. | Body, face, logo colors, base + assembly note |
 
-Saatler piyasadaki standart kare kuvars mekanizmaya (varsayılan 56×56×16 mm, 1 kalem pil) göre tasarlanır; ölçüler ayarlardan değişir.
+The clocks are designed around the standard square quartz movement sold everywhere (default 56×56×16 mm, 1 AA battery); dimensions can be changed in the settings.
 
-### Ürünler ve fonksiyonları (ekran görüntüleriyle)
+## Products and features (with screenshots)
 
-Her ürünün sayfasında solda **3D önizleme** (kendi kendine döner; sürükleyerek çevrilir, tekerlek ya da iki parmakla yakınlaşır, zeminde santimetre ızgarası ve köşede ölçü etiketi vardır), sağda tasarım alanları, altta **canlı fiyat özeti** bulunur. Üstteki sekmelerle diğer tasarım ürünlerine geçilir.
+Each product page has the **3D preview** on the left (it spins on its own; drag to rotate, scroll or pinch to zoom, with a centimeter grid on the floor and a size label in the corner), the design fields on the right and a **live price summary** below. Tabs at the top switch between the design products.
 
-#### 🔤 Harf / İsim
-![Harf / İsim](docs/screenshots/1-harf-isim.jpg)
-- Türk alfabesinin **29 harfi** (Ç Ğ İ Ö Ş Ü dahil) ve Q W X; küçük harf yazılsa da Türkçe kurala göre büyütülür (i → İ).
-- **Harf yüksekliği** kaydırma çubuğuyla (varsayılan 2-15 cm, adım ayarlanabilir); model önizlemede canlı büyür.
-- **Renk:** paletten ya da serbest RGB; "Harfleri ayrı ayrı renklendir" ile her harfe ayrı renk.
-- **Fiyat:** harf başına, boyuta göre kademeli (ör. 2-4 cm / 5-9 cm / 10-15 cm); boşluklar ücretsiz; en fazla karakter sayısı ayarlanabilir.
-- **Siparişte:** harf / adet / renk / genişlik-yükseklik-kalınlık tablosu, **slicer ölçeği (%)** ve her harf için sipariş boyutuna **ölçeklenmiş STL**.
+### 🔤 Letters / Name
+![Letters / Name](docs/screenshots/1-harf-isim.jpg)
+- All **29 letters** of the Turkish alphabet (including Ç Ğ İ Ö Ş Ü) plus Q W X; lowercase input is uppercased with Turkish rules (i → İ).
+- **Letter height** with a slider (default 2-15 cm, configurable step); the model grows live in the preview.
+- **Color:** from the palette or any RGB value; "Color each letter separately" gives every letter its own color.
+- **Price:** per letter, in size tiers (e.g. 2-4 cm / 5-9 cm / 10-15 cm); spaces are free; maximum number of characters is configurable.
+- **In the order:** letter / quantity / color / width-height-depth table, **slicer scale (%)** and a **scaled STL** for each letter at the ordered size.
 
-#### ⭐ Logo
+### ⭐ Logo
 ![Logo](docs/screenshots/2-logo.jpg)
-- Müşteri **üye olmadan** JPG/PNG yükler (boyut ve en az piksel sınırı ayarlanabilir).
-- Logo tarayıcıda **arka plandan ayrılır**, renkleri bulunur (**1-4 renk**), **3D kabartmaya** çevrilir; her renk paletten/RGB'den değiştirilebilir.
-- Boyut en uzun kenara göre (varsayılan 2-25 cm), kalınlık ayarlanabilir; fiyat boyut kademesine göre.
-- **Siparişte:** orijinal logo dosyası + **her renk için ayrı STL parçası** (gerçek mm ölçüsünde, aynı konumda birleşir: çok renkli baskıya hazır).
+- The customer uploads a JPG/PNG **without an account** (file size and minimum pixel limits are configurable).
+- In the browser, the logo is **separated from its background**, its colors are detected (**1-4 colors**) and it is turned into a **3D relief**; each color can be changed from the palette or RGB.
+- Size by the longest side (default 2-25 cm), adjustable thickness; price by size tier.
+- **In the order:** the original logo file + **a separate STL part per color** (real size in mm, aligned in place: ready for multi-color printing).
 
-#### 🔑 Anahtarlık
-![Anahtarlık](docs/screenshots/3-anahtarlik.jpg)
-- **Logo** ya da **yazı/isim** ile; yazıda **10 yazı tipi** (Nunito, Montserrat, Poppins, Bebas Neue, Comfortaa, Baloo, Righteous, Lobster, Pacifico, Dancing Script) ve **dikey/yatay** yön.
-- Önizlemede taban plaka, delikli kulak, **metal halka ve zincir**; kabartma ve taban rengi ayrı seçilir.
-- Boy 3-8 cm; fiyat = tasarımın fiyatı (logo kademesi ya da harf başı fiyat) + **zincir ücreti**.
+### 🔑 Keychain
+![Keychain](docs/screenshots/3-anahtarlik.jpg)
+- With a **logo** or **text/name**; text has **10 fonts** (Nunito, Montserrat, Poppins, Bebas Neue, Comfortaa, Baloo, Righteous, Lobster, Pacifico, Dancing Script) and **vertical/horizontal** layout.
+- The preview shows the base plate, the hole tab, a **metal ring and chain**; relief and base colors are chosen separately.
+- Length 3-8 cm; price = price of the design (logo tier or per-letter price) + **chain fee**.
 
-#### 🕰️ Fotoğraflı Duvar Saati
-![Fotoğraflı duvar saati](docs/screenshots/4-duvar-saati.jpg)
-- **5 şekil:** yuvarlak, güneş (dalgalı), kare, yatay ve dikey dikdörtgen.
-- **Fotoğraf düzenleyici:** sürükleyerek kaydırma, yakınlaştırma, döndürme, 90° çevirme, parlaklık, kontrast, "kadrana sığdır" ve saat çizgileri.
-- Kadran **"3D boyama"** (HueForge tarzı) olarak 4 filamentle katman katman basılır; önizleme filament TD değerleriyle gerçekçi hesaplanır.
-- Kasa rengi ve akrep-yelkovan rengi seçilir.
-- **Siparişte:** sunucuda üretilen **ön yüz STL'si**, mekanizma yuvalı **kasa STL'si**, orijinal fotoğraf ve **filament geçiş yükseklikleri** yazan baskı notu.
+### 🕰️ Photo Wall Clock
+![Photo wall clock](docs/screenshots/4-duvar-saati.jpg)
+- **5 shapes:** round, sun (wavy), square, landscape and portrait rectangle.
+- **Photo editor:** drag to pan, zoom, rotate, 90° turns, brightness, contrast, "fit to face" and hour marks.
+- The face is printed as **"3D painting"** (HueForge style) layer by layer with 4 filaments; the preview is computed realistically from the filament TD values.
+- Case color and hand color are selectable.
+- **In the order:** a **face STL** generated on the server, a **case STL** with the movement pocket, the original photo and a print note with the **filament swap heights**.
 
-#### 🖼️ Fotoğraflı Masa Saati
-Duvar saatinin 15 cm'lik masa versiyonu; geriye eğimli durması için **arka ayak** (kanala geçer) ve ayak STL'si ekstra.
+### 🖼️ Photo Desk Clock
+The 15 cm desk version of the wall clock; an extra **back stand** (slides into a slot) so it leans back, plus the stand STL.
 
-#### 🧒 Saat Öğreten Masa Saati
-![Saat öğreten masa saati](docs/screenshots/5-saat-ogreten.jpg)
-- Renkli dilimler, saat rakamları ve **dakikalar**; 3 dilim rengi, rakam rengi, kasa rengi ve kadrana **isim**.
-- **Siparişte:** renk renk kadran parçaları, kasa ve ayak STL'leri.
+### 🧒 Teaching Desk Clock
+![Teaching desk clock](docs/screenshots/5-saat-ogreten.jpg)
+- Colored segments, hour numbers and **minutes**; 3 segment colors, number color, case color and a **name** on the face.
+- **In the order:** face parts per color, case and stand STLs.
 
-#### 🐻 Hayvan Dostu Masa Saati
-![Hayvan dostu masa saati](docs/screenshots/6-hayvan-saat.jpg)
-- **Ayı, kedi, baykuş, dinozor**; gövde, açık detay, koyu detay ve taban renkleri; tabana **isim** (10 yazı tipi).
-- **Siparişte:** gövde (arkadan mekanizma yuvası, tutunma çıkıntıları, kadran cebi), detay parçaları, ayrı basılan kadran, taban ve **montaj notu**.
+### 🐻 Animal Desk Clock
+![Animal desk clock](docs/screenshots/6-hayvan-saat.jpg)
+- **Bear, cat, owl, dinosaur**; body, light detail, dark detail and base colors; a **name** on the base (10 fonts).
+- **In the order:** body (movement pocket at the back, grip ribs, face pocket), detail parts, a separately printed face, the base and an **assembly note**.
 
-#### 🏢 Logolu Masa Saati
-![Logolu masa saati](docs/screenshots/7-logolu-saat.jpg)
-- Logo yükleme (1-3 renk) + **slogan / firma adı**; gövde ve taban rengi. Ofis ve kurumsal hediye için.
+### 🏢 Logo Desk Clock
+![Logo desk clock](docs/screenshots/7-logolu-saat.jpg)
+- Logo upload (1-3 colors) + **slogan / company name**; body and base color. Great for offices and corporate gifts.
 
-Bütün saatler piyasadaki **standart kare kuvars mekanizmaya** (varsayılan 56×56×16 mm, 1 kalem pil, mil deliği ayarlanabilir) göre tasarlanır.
+All clocks are designed around the **standard square quartz movement** (default 56×56×16 mm, 1 AA battery, configurable shaft hole).
 
-#### 🛒 Sepet ve sipariş
-![Sepet](docs/screenshots/9-sepet.jpg)
+### 🛒 Cart and order
+![Cart](docs/screenshots/9-sepet.jpg)
 
-Sepette ve siparişte tasarımın özeti (yazı, boyut, renk adları ve kodları, yazı tipi, logo dosya adı) görünür. Sipariş ekranındaki **"Baskı Bilgisi"** kutusu:
+The cart and order show a summary of the design (text, size, color names and codes, font, logo file name). The **"Print info" (Baskı Bilgisi)** box in the order screen:
 
-![Baskı bilgisi](docs/screenshots/8-siparis-baski-bilgisi.jpg)
+![Print info](docs/screenshots/8-siparis-baski-bilgisi.jpg)
 
-#### ⚙️ Ayarlar (WooCommerce > Kişiye Özel Baskı)
-![Ayarlar](docs/screenshots/10-ayarlar.jpg)
+### ⚙️ Settings (WooCommerce > Kişiye Özel Baskı)
+![Settings](docs/screenshots/10-ayarlar.jpg)
 
-Ürün oluşturma düğmeleri, hazır ürün görselleri, her ürünün boyut ve fiyat kademeleri, saat/kasa/mekanizma/ayak ölçüleri, 3D boyama filamentleri (ad, renk, TD, geçiş yüksekliği), renk paleti, logo dosya sınırları, disk kotası, dosya saklama süresi, tasarım kartları sayfası ve harf STL yükleme (ZIP destekli).
+Create-product buttons, ready-made product images, size and price tiers for every product, clock/case/movement/stand dimensions, 3D painting filaments (name, color, TD, swap height), color palette, logo file limits, disk quota, file retention, design cards page and letter STL upload (ZIP supported).
 
-### Diğer özellikler
+## More features
 
-- **Her şey ayarlardan:** boyut aralıkları, boyuta göre fiyat kademeleri, zincir ücreti, saat fiyatları ve ölçüleri, kasa/mekanizma ölçüleri, 3D boyama filamentleri, renk paleti, logo dosya sınırları. Para birimi WooCommerce ayarından gelir.
-- **İlk kurulumda satış kilidi:** Ayarları bir kez kaydedene kadar tasarım ürünleri satın alınamaz (örnek fiyatlarla yanlışlıkla satış olmasın diye). Yönetici bu sırada deneme yapabilir.
-- **Renk paleti + özel RGB:** Kendi filament renklerini palete yazarsın; müşteri isterse istediği RGB rengini de seçer.
-- **Blok temalar ve klasik temalar:** Blok temalarda (WordPress'in varsayılan teması dahil) ve klasik temalarda ürün görseli yerine 3D sahne açılır.
-- **Tasarım kartları:** `[kisiye_ozel_baski]` kısa kodu (ya da ayarlardan seçilen sayfa) yayındaki tasarım ürünlerini kartlar halinde listeler.
-- **Hazır ürün görselleri:** Tek tıkla görseli olmayan tasarım ürünlerine örnek görsel eklenir.
-- **WooCommerce HPOS** (yeni sipariş tabloları) ve blok ödeme sayfası ile uyumlu.
-- **Mobil uyumlu:** iki parmakla döndürme/yakınlaştırma.
+- **Everything is configurable:** size ranges, size-based price tiers, chain fee, clock prices and dimensions, case/movement dimensions, 3D painting filaments, color palette, logo file limits. Currency comes from your WooCommerce settings.
+- **Sales lock on first install:** design products cannot be bought until you save the settings once (so example prices never go live by accident). Admins can test in the meantime.
+- **Color palette + custom RGB:** list your own filament colors; customers can also pick any RGB color.
+- **Block themes and classic themes:** the 3D scene replaces the product image in block themes (including the WordPress default theme) and classic themes.
+- **Design cards:** the `[kisiye_ozel_baski]` shortcode (or a page chosen in the settings) lists your published design products as cards.
+- **Ready-made product images:** one click adds sample images to design products that have none.
+- Compatible with **WooCommerce HPOS** (new order tables) and the **block checkout**.
+- **Mobile friendly:** two-finger rotate and zoom.
 
-### Güvenlik ve test sonuçları
+## Security and test results
 
-Eklenti herkesin mağazasına kurulacağı için baştan sona denetlendi ve saldırı senaryolarıyla test edildi. **Sonuç: 32/32 otomatik test + 4 elle yapılan test geçti.** Ayrıntılı rapor: **[docs/GUVENLIK.md](docs/GUVENLIK.md)**
+Because the plugin will be installed on many different stores, it was audited end to end and tested against attack scenarios. **Result: 32/32 automated tests + 4 manual tests passed.** Full report: **[docs/GUVENLIK.md](docs/GUVENLIK.md)**
 
-| Saldırı senaryosu | Sonuç |
+| Attack scenario | Result |
 |---|---|
-| PHP kodunu logo diye yükleme, PNG+PHP polyglot dosya | ✅ Reddedildi, çalıştırılabilir dosya oluşmadı |
-| Gzip bombası (1 GB), sahte STL, tek seferde 45 MB | ✅ Reddedildi (0,1 sn) |
-| Fiyat oynama: 25 cm model 5 cm fiyatına, logosuz logo siparişi | ✅ Sepete eklenmedi |
-| Geçersiz boyutlar (0, -5, 26, 1e9, abc), tasarımsız `?add-to-cart`, Store API ile ekleme | ✅ Reddedildi |
-| XSS: yazı ve renk alanlarında `<script>`, `<img onerror>`, `<svg onload>` | ✅ Sepet ve siparişte çalıştırılabilir etiket yok |
-| Girişsiz / müşteri hesabıyla dosya indirme ve yönetici işlemleri | ✅ Engellendi (403) |
-| Yol aşımı: `../../wp-config.php`, iç dosyalar, başka kalemin nonce'u | ✅ Engellendi (403/404) |
-| Disk doldurma, aynı IP'den / IPv6 ağından seri yükleme | ✅ Kota (503) ve hız sınırı (429) devreye girdi |
-| URL'den sahte yönetici bildirimi, dizi parametreleri | ✅ Engellendi, 500 hatası yok |
+| Uploading PHP code as a logo, PNG+PHP polyglot file | ✅ Rejected, no executable file created |
+| Gzip bomb (1 GB), fake STL, 45 MB in one request | ✅ Rejected (0.1 s) |
+| Price tampering: 25 cm model at the 5 cm price, logo order without a logo | ✅ Not added to cart |
+| Invalid sizes (0, -5, 26, 1e9, abc), `?add-to-cart` without a design, adding via the Store API | ✅ Rejected |
+| XSS: `<script>`, `<img onerror>`, `<svg onload>` in text and color fields | ✅ No executable tags in cart or order |
+| File downloads and admin actions while logged out / as a customer | ✅ Blocked (403) |
+| Path traversal: `../../wp-config.php`, internal files, another item's nonce | ✅ Blocked (403/404) |
+| Disk filling, rapid uploads from one IP / IPv6 network | ✅ Quota (503) and rate limit (429) kicked in |
+| Fake admin notice via URL, array parameters | ✅ Blocked, no 500 errors |
 
-Nasıl korunuyor:
+How it is protected:
 
-- **Fiyat sunucuda hesaplanır.** Tarayıcıdan gelen fiyata güvenilmez; yüklenen modelin gerçek ölçüsü STL'den okunur ve seçilen boyutla karşılaştırılır.
-- **Sıkı dosya doğrulaması:** sadece gerçek JPG/PNG ve binary STL; dosya adlarını sunucu verir; gzip açılmış boyutu sınırlı.
-- **Özel depolama:** dosyalar mümkünse site kökünün **dışında**, değilse tahmin edilemeyen adlı klasörde; indirme sadece kayıtlı dosyaları verir.
-- **Kötüye kullanım sınırları:** IP başına (IPv6'da /64 ağı başına) ve site geneli saatlik sınır, bekleyen dosyalar için disk kotası, terk edilen yüklemeler 3 günde silinir.
-- **Yetki ve nonce:** her yönetici işleminde; indirme bağlantıları sipariş kalemine bağlı.
-- **Kişisel veri:** sipariş dosyaları için isteğe bağlı saklama süresi.
+- **Prices are calculated on the server.** Prices from the browser are never trusted; the real size of the uploaded model is read from the STL and compared with the selected size.
+- **Strict file validation:** only real JPG/PNG and binary STL; file names are assigned by the server; decompressed gzip size is limited.
+- **Private storage:** files are stored **outside** the web root when possible, otherwise in a folder with an unguessable name; downloads only serve registered files.
+- **Abuse limits:** hourly limits per IP (per /64 network for IPv6) and site-wide, a disk quota for pending files, abandoned uploads are deleted after 3 days.
+- **Capabilities and nonces:** on every admin action; download links are bound to the order item.
+- **Personal data:** optional retention period for order files.
 
-Testleri kendin çalıştırmak için: [`tests/security-tests.py`](tests/security-tests.py) (**sadece yerel test sitesine karşı**, canlı mağazaya değil).
+To run the tests yourself: [`tests/security-tests.py`](tests/security-tests.py) (**against a local test site only**, never a live store).
 
-### Kurulum
+## Installation
 
-1. [personalized-3d-prints-1.0.0.zip](dist/personalized-3d-prints-1.0.0.zip) dosyasını indir.
-2. WordPress: **Eklentiler > Yeni Ekle > Eklenti Yükle** > zip'i seç > **Şimdi Yükle** > **Etkinleştir**. (WooCommerce kurulu olmalı.)
-3. **WooCommerce > Kişiye Özel Baskı**: fiyatlarını ve ölçüleri gir, **Kaydet**.
-4. Aynı sayfada istediğin ürün tipleri için **"Ürün oluştur (taslak)"** de, ürünü düzenleyip yayınla. Var olan bir ürünü de tasarım ürünü yapabilirsin: Ürünü düzenle > Genel > "Özel baskı tasarımı".
-5. Harf / İsim ürünü için aşağıdaki harf ZIP'lerini yükle.
-6. Bir test siparişi ver, **Siparişler**'de "Baskı Bilgisi" kutusuna bak.
+1. Download [personalized-3d-prints-1.0.0.zip](dist/personalized-3d-prints-1.0.0.zip).
+2. WordPress: **Plugins > Add New > Upload Plugin** > choose the zip > **Install Now** > **Activate**. (WooCommerce must be installed.)
+3. **WooCommerce > Kişiye Özel Baskı**: enter your prices and dimensions, click **Kaydet** (Save).
+4. On the same page, click **"Ürün oluştur (taslak)"** (create draft product) for the product types you want, then edit and publish the product. You can also turn an existing product into a design product: Edit product > General > "Özel baskı tasarımı".
+5. For the Letters / Name product, upload the letter ZIPs below.
+6. Place a test order and look at the "Baskı Bilgisi" box under **Orders**.
 
-Gereksinimler: WordPress 6.0+, PHP 7.4+, WooCommerce. Sunucuda dosya yükleme sınırı en az 8 MB olmalı; ZIP indirme için PHP `zip` eklentisi gerekir.
+Requirements: WordPress 6.0+, PHP 7.4+, WooCommerce. The server upload limit should be at least 8 MB; ZIP downloads need the PHP `zip` extension.
 
-### Harf dosyaları
+## Letter files
 
-Önizleme için hafif harf modelleri eklentinin içindedir. Siparişte **tam çözünürlüklü** STL'leri indirebilmen için bunları bir kez yükle (eklenti zip'ini küçük tutmak için ayrı verildi):
+Lightweight letter models for the preview ship inside the plugin. To download **full-resolution** STLs with orders, upload these once (they are separate to keep the plugin zip small):
 
 - [balon-harfler-1-a-m.zip](dist/balon-harfler-1-a-m.zip)
 - [balon-harfler-2-n-z.zip](dist/balon-harfler-2-n-z.zip)
 - [balon-harfler-3-turkce.zip](dist/balon-harfler-3-turkce.zip) (Ç Ğ İ Ö Ş Ü)
 
-**WooCommerce > Kişiye Özel Baskı > Harf STL dosyaları** bölümünden ZIP'leri doğrudan seçip yükleyebilirsin. Sayfa "Yüklü: 32/32" göstermeli.
+Upload the ZIPs directly in **WooCommerce > Kişiye Özel Baskı > Harf STL dosyaları** (letter STL files). The page should show "Yüklü: 32/32" (installed: 32/32).
 
-### SSS
+## FAQ
 
-**Fiyatları nasıl ayarlarım?** Ayarlar sayfasında her ürün için "X cm'ye kadar Y" şeklinde kademeler var. Ara değerler bir üst kademeye girer. Harf/İsim'de fiyat harf başınadır, boşluklar ücretsizdir. Anahtarlık = tasarımın fiyatı + zincir ücreti.
+**How do I set prices?** The settings page has tiers for each product in the form "up to X cm: Y". In-between values fall into the next tier. Letters / Name are priced per letter, spaces are free. Keychain = price of the design + chain fee.
 
-**Arayüz İngilizce olabilir mi?** Şu an arayüz Türkçe. Çeviri katkılarına açığız.
+**Can the interface be in English?** The interface is in Turkish for now. Translation contributions are welcome.
 
-**Temamda 3D önizleme görünmüyor.** Temanın ürün görseli alanı farklı bir sınıf kullanıyor olabilir. `p3dp_gallery_selector` filtresiyle o alanın CSS seçicisini verebilirsin.
+**The 3D preview does not show up in my theme.** Your theme's product image area may use a different class. Give its CSS selector with the `p3dp_gallery_selector` filter.
 
-**Cloudflare / başka proxy arkasındayım.** Cloudflare otomatik tanınır. Başka bir proxy için gerçek ziyaretçi IP'sini `p3dp_client_ip` filtresiyle ver; aksi halde yükleme sınırı proxy'nin IP'sine uygulanır.
+**I am behind Cloudflare / another proxy.** Cloudflare is detected automatically. For another proxy, pass the real visitor IP with the `p3dp_client_ip` filter; otherwise the upload limit applies to the proxy's IP.
 
-**Geliştirici filtreleri:** `p3dp_hourly_limit`, `p3dp_hourly_global_limit`, `p3dp_client_ip`, `p3dp_cloudflare_ranges`, `p3dp_private_root`, `p3dp_gallery_selector`.
+**Developer filters:** `p3dp_hourly_limit`, `p3dp_hourly_global_limit`, `p3dp_client_ip`, `p3dp_cloudflare_ranges`, `p3dp_private_root`, `p3dp_gallery_selector`.
 
-### Geliştirme
+## Development
 
-Tarayıcı kodu `personalized-3d-prints/src/` altında (three.js). Paketlemek için:
+Browser code lives in `personalized-3d-prints/src/` (three.js). To build:
 
 ```sh
 npm install
-npm run build     # assets/js/*.js üretir
-npm run package   # dist/ altına eklenti zip'i
+npm run build     # builds assets/js/*.js
+npm run package   # plugin zip in dist/
 ```
 
-### Lisans
+## License
 
-[GPL-2.0-or-later](LICENSE). Ücretsizdir; dilediğin gibi kullanabilir, değiştirebilir, paylaşabilirsin. Üçüncü taraf bileşenler ve lisansları: [THIRD-PARTY.md](personalized-3d-prints/licenses/THIRD-PARTY.md).
+[GPL-2.0-or-later](LICENSE). It is free; use, modify and share it as you like. Third-party components and their licenses: [THIRD-PARTY.md](personalized-3d-prints/licenses/THIRD-PARTY.md) (three.js MIT, polygon-clipping MIT, fonts under SIL OFL 1.1, sample cat photo CC0). The bubble letter models are released under the same GPL license as the plugin.
 
-Hata ya da öneri için [Issues](../../issues) bölümünü kullanabilirsin. Kullanırsan mağazanı paylaş, görmek isteriz! 🙌
-
----
-
-## English
-
-**Personalized 3D Prints** is a free, open-source WooCommerce plugin for 3D printing shops. Customers design their own item on the product page with a **live 3D preview and instant price**, and you receive **print-ready STL files** in the order screen.
-
-> The storefront and admin interface are currently in **Turkish**. Translations are welcome.
-
-### Features
-
-- **8 product types:** letters/names (all 29 Turkish letters), logo (upload JPG/PNG without an account, auto color separation into 1-4 colors), keychain (logo or text, 10 fonts, ring and chain in the preview), photo wall clock and photo desk clock ("3D painting" / HueForge-style face with 4-filament swap heights), teaching desk clock, animal desk clock (bear, cat, owl, dinosaur) and logo desk clock.
-- **Live 3D preview** (three.js): rotate, zoom, centimeter grid, size slider resizes the model in real time.
-- **Server-side pricing:** size-based price tiers per product, per-letter pricing, chain fee, fixed clock prices; everything configurable in WooCommerce > Kişiye Özel Baskı. Currency follows WooCommerce.
-- **Order screen "Print info" box:** preview image, color names and hex codes, dimensions, per-color STL parts at real size (mm), scaled letter STLs, server-generated clock face/case/stand STLs, and a one-click ZIP with print and assembly notes.
-- **Sales lock until configured:** design products cannot be bought until you save the settings once (so example prices never go live). Admins can still test.
-- Works with **block themes** (including the WordPress default theme) and classic themes, **block checkout**, and **HPOS**.
-- Shortcode `[kisiye_ozel_baski]` lists your published design products as cards.
-
-### Security and test results
-
-**32/32 automated attack tests + 4 manual tests passed.** Full report (TR/EN): **[docs/GUVENLIK.md](docs/GUVENLIK.md)**
-
-Tested scenarios include PHP/polyglot uploads, gzip bombs, oversized uploads, price tampering (large model at small-size price), invalid sizes, adding to cart without a design (form and Store API), XSS in text and color fields, logged-out and customer-account access to downloads and admin actions, path traversal and nonce reuse on download links, disk-fill and rate-limit abuse (IPv4 and IPv6 /64), URL-injected admin notices and array parameters.
-
-Protections: server-side price and size verification (real model size read from the STL), strict upload validation (real JPG/PNG and binary STL only, server-assigned filenames, gzip limits), private storage outside the web root when possible, download links bound to the order item that only serve registered files, nonce + capability checks on every admin action, per-IP (IPv6 /64) and site-wide hourly limits, a disk quota for pending uploads, automatic cleanup of abandoned uploads, and optional retention for order files. Run [`tests/security-tests.py`](tests/security-tests.py) against a **local test site only**.
-
-### Installation
-
-1. Download [personalized-3d-prints-1.0.0.zip](dist/personalized-3d-prints-1.0.0.zip).
-2. WordPress: **Plugins > Add New > Upload Plugin**, choose the zip, install and activate (WooCommerce required).
-3. **WooCommerce > Kişiye Özel Baskı**: enter your prices and sizes, click **Kaydet** (Save).
-4. Click **"Ürün oluştur (taslak)"** (create draft product) for the types you want, then publish them.
-5. For the letters product, upload the three letter ZIPs from the [Harf dosyaları](#harf-dosyaları) section in the "Harf STL dosyaları" box.
-6. Place a test order and check the "Baskı Bilgisi" box in the order screen.
-
-Requirements: WordPress 6.0+, PHP 7.4+, WooCommerce, upload limit ≥ 8 MB, PHP `zip` extension for ZIP downloads.
-
-Developer filters: `p3dp_hourly_limit`, `p3dp_hourly_global_limit`, `p3dp_client_ip`, `p3dp_cloudflare_ranges`, `p3dp_private_root`, `p3dp_gallery_selector`. Build: `npm install && npm run build`.
-
-### License
-
-[GPL-2.0-or-later](LICENSE). Third-party components: [THIRD-PARTY.md](personalized-3d-prints/licenses/THIRD-PARTY.md) (three.js MIT, polygon-clipping MIT, fonts under SIL OFL 1.1, sample cat photo CC0). The bubble letter models are released under the same GPL license as the plugin.
+Use [Issues](../../issues) for bugs and ideas. If you use it, share your store, we'd love to see it! 🙌
