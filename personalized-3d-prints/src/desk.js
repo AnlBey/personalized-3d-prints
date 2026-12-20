@@ -19,8 +19,8 @@ function ready(fn) {
 	if (document.readyState !== 'loading') fn();
 	else document.addEventListener('DOMContentLoaded', fn);
 }
-const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString('tr-TR');
-const money = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' ' + cfg.currency;
+const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString(cfg.locale);
+const money = (n) => n.toLocaleString(cfg.locale, { maximumFractionDigits: 2 }) + ' ' + cfg.currency;
 
 /* ---------- 2B şekiller (polygon-clipping: Polygon = [halka], halka = [[x,y],...]) ---------- */
 
@@ -535,9 +535,9 @@ function buildDial(state) {
 /* ---------- Uygulama ---------- */
 
 const ROLES = {
-	deskdial: ['Dilim 1', 'Dilim 2', 'Dilim 3', 'Rakam ve yazı', 'Kasa ve ayak'],
-	deskanimal: ['Gövde', 'Açık detay ve kadran', 'Koyu detay, rakamlar ve isim', 'Taban'],
-	desklogo: ['Gövde ve kadran', 'Taban, yazı ve rakamlar', 'Logo rengi 1', 'Logo rengi 2', 'Logo rengi 3'],
+	deskdial: [__('Segment 1', 'personalized-3d-prints'), __('Segment 2', 'personalized-3d-prints'), __('Segment 3', 'personalized-3d-prints'), __('Numbers and text', 'personalized-3d-prints'), __('Case and stand', 'personalized-3d-prints')],
+	deskanimal: [__('Body', 'personalized-3d-prints'), __('Light details and face', 'personalized-3d-prints'), __('Dark details, numbers and name', 'personalized-3d-prints'), __('Base', 'personalized-3d-prints')],
+	desklogo: [__('Body and face', 'personalized-3d-prints'), __('Base, text and numbers', 'personalized-3d-prints'), __('Logo color 1', 'personalized-3d-prints'), __('Logo color 2', 'personalized-3d-prints'), __('Logo color 3', 'personalized-3d-prints')],
 };
 
 ready(() => {
@@ -592,7 +592,7 @@ ready(() => {
 	const invalidate = () => { state.uploadedFor = null; el.hUpload.value = ''; };
 	const setTotal = () => {
 		const qty = qtyEl ? Math.max(1, parseInt(qtyEl.value, 10) || 1) : 1;
-		el.total.textContent = money(D.price * qty) + (qty > 1 ? ` (${qty} adet)` : '');
+		el.total.textContent = money(D.price * qty) + (qty > 1 ? ' (' + sprintf(/* translators: %d: quantity */ __('%d pcs', 'personalized-3d-prints'), qty) + ')' : '');
 	};
 
 	const panel = new ColorPanel($('[data-p3dp-colors]'), (t) => {
@@ -613,7 +613,7 @@ ready(() => {
 		try {
 			res = TYPE === 'deskdial' ? buildDial(state) : TYPE === 'deskanimal' ? buildAnimal(state) : buildLogo(state);
 		} catch (e) {
-			showError('Model oluşturulamadı. Lütfen sayfayı yenileyin.');
+			showError(__('The model could not be created. Please refresh the page.', 'personalized-3d-prints'));
 			return;
 		}
 		state.built = res.parts;
@@ -634,7 +634,7 @@ ready(() => {
 		el.text.addEventListener('input', () => {
 			const max = D.max_chars;
 			let v = el.text.value.replace(/\s+/g, ' ');
-			if (TYPE !== 'desklogo') v = v.replace(/i/g, 'İ').replace(/ı/g, 'I').toLocaleUpperCase('tr-TR');
+			if (TYPE !== 'desklogo') v = cfg.trUpper ? v.replace(/i/g, 'İ').replace(/ı/g, 'I').toLocaleUpperCase('tr-TR') : v.toLocaleUpperCase('en-US');
 			state.text = v.trim().slice(0, max);
 			rebuildSoon();
 		});
@@ -658,19 +658,19 @@ ready(() => {
 		}
 		state.seg = seg;
 		seg.colors.forEach((c, i) => { state.colors[2 + i] = IM.rgbToHex(c); state.mats[2 + i].color.set(state.colors[2 + i]); });
-		if (seg.empty) showError('Logoda basılacak bir şey bulunamadı. Arka planı düz ya da saydam bir logo deneyin.');
+		if (seg.empty) showError(__('Nothing printable was found in the logo. Try a logo with a plain or transparent background.', 'personalized-3d-prints'));
 	}
 	if (el.file) {
 		el.file.addEventListener('change', async () => {
 			const f = el.file.files && el.file.files[0];
 			showError('');
 			if (!f) return;
-			if (!/^image\/(png|jpeg)$/.test(f.type)) { showError('Sadece JPG veya PNG yükleyebilirsiniz.'); return; }
-			if (f.size > cfg.maxUploadMb * 1024 * 1024) { showError(`Logo en fazla ${cfg.maxUploadMb} MB olabilir.`); return; }
+			if (!/^image\/(png|jpeg)$/.test(f.type)) { showError(__('You can only upload JPG or PNG files.', 'personalized-3d-prints')); return; }
+			if (f.size > cfg.maxUploadMb * 1024 * 1024) { showError(sprintf(/* translators: %s: size in MB */ __('The logo can be at most %s MB.', 'personalized-3d-prints'), cfg.maxUploadMb)); return; }
 			try {
 				const { img, url } = await IM.loadImageFile(f);
 				URL.revokeObjectURL(url);
-				if (Math.max(img.naturalWidth, img.naturalHeight) < cfg.minPixels) { showError(`Logo çok küçük. En az ${cfg.minPixels} piksel olmalı.`); return; }
+				if (Math.max(img.naturalWidth, img.naturalHeight) < cfg.minPixels) { showError(sprintf(/* translators: %d: pixels */ __('The logo is too small. It must be at least %d pixels.', 'personalized-3d-prints'), cfg.minPixels)); return; }
 				state.file = f;
 				state.raster = IM.rasterize(img, 240);
 				if (el.fileInfo) el.fileInfo.textContent = `${f.name} · ${img.naturalWidth}×${img.naturalHeight} px`;
@@ -690,7 +690,7 @@ ready(() => {
 		form.addEventListener('submit', async (ev) => {
 			if (submitting || state.uploadedFor) return;
 			ev.preventDefault();
-			if (TYPE === 'desklogo' && !(state.seg && !state.seg.empty)) { showError('Lütfen logonuzu yükleyin.'); return; }
+			if (TYPE === 'desklogo' && !(state.seg && !state.seg.empty)) { showError(__('Please upload your logo.', 'personalized-3d-prints')); return; }
 			if (!state.built) return;
 			if (button) { button.disabled = true; button.classList.add('loading'); }
 			showError('');
@@ -708,7 +708,7 @@ ready(() => {
 				fd.append('preview', shot, 'onizleme.png');
 				const res = await fetch(cfg.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' });
 				const json = await res.json().catch(() => null);
-				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || 'Dosyalar yüklenemedi, lütfen tekrar deneyin.');
+				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || __('The files could not be uploaded, please try again.', 'personalized-3d-prints'));
 				el.hUpload.value = json.data.token;
 				state.uploadedFor = json.data.token;
 				if (!form.querySelector('input[name="add-to-cart"]') && button && button.name === 'add-to-cart') {

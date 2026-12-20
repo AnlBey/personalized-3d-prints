@@ -13,7 +13,7 @@ function ready(fn) {
 	if (document.readyState !== 'loading') fn();
 	else document.addEventListener('DOMContentLoaded', fn);
 }
-const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString('tr-TR');
+const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString(cfg.locale);
 
 /* ---------- Şekil (sunucudaki P3DP_Clock ile aynı) ---------- */
 
@@ -185,7 +185,7 @@ ready(() => {
 		ctx.fillStyle = '#555';
 		ctx.font = `600 ${Math.round(W / 14)}px sans-serif`;
 		ctx.textAlign = 'center';
-		ctx.fillText('Fotoğrafınız', W / 2, H * 0.68);
+		ctx.fillText(__('Your photo', 'personalized-3d-prints'), W / 2, H * 0.68);
 	}
 
 	/** Basılacak gri resim: W x H, her piksel ön yüzde bir nokta (cell mm). */
@@ -326,7 +326,7 @@ ready(() => {
 		stage.content.position.set(0, 0, 0);
 		const d = C.shapes[sh].dims;
 		stage.update(`${fmt(d[0] / 10)} × ${fmt(d[1] / 10)} cm`);
-		el.dims.textContent = `${fmt(d[0] / 10)} × ${fmt(d[1] / 10)} cm, kalınlık ${fmt(d[2] / 10)} cm`;
+		el.dims.textContent = `${fmt(d[0] / 10)} × ${fmt(d[1] / 10)} cm, ` + sprintf(/* translators: %s: thickness */ __('thickness %s cm', 'personalized-3d-prints'), fmt(d[2] / 10));
 		updateFace();
 	}
 
@@ -482,8 +482,8 @@ ready(() => {
 		const f = el.file.files && el.file.files[0];
 		showError('');
 		if (!f) return;
-		if (!/^image\/(png|jpeg)$/.test(f.type)) { showError('Sadece JPG veya PNG yükleyebilirsiniz.'); return; }
-		if (f.size > 30 * 1024 * 1024) { showError('Fotoğraf en fazla 30 MB olabilir.'); return; }
+		if (!/^image\/(png|jpeg)$/.test(f.type)) { showError(__('You can only upload JPG or PNG files.', 'personalized-3d-prints')); return; }
+		if (f.size > 30 * 1024 * 1024) { showError(__('The photo can be at most 30 MB.', 'personalized-3d-prints')); return; }
 		stage.setLoading(true);
 		try {
 			const url = URL.createObjectURL(f);
@@ -508,11 +508,11 @@ ready(() => {
 			el.edit.hidden = false;
 			const small = Math.max(img.naturalWidth, img.naturalHeight) < 800;
 			el.fileInfo.textContent = small
-				? `Fotoğraf küçük (${img.naturalWidth}×${img.naturalHeight}). Basılabilir ama daha büyük bir fotoğraf daha net sonuç verir.`
-				: `${f.name} yüklendi. Aşağıdan kadrana yerleştirin.`;
+				? sprintf(/* translators: %s: image size in pixels */ __('The photo is small (%s). It can be printed, but a larger photo gives a sharper result.', 'personalized-3d-prints'), `${img.naturalWidth}×${img.naturalHeight}`)
+				: sprintf(/* translators: %s: file name */ __('%s uploaded. Place it on the face below.', 'personalized-3d-prints'), f.name);
 			fit();
 		} catch (e) {
-			showError('Fotoğraf açılamadı. Başka bir JPG veya PNG deneyin.');
+			showError(__('The photo could not be opened. Try another JPG or PNG.', 'personalized-3d-prints'));
 		}
 		stage.setLoading(false);
 	});
@@ -538,7 +538,7 @@ ready(() => {
 		mats.case.color.set(state.caseColor);
 		invalidate();
 	});
-	casePanel.setTargets([{ label: 'Kasa', hex: state.caseColor }]);
+	casePanel.setTargets([{ label: __('Case', 'personalized-3d-prints'), hex: state.caseColor }]);
 
 	el.hands.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
 		state.handColor = b.dataset.hex;
@@ -555,7 +555,7 @@ ready(() => {
 			if (submitting) return;
 			if (state.uploadedFor) return;
 			ev.preventDefault();
-			if (!state.img) { showError('Lütfen fotoğrafınızı yükleyin.'); el.file.focus(); return; }
+			if (!state.img) { showError(__('Please upload your photo.', 'personalized-3d-prints')); el.file.focus(); return; }
 			if (button) { button.disabled = true; button.classList.add('loading'); }
 			showError('');
 			try {
@@ -572,7 +572,7 @@ ready(() => {
 				fd.append('preview', shot, 'onizleme.png');
 				const res = await fetch(cfg.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' });
 				const json = await res.json().catch(() => null);
-				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || 'Dosyalar yüklenemedi, lütfen tekrar deneyin.');
+				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || __('The files could not be uploaded, please try again.', 'personalized-3d-prints'));
 				el.hUpload.value = json.data.token;
 				state.uploadedFor = json.data.token;
 				if (!form.querySelector('input[name="add-to-cart"]') && button && button.name === 'add-to-cart') {

@@ -15,11 +15,11 @@ export class Stage {
 		host.appendChild(this.label);
 		this.hint = document.createElement('div');
 		this.hint.className = 'p3dp-stage__hint';
-		this.hint.textContent = 'Sürükleyerek çevirin, iki parmakla ya da tekerlekle yakınlaştırın';
+		this.hint.textContent = __('Drag to rotate, zoom with two fingers or the wheel', 'personalized-3d-prints');
 		host.appendChild(this.hint);
 		this.loading = document.createElement('div');
 		this.loading.className = 'p3dp-stage__loading';
-		this.loading.textContent = 'Yükleniyor…';
+		this.loading.textContent = __('Loading…', 'personalized-3d-prints');
 		host.appendChild(this.loading);
 
 		const r = (this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }));

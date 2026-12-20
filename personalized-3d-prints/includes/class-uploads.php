@@ -177,12 +177,12 @@ class P3DP_Uploads {
 		$key = 'p3dp_rl_' . md5( $ip );
 		$n   = (int) get_transient( $key );
 		if ( $n >= (int) apply_filters( 'p3dp_hourly_limit', self::HOURLY_LIMIT ) ) {
-			self::fail( 'Çok fazla deneme yapıldı, lütfen biraz sonra tekrar deneyin.', 429 );
+			self::fail( __( 'Too many attempts, please try again a little later.', 'personalized-3d-prints' ), 429 );
 		}
 		set_transient( $key, $n + 1, HOUR_IN_SECONDS );
 		$g = (int) get_transient( 'p3dp_rl_global' );
 		if ( $g >= (int) apply_filters( 'p3dp_hourly_global_limit', self::HOURLY_GLOBAL ) ) {
-			self::fail( 'Şu anda çok yoğunuz, lütfen biraz sonra tekrar deneyin.', 429 );
+			self::fail( __( 'We are very busy right now, please try again a little later.', 'personalized-3d-prints' ), 429 );
 		}
 		set_transient( 'p3dp_rl_global', $g + 1, HOUR_IN_SECONDS );
 
@@ -190,13 +190,13 @@ class P3DP_Uploads {
 		if ( self::pending_bytes() > (float) $s['quota_mb'] * 1024 * 1024 ) {
 			self::cleanup();
 			if ( self::pending_bytes() > (float) $s['quota_mb'] * 1024 * 1024 ) {
-				self::fail( 'Şu anda yeni tasarım kabul edilemiyor, lütfen daha sonra tekrar deneyin.', 503 );
+				self::fail( __( 'New designs cannot be accepted right now, please try again later.', 'personalized-3d-prints' ), 503 );
 			}
 		}
 
 		$type = isset( $_POST['type'] ) ? sanitize_key( wp_unslash( $_POST['type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		if ( ! isset( P3DP_Core::types()[ $type ] ) ) {
-			self::fail( 'Geçersiz istek.' );
+			self::fail( __( 'Invalid request.', 'personalized-3d-prints' ) );
 		}
 
 		$token = bin2hex( random_bytes( 16 ) );
@@ -216,25 +216,25 @@ class P3DP_Uploads {
 			$f = $files['logo'];
 			if ( UPLOAD_ERR_OK !== $f['error'] ) {
 				self::remove_dir( $dir );
-				self::fail( 'Logo yüklenemedi. Dosya en fazla ' . (int) $s['max_upload_mb'] . ' MB olabilir.' );
+				self::fail( sprintf( /* translators: %d: size in MB */ __( 'The logo could not be uploaded. The file can be at most %d MB.', 'personalized-3d-prints' ), (int) $s['max_upload_mb'] ) );
 			}
 			if ( $f['size'] > $s['max_upload_mb'] * 1024 * 1024 ) {
 				self::remove_dir( $dir );
-				self::fail( 'Logo en fazla ' . (int) $s['max_upload_mb'] . ' MB olabilir.' );
+				self::fail( sprintf( /* translators: %d: size in MB */ __( 'The logo can be at most %d MB.', 'personalized-3d-prints' ), (int) $s['max_upload_mb'] ) );
 			}
 			$info = @getimagesize( $f['tmp_name'] ); // phpcs:ignore
 			if ( ! $info || ! in_array( $info[2], array( IMAGETYPE_PNG, IMAGETYPE_JPEG ), true ) ) {
 				self::remove_dir( $dir );
-				self::fail( 'Sadece JPG veya PNG yükleyebilirsiniz.' );
+				self::fail( __( 'You can only upload JPG or PNG files.', 'personalized-3d-prints' ) );
 			}
 			if ( max( $info[0], $info[1] ) < (int) $s['min_pixels'] ) {
 				self::remove_dir( $dir );
-				self::fail( 'Logo çok küçük. En az ' . (int) $s['min_pixels'] . ' piksel olmalı.' );
+				self::fail( sprintf( /* translators: %d: pixels */ __( 'The logo is too small. It must be at least %d pixels.', 'personalized-3d-prints' ), (int) $s['min_pixels'] ) );
 			}
 			$ext = IMAGETYPE_PNG === $info[2] ? 'png' : 'jpg';
 			if ( ! self::move( $f['tmp_name'], $dir . 'logo.' . $ext ) ) {
 				self::remove_dir( $dir );
-				self::fail( 'Logo kaydedilemedi.', 500 );
+				self::fail( __( 'The logo could not be saved.', 'personalized-3d-prints' ), 500 );
 			}
 			$meta['logo']      = 'logo.' . $ext;
 			$meta['logo_name'] = mb_substr( sanitize_file_name( (string) $f['name'] ), 0, 80, 'UTF-8' );
@@ -246,29 +246,29 @@ class P3DP_Uploads {
 			$shape = isset( $_POST['shape'] ) ? sanitize_key( wp_unslash( $_POST['shape'] ) ) : '';
 			if ( ! isset( P3DP_Clock::shapes( $s[ $type ] )[ $shape ] ) ) {
 				self::remove_dir( $dir );
-				self::fail( 'Geçersiz şekil.' );
+				self::fail( __( 'Invalid shape.', 'personalized-3d-prints' ) );
 			}
 			$grid = P3DP_Clock::face_grid( $s[ $type ], $shape );
 			$f    = $files['face'] ?? null;
 			$info = $f && UPLOAD_ERR_OK === $f['error'] && $f['size'] < 3 * 1024 * 1024 ? @getimagesize( $f['tmp_name'] ) : false; // phpcs:ignore
 			if ( ! $info || IMAGETYPE_PNG !== $info[2] || (int) $info[0] !== $grid['w'] || (int) $info[1] !== $grid['h'] ) {
 				self::remove_dir( $dir );
-				self::fail( 'Saat kadranı oluşturulamadı, lütfen sayfayı yenileyip tekrar deneyin.' );
+				self::fail( __( 'The clock face could not be created. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 			}
 			if ( ! self::move( $f['tmp_name'], $dir . 'yuz.png' ) ) {
 				self::remove_dir( $dir );
-				self::fail( 'Dosya kaydedilemedi.', 500 );
+				self::fail( __( 'The file could not be saved.', 'personalized-3d-prints' ), 500 );
 			}
 			$f    = $files['photo'] ?? null;
 			$info = $f && UPLOAD_ERR_OK === $f['error'] && $f['size'] < 8 * 1024 * 1024 ? @getimagesize( $f['tmp_name'] ) : false; // phpcs:ignore
 			if ( ! $info || ! in_array( $info[2], array( IMAGETYPE_PNG, IMAGETYPE_JPEG ), true ) ) {
 				self::remove_dir( $dir );
-				self::fail( 'Fotoğraf yüklenemedi. JPG veya PNG olmalı (en fazla 8 MB).' );
+				self::fail( __( 'The photo could not be uploaded. It must be JPG or PNG (at most 8 MB).', 'personalized-3d-prints' ) );
 			}
 			$ext = IMAGETYPE_PNG === $info[2] ? 'png' : 'jpg';
 			if ( ! self::move( $f['tmp_name'], $dir . 'foto.' . $ext ) ) {
 				self::remove_dir( $dir );
-				self::fail( 'Dosya kaydedilemedi.', 500 );
+				self::fail( __( 'The file could not be saved.', 'personalized-3d-prints' ), 500 );
 			}
 			$meta['shape']      = $shape;
 			$meta['face']       = 'yuz.png';
@@ -287,7 +287,7 @@ class P3DP_Uploads {
 			$f = $files[ 'stl_' . $i ];
 			if ( ! is_string( $f['tmp_name'] ) || UPLOAD_ERR_OK !== $f['error'] || $f['size'] > self::MAX_STL_BYTES || ! is_uploaded_file( $f['tmp_name'] ) ) {
 				self::remove_dir( $dir );
-				self::fail( 'Model dosyası yüklenemedi (sunucu dosya boyutu sınırı). Lütfen daha küçük bir boyut deneyin.' );
+				self::fail( __( 'The model file could not be uploaded (server file size limit). Please try a smaller size.', 'personalized-3d-prints' ) );
 			}
 			$label = substr( sanitize_key( preg_replace( '/\.stl(\.gz)?$/i', '', (string) $f['name'] ) ), 0, 40 );
 			$name  = sprintf( 'parca-%d-%s.stl', $i, $label ? $label : 'parca' );
@@ -299,7 +299,7 @@ class P3DP_Uploads {
 			$total += $raw ? strlen( $raw ) : 0;
 			if ( ! $raw || ! self::is_binary_stl_bytes( $raw ) || $total > self::MAX_TOTAL ) {
 				self::remove_dir( $dir );
-				self::fail( 'Model dosyası hatalı ya da çok büyük. Lütfen sayfayı yenileyip tekrar deneyin.' );
+				self::fail( __( 'The model file is invalid or too large. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 			}
 			$bbox = self::merge_bbox( $bbox, self::stl_bbox( $raw ) );
 			file_put_contents( $dir . $name, $raw ); // phpcs:ignore
@@ -323,7 +323,7 @@ class P3DP_Uploads {
 		}
 		if ( 'text' !== $type && ! $photo && ! $meta['parts'] ) {
 			self::remove_dir( $dir );
-			self::fail( 'Model dosyası oluşturulamadı.' );
+			self::fail( __( 'The model file could not be created.', 'personalized-3d-prints' ) );
 		}
 		file_put_contents( $dir . 'meta.json', wp_json_encode( $meta ) ); // phpcs:ignore
 		$pending = get_transient( 'p3dp_pending_bytes' );

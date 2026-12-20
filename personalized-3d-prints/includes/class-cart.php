@@ -37,7 +37,7 @@ class P3DP_Cart {
 			return $ok;
 		}
 		if ( ! P3DP_Core::can_sell() ) {
-			wc_add_notice( 'Bu ürün henüz satışa hazır değil.', 'error' );
+			wc_add_notice( __( 'This product is not available for sale yet.', 'personalized-3d-prints' ), 'error' );
 			return false;
 		}
 		$spec = P3DP_Core::build_spec( $type, self::posted() );
@@ -83,7 +83,7 @@ class P3DP_Cart {
 		foreach ( $cart->get_cart() as $key => $item ) {
 			if ( P3DP_Core::is_enabled_product( $item['product_id'] ) && ! self::spec_from_item( $item ) ) {
 				$cart->remove_cart_item( $key );
-				wc_add_notice( 'Sepetinizdeki bir özel tasarımın süresi dolduğu için çıkarıldı. Lütfen yeniden tasarlayın.', 'error' );
+				wc_add_notice( __( 'A custom design in your cart has expired and was removed. Please design it again.', 'personalized-3d-prints' ), 'error' );
 			}
 		}
 	}
@@ -124,39 +124,39 @@ class P3DP_Cart {
 		if ( P3DP_Desk::is_desk( $spec['type'] ) ) {
 			return P3DP_Desk::visible_meta( $spec );
 		}
-		$m = array( 'Ürün' => $spec['type_name'] );
+		$m = array( __( 'Product', 'personalized-3d-prints' ) => $spec['type_name'] );
 		if ( P3DP_Core::is_photo( $spec['type'] ) ) {
 			$meta                         = P3DP_Uploads::meta( $spec['upload'] );
-			$m['Şekil']                   = $spec['shape_name'];
-			$m['Ölçü']                    = sprintf( '%s × %s cm', self::num( $spec['dims_mm'][0] / 10 ), self::num( $spec['dims_mm'][1] / 10 ) );
-			$m['Fotoğraf']                = $meta['photo_name'] ?? 'foto';
-			$m['Kasa rengi']              = P3DP_Core::color_name( $spec['case_color'] ) . ' (' . strtoupper( $spec['case_color'] ) . ')';
-			$m['Akrep ve yelkovan']       = $spec['hand_name'];
+			$m[ __( 'Shape', 'personalized-3d-prints' ) ] = $spec['shape_name'];
+			$m[ __( 'Dimensions', 'personalized-3d-prints' ) ] = sprintf( '%s × %s cm', self::num( $spec['dims_mm'][0] / 10 ), self::num( $spec['dims_mm'][1] / 10 ) );
+			$m[ __( 'Photo', 'personalized-3d-prints' ) ] = $meta['photo_name'] ?? 'photo';
+			$m[ __( 'Case color', 'personalized-3d-prints' ) ] = P3DP_Core::color_name( $spec['case_color'] ) . ' (' . strtoupper( $spec['case_color'] ) . ')';
+			$m[ __( 'Hands', 'personalized-3d-prints' ) ] = $spec['hand_name'];
 			return $m;
 		}
 		if ( 'text' === $spec['type'] ) {
-			$m['Yazı']        = $spec['text'];
-			$m['Harf boyutu'] = self::num( $spec['size_cm'] ) . ' cm';
-			$m['Harf sayısı'] = $spec['letter_count'] . ' × ' . self::money( $spec['unit_price'] );
+			$m[ __( 'Text', 'personalized-3d-prints' ) ] = $spec['text'];
+			$m[ __( 'Letter size', 'personalized-3d-prints' ) ] = self::num( $spec['size_cm'] ) . ' cm';
+			$m[ __( 'Letters', 'personalized-3d-prints' ) ] = $spec['letter_count'] . ' × ' . self::money( $spec['unit_price'] );
 		} else {
 			if ( 'text' === $spec['source'] ) {
-				$m['Yazı'] = $spec['text'];
+				$m[ __( 'Text', 'personalized-3d-prints' ) ] = $spec['text'];
 				if ( ! empty( $spec['font_name'] ) ) {
-					$m['Yazı tipi'] = $spec['font_name'];
+					$m[ __( 'Font', 'personalized-3d-prints' ) ] = $spec['font_name'];
 				}
 			} else {
 				$meta              = P3DP_Uploads::meta( $spec['upload'] );
-				$m['Logo dosyası'] = $meta['logo_name'] ?? 'logo';
+				$m[ __( 'Logo file', 'personalized-3d-prints' ) ] = $meta['logo_name'] ?? 'logo';
 			}
 			if ( ! empty( $spec['orient'] ) ) {
-				$m['Yön'] = 'dikey' === $spec['orient'] ? 'Dikey' : 'Yatay';
+				$m[ __( 'Orientation', 'personalized-3d-prints' ) ] = 'dikey' === $spec['orient'] ? __( 'Vertical', 'personalized-3d-prints' ) : __( 'Horizontal', 'personalized-3d-prints' );
 			}
-			$m['Boyut'] = self::num( $spec['size_cm'] ) . ' cm' . ( $spec['dims_mm'] ? sprintf( ' (%s × %s cm)', self::num( $spec['dims_mm'][0] / 10 ), self::num( $spec['dims_mm'][1] / 10 ) ) : '' );
+			$m[ __( 'Size', 'personalized-3d-prints' ) ] = self::num( $spec['size_cm'] ) . ' cm' . ( $spec['dims_mm'] ? sprintf( ' (%s × %s cm)', self::num( $spec['dims_mm'][0] / 10 ), self::num( $spec['dims_mm'][1] / 10 ) ) : '' );
 			if ( $spec['plate_color'] ) {
-				$m['Taban rengi'] = P3DP_Core::color_name( $spec['plate_color'] ) . ' (' . strtoupper( $spec['plate_color'] ) . ')';
+				$m[ __( 'Base color', 'personalized-3d-prints' ) ] = P3DP_Core::color_name( $spec['plate_color'] ) . ' (' . strtoupper( $spec['plate_color'] ) . ')';
 			}
 		}
-		$m['Renk'] = self::colors_text( $spec );
+		$m[ __( 'Color', 'personalized-3d-prints' ) ] = self::colors_text( $spec );
 		return $m;
 	}
 
@@ -169,7 +169,7 @@ class P3DP_Cart {
 			$order_item->add_meta_data( $k, $v, true );
 		}
 		if ( 'text' === $spec['type'] ) {
-			$order_item->add_meta_data( 'Slicer ölçeği', self::num( $spec['scale_pct'] ) . ' %', true );
+			$order_item->add_meta_data( __( 'Slicer scale', 'personalized-3d-prints' ), self::num( $spec['scale_pct'] ) . ' %', true );
 		}
 		$order_item->add_meta_data( '_p3dp', $spec, true );
 	}
@@ -194,6 +194,7 @@ class P3DP_Cart {
 	}
 
 	public static function num( $n ) {
-		return rtrim( rtrim( number_format( (float) $n, 3, ',', '' ), '0' ), ',' );
+		$sep = function_exists( 'wc_get_price_decimal_separator' ) ? wc_get_price_decimal_separator() : '.';
+		return rtrim( rtrim( number_format( (float) $n, 3, $sep, '' ), '0' ), $sep );
 	}
 }

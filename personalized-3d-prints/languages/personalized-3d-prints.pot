@@ -1,0 +1,1953 @@
+# Copyright (C) 2026 AnlBey
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Personalized 3D Prints 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/personalized-3d-prints\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-20T11:25:16+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: personalized-3d-prints\n"
+
+#. Plugin Name of the plugin
+#: personalized-3d-prints.php
+#: includes/class-admin.php:76
+#: includes/class-admin.php:225
+#: includes/class-admin.php:728
+msgid "Personalized 3D Prints"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: personalized-3d-prints.php
+msgid "https://github.com/AnlBey/personalized-3d-prints"
+msgstr ""
+
+#. Description of the plugin
+#: personalized-3d-prints.php
+msgid "A 3D print configurator for WooCommerce: letters/names, logos, keychains, photo wall clocks and desk clocks. Live 3D preview, instant price, color choice, logo upload without an account and print-ready STL files in the order screen."
+msgstr ""
+
+#. Author of the plugin
+#: personalized-3d-prints.php
+msgid "AnlBey"
+msgstr ""
+
+#. Author URI of the plugin
+#: personalized-3d-prints.php
+msgid "https://github.com/AnlBey"
+msgstr ""
+
+#. translators: %s: currency symbol
+#: includes/class-admin.php:32
+#, php-format
+msgid "Price (%s)"
+msgstr ""
+
+#: includes/class-admin.php:36
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:46
+msgid "Personalized 3D Prints:"
+msgstr ""
+
+#: includes/class-admin.php:46
+msgid "Design products cannot be purchased until you set and save your prices."
+msgstr ""
+
+#: includes/class-admin.php:46
+msgid "Go to settings"
+msgstr ""
+
+#: includes/class-admin.php:57
+msgid "Personalized print design"
+msgstr ""
+
+#: includes/class-admin.php:59
+msgid "None (regular product)"
+msgstr ""
+
+#: includes/class-admin.php:60
+msgid "If selected, the product page shows a 3D preview and design fields, and the price is calculated automatically."
+msgstr ""
+
+#: includes/class-admin.php:88
+msgid "up to"
+msgstr ""
+
+#: includes/class-admin.php:89
+msgid "cm:"
+msgstr ""
+
+#: includes/class-admin.php:111
+#: includes/class-admin.php:534
+#: includes/class-core.php:18
+#: includes/class-frontend.php:50
+msgid "Photo Desk Clock"
+msgstr ""
+
+#: includes/class-admin.php:111
+#: includes/class-core.php:17
+msgid "Wall Clock"
+msgstr ""
+
+#: includes/class-admin.php:113
+msgid "The case, movement and stand dimensions are also used for the \"Teaching Desk Clock\"."
+msgstr ""
+
+#: includes/class-admin.php:121
+#: includes/class-admin.php:123
+msgid "Size (cm)"
+msgstr ""
+
+#: includes/class-admin.php:121
+msgid "Diameter for round and sun, side for square. 15 cm is recommended."
+msgstr ""
+
+#: includes/class-admin.php:123
+msgid "Diameter for round and sun, side for square, long side for rectangles. 25 cm is recommended for a 27 cm print bed."
+msgstr ""
+
+#: includes/class-admin.php:124
+msgid "Rectangle short side (cm)"
+msgstr ""
+
+#: includes/class-admin.php:124
+msgid "A 4:3 ratio for a 25 cm long side is 18.75 cm."
+msgstr ""
+
+#: includes/class-admin.php:126
+msgid "Corner radius (mm)"
+msgstr ""
+
+#: includes/class-admin.php:127
+msgid "Sun: number of waves"
+msgstr ""
+
+#: includes/class-admin.php:128
+msgid "Sun: wave depth (mm)"
+msgstr ""
+
+#: includes/class-admin.php:129
+msgid "Case and movement"
+msgstr ""
+
+#: includes/class-admin.php:130
+msgid "Visible front frame (mm)"
+msgstr ""
+
+#: includes/class-admin.php:131
+msgid "Ledge the face rests on (mm)"
+msgstr ""
+
+#: includes/class-admin.php:132
+msgid "Pocket depth (mm)"
+msgstr ""
+
+#: includes/class-admin.php:133
+msgid "Face clearance (mm)"
+msgstr ""
+
+#: includes/class-admin.php:134
+msgid "Back wall (mm)"
+msgstr ""
+
+#: includes/class-admin.php:135
+msgid "Inner depth (mm)"
+msgstr ""
+
+#: includes/class-admin.php:136
+msgid "Movement width (mm)"
+msgstr ""
+
+#: includes/class-admin.php:136
+msgid "Assumes the common square quartz movement (56 x 56 x 16 mm, 1 AA battery). Measure yours with a caliper."
+msgstr ""
+
+#: includes/class-admin.php:136
+msgid "These dimensions are used for all desk clocks."
+msgstr ""
+
+#: includes/class-admin.php:137
+msgid "Movement height (mm)"
+msgstr ""
+
+#: includes/class-admin.php:138
+msgid "Movement depth (mm)"
+msgstr ""
+
+#: includes/class-admin.php:139
+msgid "Shaft offset above the body center (mm)"
+msgstr ""
+
+#: includes/class-admin.php:140
+msgid "Pocket clearance (mm, each side)"
+msgstr ""
+
+#: includes/class-admin.php:140
+msgid "The movement press-fits into the pocket at the back. 0.3-0.5 mm is recommended; reduce it if loose."
+msgstr ""
+
+#: includes/class-admin.php:141
+msgid "Pocket wall (mm)"
+msgstr ""
+
+#: includes/class-admin.php:142
+msgid "Shaft hole diameter (mm)"
+msgstr ""
+
+#: includes/class-admin.php:144
+msgid "Back stand"
+msgstr ""
+
+#: includes/class-admin.php:145
+msgid "Clock tilt back (degrees)"
+msgstr ""
+
+#: includes/class-admin.php:146
+msgid "Stand angle (degrees)"
+msgstr ""
+
+#: includes/class-admin.php:147
+msgid "Stand width (mm)"
+msgstr ""
+
+#: includes/class-admin.php:148
+msgid "Stand thickness (mm)"
+msgstr ""
+
+#: includes/class-admin.php:148
+msgid "The stand slides into the slot below the pocket from the back."
+msgstr ""
+
+#: includes/class-admin.php:149
+msgid "Length inside the slot (mm)"
+msgstr ""
+
+#: includes/class-admin.php:150
+msgid "Straight part behind the case (mm)"
+msgstr ""
+
+#: includes/class-admin.php:151
+#: includes/class-admin.php:212
+msgid "Slot clearance (mm)"
+msgstr ""
+
+#: includes/class-admin.php:153
+msgid "3D painting (face)"
+msgstr ""
+
+#: includes/class-admin.php:154
+msgid "Resolution (mm)"
+msgstr ""
+
+#: includes/class-admin.php:154
+msgid "Between 0.3 and 1 mm. 0.4 mm is recommended; smaller values make the file larger."
+msgstr ""
+
+#: includes/class-admin.php:155
+msgid "Layer height (mm)"
+msgstr ""
+
+#: includes/class-admin.php:156
+msgid "Maximum thickness (mm)"
+msgstr ""
+
+#: includes/class-admin.php:157
+msgid "Filaments (bottom to top)"
+msgstr ""
+
+#: includes/class-admin.php:157
+#: includes/class-admin.php:695
+msgid "Head"
+msgstr ""
+
+#: includes/class-admin.php:157
+msgid "Name"
+msgstr ""
+
+#: includes/class-admin.php:157
+#: includes/class-admin.php:715
+#: includes/class-admin.php:742
+#: includes/class-cart.php:159
+#: includes/class-desk.php:223
+#: includes/class-frontend.php:297
+#: includes/class-stl.php:247
+#: assets/js/designer.js:4225
+msgid "Color"
+msgstr ""
+
+#: includes/class-admin.php:157
+msgid "Starts at (mm)"
+msgstr ""
+
+#: includes/class-admin.php:171
+msgid "TD: the thickness at which the filament fully covers the one below (HueForge value). Starts at: the height where you switch to that filament; it must be a multiple of the layer height. The customer preview is calculated from these values."
+msgstr ""
+
+#: includes/class-admin.php:179
+#: includes/class-admin.php:535
+#: includes/class-core.php:19
+#: includes/class-frontend.php:51
+msgid "Teaching Desk Clock"
+msgstr ""
+
+#: includes/class-admin.php:181
+msgid "Colored segment thickness (mm)"
+msgstr ""
+
+#: includes/class-admin.php:182
+#: includes/class-admin.php:205
+msgid "Number relief (mm)"
+msgstr ""
+
+#: includes/class-admin.php:183
+#: includes/class-admin.php:190
+msgid "Name maximum (characters)"
+msgstr ""
+
+#: includes/class-admin.php:184
+msgid "Face size, case, movement and stand come from the Photo Desk Clock settings (round)."
+msgstr ""
+
+#: includes/class-admin.php:185
+#: includes/class-admin.php:536
+#: includes/class-core.php:20
+#: includes/class-frontend.php:52
+msgid "Animal Desk Clock"
+msgstr ""
+
+#: includes/class-admin.php:187
+msgid "Figure height (mm)"
+msgstr ""
+
+#: includes/class-admin.php:188
+msgid "Figure thickness (mm)"
+msgstr ""
+
+#: includes/class-admin.php:188
+msgid "If it is less than the movement depth plus the face thickness, the movement sticks out at the back."
+msgstr ""
+
+#: includes/class-admin.php:189
+msgid "Detail relief (mm)"
+msgstr ""
+
+#: includes/class-admin.php:191
+#: includes/class-admin.php:537
+#: includes/class-core.php:21
+#: includes/class-frontend.php:53
+msgid "Logo Desk Clock"
+msgstr ""
+
+#: includes/class-admin.php:193
+msgid "Body width (mm)"
+msgstr ""
+
+#: includes/class-admin.php:194
+msgid "Body height (mm)"
+msgstr ""
+
+#: includes/class-admin.php:195
+msgid "Body thickness (mm)"
+msgstr ""
+
+#: includes/class-admin.php:196
+msgid "Logo relief (mm)"
+msgstr ""
+
+#: includes/class-admin.php:197
+msgid "Text maximum (characters)"
+msgstr ""
+
+#: includes/class-admin.php:198
+msgid "Face and base (animal and logo clocks)"
+msgstr ""
+
+#: includes/class-admin.php:202
+msgid "The movement (sized as in the Photo Desk Clock settings) fits into the pocket at the back of the body; the separately printed face sits in a pocket at the front."
+msgstr ""
+
+#: includes/class-admin.php:203
+msgid "Face diameter (mm)"
+msgstr ""
+
+#: includes/class-admin.php:204
+msgid "Face thickness (mm)"
+msgstr ""
+
+#: includes/class-admin.php:206
+msgid "Face pocket clearance (mm)"
+msgstr ""
+
+#: includes/class-admin.php:207
+msgid "Wall in front of the pocket (mm)"
+msgstr ""
+
+#: includes/class-admin.php:208
+msgid "Grip ribs in the pocket (mm, 0: none)"
+msgstr ""
+
+#: includes/class-admin.php:209
+msgid "Base depth (mm)"
+msgstr ""
+
+#: includes/class-admin.php:210
+msgid "Base height (mm)"
+msgstr ""
+
+#: includes/class-admin.php:211
+msgid "Base slot depth (mm)"
+msgstr ""
+
+#: includes/class-admin.php:230
+msgid "The prices below are examples. Design products cannot be purchased until you enter your own prices and click Save."
+msgstr ""
+
+#: includes/class-admin.php:233
+msgid "Products"
+msgstr ""
+
+#: includes/class-admin.php:250
+msgid "edit"
+msgstr ""
+
+#: includes/class-admin.php:257
+msgid "Create product (draft)"
+msgstr ""
+
+#: includes/class-admin.php:266
+msgid "Add ready-made images to products without one"
+msgstr ""
+
+#: includes/class-admin.php:267
+msgid "Uses the preview images bundled with the plugin as product images (products that already have an image are not changed)."
+msgstr ""
+
+#: includes/class-admin.php:274
+#: includes/class-admin.php:649
+#: includes/class-core.php:14
+msgid "Letters / Name"
+msgstr ""
+
+#: includes/class-admin.php:276
+msgid "Smallest letter (cm)"
+msgstr ""
+
+#: includes/class-admin.php:277
+msgid "Largest letter (cm)"
+msgstr ""
+
+#: includes/class-admin.php:278
+#: includes/class-admin.php:287
+#: includes/class-admin.php:296
+msgid "Size step (cm)"
+msgstr ""
+
+#: includes/class-admin.php:278
+msgid "With 1, only whole centimeters can be chosen. With 0.5, values like 4.5 cm fall into the next price tier."
+msgstr ""
+
+#: includes/class-admin.php:279
+msgid "Maximum characters"
+msgstr ""
+
+#: includes/class-admin.php:280
+#: includes/class-frontend.php:357
+msgid "Price per letter"
+msgstr ""
+
+#: includes/class-admin.php:285
+#: includes/class-admin.php:294
+msgid "Smallest (cm)"
+msgstr ""
+
+#: includes/class-admin.php:286
+#: includes/class-admin.php:295
+msgid "Largest (cm)"
+msgstr ""
+
+#: includes/class-admin.php:288
+msgid "Thickness (mm)"
+msgstr ""
+
+#: includes/class-admin.php:289
+msgid "Price (by longest side)"
+msgstr ""
+
+#: includes/class-admin.php:292
+#: includes/class-core.php:16
+#: includes/class-frontend.php:48
+msgid "Keychain"
+msgstr ""
+
+#: includes/class-admin.php:297
+msgid "Base thickness (mm)"
+msgstr ""
+
+#: includes/class-admin.php:298
+msgid "Relief height (mm)"
+msgstr ""
+
+#. translators: %s: currency symbol
+#: includes/class-admin.php:299
+#, php-format
+msgid "Chain fee (%s, per item)"
+msgstr ""
+
+#. translators: %s: currency symbol
+#: includes/class-admin.php:299
+msgid "Keychain price = price of the design + chain. A logo keychain uses the logo tiers (longest side); a text keychain uses the smallest per-letter price."
+msgstr ""
+
+#: includes/class-admin.php:310
+msgid "IP check (for the upload limit): seen by the server"
+msgstr ""
+
+#: includes/class-admin.php:310
+msgid "used by the plugin"
+msgstr ""
+
+#: includes/class-admin.php:311
+msgid "File storage:"
+msgstr ""
+
+#: includes/class-admin.php:311
+msgid "inside the uploads folder, in a folder with an unguessable name"
+msgstr ""
+
+#: includes/class-admin.php:311
+msgid "outside the site root (not reachable from the web)"
+msgstr ""
+
+#: includes/class-admin.php:313
+msgid "Colors and uploads"
+msgstr ""
+
+#: includes/class-admin.php:315
+msgid "Page that shows the design cards"
+msgstr ""
+
+#: includes/class-admin.php:321
+msgid "— None (I will use the shortcode) —"
+msgstr ""
+
+#: includes/class-admin.php:326
+msgid "Cards for your published design products are added to the top of the selected page. You can also place the shortcode anywhere:"
+msgstr ""
+
+#: includes/class-admin.php:328
+msgid "Disk limit for pending uploads (MB)"
+msgstr ""
+
+#: includes/class-admin.php:329
+msgid "If design files that have not become orders exceed this limit, new uploads are refused (protects against disk-filling attacks). These files are deleted automatically after 3 days."
+msgstr ""
+
+#: includes/class-admin.php:330
+msgid "Keep order files (days)"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "0: forever. For example, with 180 the customer's uploaded logo/photo and print files are deleted after 180 days (personal data retention)."
+msgstr ""
+
+#: includes/class-admin.php:332
+msgid "Color palette"
+msgstr ""
+
+#: includes/class-admin.php:334
+msgid "One color per line: name and #RRGGBB code. Customers can also pick any RGB color."
+msgstr ""
+
+#: includes/class-admin.php:336
+msgid "Maximum logo file size (MB)"
+msgstr ""
+
+#: includes/class-admin.php:337
+msgid "Minimum logo size (pixels)"
+msgstr ""
+
+#: includes/class-admin.php:339
+msgid "Save"
+msgstr ""
+
+#: includes/class-admin.php:342
+msgid "Letter STL files"
+msgstr ""
+
+#: includes/class-admin.php:343
+msgid "Upload these to download the letters as STL files scaled to the ordered size in the order screen. File names: a.stl … z.stl and c_cedilla, g_breve, i_dot, o_umlaut, s_cedilla, u_umlaut (.stl). You can select the letter ZIPs from the plugin's GitHub page directly."
+msgstr ""
+
+#: includes/class-admin.php:352
+msgid "Installed:"
+msgstr ""
+
+#: includes/class-admin.php:353
+msgid "Missing:"
+msgstr ""
+
+#: includes/class-admin.php:358
+msgid "Upload STL"
+msgstr ""
+
+#: includes/class-admin.php:359
+msgid "Server upload limit (total per upload):"
+msgstr ""
+
+#: includes/class-admin.php:359
+msgid "If you exceed it, upload in several batches."
+msgstr ""
+
+#: includes/class-admin.php:381
+#: includes/class-admin.php:443
+#: includes/class-admin.php:526
+#: includes/class-admin.php:558
+#: includes/class-stl.php:95
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/class-admin.php:437
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-admin.php:448
+msgid "No file selected."
+msgstr ""
+
+#: includes/class-admin.php:465
+msgid "(the server has no ZIP support)"
+msgstr ""
+
+#: includes/class-admin.php:504
+msgid "Uploaded:"
+msgstr ""
+
+#: includes/class-admin.php:504
+msgid "No files were uploaded."
+msgstr ""
+
+#: includes/class-admin.php:506
+msgid "Skipped:"
+msgstr ""
+
+#: includes/class-admin.php:506
+msgid "(the file name must be one from the list and the file must be a binary STL within the size limit)."
+msgstr ""
+
+#: includes/class-admin.php:530
+msgid "Personalized 3D Letters and Names"
+msgstr ""
+
+#: includes/class-admin.php:530
+msgid "Type your name or any text, choose the letter size and color, and rotate it in the 3D preview."
+msgstr ""
+
+#: includes/class-admin.php:531
+msgid "3D Logo Print"
+msgstr ""
+
+#: includes/class-admin.php:531
+msgid "Upload your logo as JPG or PNG, choose the size and colors, and see the price instantly."
+msgstr ""
+
+#: includes/class-admin.php:532
+msgid "Personalized Keychain"
+msgstr ""
+
+#: includes/class-admin.php:532
+msgid "A keychain with your logo or name: see it with its ring and chain in the preview."
+msgstr ""
+
+#: includes/class-admin.php:533
+#: includes/class-frontend.php:49
+msgid "Photo Wall Clock"
+msgstr ""
+
+#: includes/class-admin.php:533
+msgid "Upload your photo, choose the shape and case color. The face is printed layer by layer with 4 filaments using the \"3D painting\" technique."
+msgstr ""
+
+#: includes/class-admin.php:534
+msgid "Upload your photo, choose the shape and case color. The 15 cm face is printed with 4 filaments using the \"3D painting\" technique; it stands on the desk with its back stand."
+msgstr ""
+
+#: includes/class-admin.php:535
+msgid "Teach kids to tell time with a face that has colored segments, numbers and minutes. Choose the colors and add a name."
+msgstr ""
+
+#: includes/class-admin.php:536
+msgid "Bear, cat, owl or dinosaur: choose the colors and we will put the name on the base. Decorative; not suitable for children under 3."
+msgstr ""
+
+#: includes/class-admin.php:537
+msgid "Upload your logo, choose the body and base color and add your slogan. For offices and gifts."
+msgstr ""
+
+#: includes/class-admin.php:540
+msgid "Invalid type."
+msgstr ""
+
+#: includes/class-admin.php:600
+msgid "Image added:"
+msgstr ""
+
+#: includes/class-admin.php:600
+msgid "No products without an image were found."
+msgstr ""
+
+#: includes/class-admin.php:630
+msgid "Print info (Personalized 3D Prints)"
+msgstr ""
+
+#: includes/class-admin.php:657
+msgid "Quantity:"
+msgstr ""
+
+#: includes/class-admin.php:665
+#: includes/class-cart.php:127
+#: includes/class-desk.php:206
+msgid "Product"
+msgstr ""
+
+#: includes/class-admin.php:675
+#: includes/class-admin.php:698
+#: includes/class-admin.php:726
+#: includes/class-admin.php:754
+msgid "Download all as ZIP"
+msgstr ""
+
+#: includes/class-admin.php:683
+#: includes/class-admin.php:749
+msgid "Original logo"
+msgstr ""
+
+#: includes/class-admin.php:685
+msgid "The ZIP includes a print and assembly note."
+msgstr ""
+
+#: includes/class-admin.php:692
+msgid "Case:"
+msgstr ""
+
+#: includes/class-admin.php:692
+msgid "Hands:"
+msgstr ""
+
+#: includes/class-admin.php:693
+msgid "Face filaments"
+msgstr ""
+
+#. translators: %s: layer height in mm
+#: includes/class-admin.php:693
+#, php-format
+msgid "layer %s mm, 100%% infill"
+msgstr ""
+
+#. translators: %s: height in mm
+#: includes/class-admin.php:695
+#, php-format
+msgid "after %s mm"
+msgstr ""
+
+#. translators: %s: height in mm
+#: includes/class-admin.php:695
+msgid "start"
+msgstr ""
+
+#: includes/class-admin.php:699
+msgid "Face STL"
+msgstr ""
+
+#: includes/class-admin.php:700
+msgid "Case STL"
+msgstr ""
+
+#: includes/class-admin.php:702
+msgid "Stand STL"
+msgstr ""
+
+#: includes/class-admin.php:705
+msgid "Original photo"
+msgstr ""
+
+#: includes/class-admin.php:707
+msgid "The ZIP includes a print note (filament swap heights). The face STL is large (~50-70 MB); compressed in the ZIP it is ~8 MB."
+msgstr ""
+
+#: includes/class-admin.php:713
+#: includes/class-admin.php:736
+msgid "Size:"
+msgstr ""
+
+#: includes/class-admin.php:713
+msgid "Slicer scale:"
+msgstr ""
+
+#: includes/class-admin.php:713
+msgid "Letters:"
+msgstr ""
+
+#: includes/class-admin.php:715
+msgid "Letter"
+msgstr ""
+
+#: includes/class-admin.php:715
+msgid "Qty"
+msgstr ""
+
+#: includes/class-admin.php:715
+msgid "Width"
+msgstr ""
+
+#: includes/class-admin.php:715
+msgid "Height"
+msgstr ""
+
+#: includes/class-admin.php:715
+msgid "Thickness"
+msgstr ""
+
+#: includes/class-admin.php:723
+msgid "Scaled STL"
+msgstr ""
+
+#: includes/class-admin.php:723
+msgid "not uploaded"
+msgstr ""
+
+#: includes/class-admin.php:728
+msgid "Some letter STL files are not uploaded. Upload them on the settings page:"
+msgstr ""
+
+#: includes/class-admin.php:738
+msgid "thickness"
+msgstr ""
+
+#: includes/class-admin.php:740
+#: includes/class-stl.php:198
+msgid "Colors:"
+msgstr ""
+
+#: includes/class-admin.php:745
+#: includes/class-stl.php:200
+msgid "Base:"
+msgstr ""
+
+#: includes/class-admin.php:755
+msgid "The STL parts were generated at real size (mm) from the design the customer saw on screen. Each color is a separate part; combine them in place for multi-color printing. Check the logo conversion before printing."
+msgstr ""
+
+#: includes/class-cart.php:40
+msgid "This product is not available for sale yet."
+msgstr ""
+
+#: includes/class-cart.php:86
+msgid "A custom design in your cart has expired and was removed. Please design it again."
+msgstr ""
+
+#: includes/class-cart.php:130
+msgid "Shape"
+msgstr ""
+
+#: includes/class-cart.php:131
+#: includes/class-frontend.php:361
+#: includes/class-frontend.php:419
+#: includes/class-frontend.php:496
+msgid "Dimensions"
+msgstr ""
+
+#: includes/class-cart.php:132
+msgid "Photo"
+msgstr ""
+
+#: includes/class-cart.php:133
+msgid "Case color"
+msgstr ""
+
+#: includes/class-cart.php:134
+msgid "Hands"
+msgstr ""
+
+#: includes/class-cart.php:138
+#: includes/class-cart.php:143
+#: includes/class-desk.php:215
+#: includes/class-frontend.php:324
+#: assets/js/designer.js:4225
+msgid "Text"
+msgstr ""
+
+#: includes/class-cart.php:139
+msgid "Letter size"
+msgstr ""
+
+#: includes/class-cart.php:140
+#: includes/class-frontend.php:356
+msgid "Letters"
+msgstr ""
+
+#: includes/class-cart.php:145
+#: includes/class-desk.php:217
+#: includes/class-frontend.php:249
+msgid "Font"
+msgstr ""
+
+#: includes/class-cart.php:149
+#: includes/class-desk.php:212
+msgid "Logo file"
+msgstr ""
+
+#: includes/class-cart.php:152
+#: includes/class-frontend.php:329
+msgid "Orientation"
+msgstr ""
+
+#: includes/class-cart.php:152
+msgid "Vertical"
+msgstr ""
+
+#: includes/class-cart.php:152
+#: includes/class-frontend.php:331
+msgid "Horizontal"
+msgstr ""
+
+#: includes/class-cart.php:154
+msgid "Size"
+msgstr ""
+
+#: includes/class-cart.php:156
+#: includes/class-frontend.php:347
+msgid "Base color"
+msgstr ""
+
+#: includes/class-cart.php:172
+msgid "Slicer scale"
+msgstr ""
+
+#: includes/class-clock.php:21
+#: includes/class-clock.php:27
+msgid "Round"
+msgstr ""
+
+#: includes/class-clock.php:22
+#: includes/class-clock.php:28
+msgid "Sun (wavy)"
+msgstr ""
+
+#: includes/class-clock.php:23
+#: includes/class-clock.php:29
+msgid "Square"
+msgstr ""
+
+#: includes/class-clock.php:30
+msgid "Rectangle (landscape)"
+msgstr ""
+
+#: includes/class-clock.php:31
+msgid "Rectangle (portrait)"
+msgstr ""
+
+#: includes/class-clock.php:37
+#: includes/class-clock.php:82
+#: includes/class-core.php:107
+msgid "Black"
+msgstr ""
+
+#: includes/class-clock.php:38
+#: includes/class-clock.php:79
+#: includes/class-core.php:106
+msgid "White"
+msgstr ""
+
+#: includes/class-clock.php:39
+#: includes/class-core.php:119
+msgid "Gold"
+msgstr ""
+
+#: includes/class-clock.php:40
+#: includes/class-core.php:120
+msgid "Silver"
+msgstr ""
+
+#: includes/class-clock.php:80
+msgid "Light gray"
+msgstr ""
+
+#: includes/class-clock.php:81
+msgid "Dark gray"
+msgstr ""
+
+#. translators: 1: layer height, 2: first layer height, 3: maximum thickness (mm)
+#: includes/class-clock.php:349
+#, php-format
+msgid ""
+"FACE (3D painting)\n"
+"Layer height %1$s mm (first layer %2$s mm), 100%% infill, 2-3 walls.\n"
+"Print face up without changing the scale. Maximum thickness %3$s mm.\n"
+""
+msgstr ""
+
+#. translators: 1: filament name, 2: color code
+#: includes/class-clock.php:353
+#, php-format
+msgid ""
+"Filament 1 (%1$s %2$s): starts at 0 mm.\n"
+""
+msgstr ""
+
+#. translators: 1: filament number, 2: filament name, 3: color code, 4: height in mm
+#: includes/class-clock.php:356
+#, php-format
+msgid ""
+"Filament %1$d (%2$s %3$s): switch at the first layer above %4$s mm.\n"
+""
+msgstr ""
+
+#: includes/class-clock.php:359
+msgid ""
+"Snapmaker U1 / Orca: after slicing, right-click that layer on the layer slider and choose the matching head with \"Change filament\".\n"
+""
+msgstr ""
+
+#. translators: 1: pocket width, 2: pocket height, 3: depth, 4: clearance, 5: shaft hole (all mm)
+#: includes/class-clock.php:365
+#, php-format
+msgid ""
+"\n"
+"CASE\n"
+"Print with the back on the bed, no supports needed. Movement pocket (inside) %1$s x %2$s mm, depth %3$s mm.\n"
+"ASSEMBLY: 1) Seat the face in the pocket at the front of the case (%4$s mm clearance at the edges); glue at the edge if needed.\n"
+"2) Push the movement into the pocket at the back with the shaft facing forward; the pocket holds it tightly at the sides and the movement rests against the back of the face.\n"
+"3) The shaft comes out through the %5$s mm hole in the face: tighten the washer and nut, then fit the hands. The movement is held between the pocket and the nut. If it is loose, reduce the pocket clearance in the settings.\n"
+""
+msgstr ""
+
+#. translators: 1: insertion length in mm, 2: tilt in degrees
+#: includes/class-clock.php:373
+#, php-format
+msgid ""
+"\n"
+"STAND\n"
+"Print on its side (wide face on the bed), no supports needed. Push the straight tab of the stand %1$s mm into the slot at the back of the case (just below the movement pocket); fit the movement after the stand. The clock leans back %2$s degrees.\n"
+""
+msgstr ""
+
+#: includes/class-clock.php:437
+msgid "The face image could not be read."
+msgstr ""
+
+#: includes/class-clock.php:445
+msgid "The face image size does not match this shape."
+msgstr ""
+
+#. translators: %s: shape name
+#: includes/class-clock.php:621
+#, php-format
+msgid "%s: the movement pocket does not fit inside the case."
+msgstr ""
+
+#: includes/class-clock.php:627
+msgid "The movement is deeper than the inner depth."
+msgstr ""
+
+#: includes/class-core.php:15
+#: includes/class-frontend.php:319
+msgid "Logo"
+msgstr ""
+
+#: includes/class-core.php:28
+msgid "Rounded (Nunito)"
+msgstr ""
+
+#: includes/class-core.php:65
+msgid "Bubble Letters"
+msgstr ""
+
+#: includes/class-core.php:108
+msgid "Gray"
+msgstr ""
+
+#: includes/class-core.php:109
+msgid "Red"
+msgstr ""
+
+#: includes/class-core.php:110
+msgid "Orange"
+msgstr ""
+
+#: includes/class-core.php:111
+msgid "Yellow"
+msgstr ""
+
+#: includes/class-core.php:112
+msgid "Green"
+msgstr ""
+
+#: includes/class-core.php:113
+msgid "Light Blue"
+msgstr ""
+
+#: includes/class-core.php:114
+msgid "Blue"
+msgstr ""
+
+#: includes/class-core.php:115
+msgid "Navy"
+msgstr ""
+
+#: includes/class-core.php:116
+msgid "Purple"
+msgstr ""
+
+#: includes/class-core.php:117
+msgid "Pink"
+msgstr ""
+
+#: includes/class-core.php:118
+msgid "Brown"
+msgstr ""
+
+#: includes/class-core.php:293
+msgid "Custom"
+msgstr ""
+
+#: includes/class-core.php:320
+#: includes/class-core.php:329
+msgid "Invalid product type."
+msgstr ""
+
+#. translators: 1: minimum size, 2: maximum size
+#: includes/class-core.php:334
+#, php-format
+msgid "The size must be between %1$s and %2$s cm."
+msgstr ""
+
+#: includes/class-core.php:352
+#: includes/class-core.php:373
+msgid "Please enter the text to print."
+msgstr ""
+
+#. translators: %d: maximum number of characters
+#: includes/class-core.php:355
+#: includes/class-desk.php:141
+#, php-format
+msgid "The text can be at most %d characters."
+msgstr ""
+
+#: includes/class-core.php:370
+#: assets/js/designer.js:4225
+msgid "These characters cannot be printed:"
+msgstr ""
+
+#: includes/class-core.php:416
+msgid "Please choose a color."
+msgstr ""
+
+#: includes/class-core.php:420
+#: includes/class-desk.php:184
+#: assets/js/desk.js:4226
+msgid "Please upload your logo."
+msgstr ""
+
+#: includes/class-core.php:425
+msgid "Please enter the keychain text."
+msgstr ""
+
+#: includes/class-core.php:428
+msgid "The keychain text can be at most 20 characters."
+msgstr ""
+
+#: includes/class-core.php:438
+#: includes/class-desk.php:133
+msgid "The design files could not be uploaded, please try again."
+msgstr ""
+
+#: includes/class-core.php:443
+#: includes/class-core.php:479
+#: includes/class-desk.php:137
+msgid "The design files do not match this product. Please refresh the page and try again."
+msgstr ""
+
+#: includes/class-core.php:447
+msgid "The design size does not match the selected size. Please refresh the page and try again."
+msgstr ""
+
+#: includes/class-core.php:471
+msgid "Please choose the clock shape."
+msgstr ""
+
+#: includes/class-core.php:475
+#: assets/js/clock.js:4225
+msgid "Please upload your photo."
+msgstr ""
+
+#: includes/class-core.php:485
+msgid "The design files are out of date. Please refresh the page and try again."
+msgstr ""
+
+#: includes/class-core.php:489
+msgid "Please choose the case color."
+msgstr ""
+
+#: includes/class-core.php:499
+msgid "Please choose the hands color."
+msgstr ""
+
+#: includes/class-desk.php:21
+msgid "Bear"
+msgstr ""
+
+#: includes/class-desk.php:22
+msgid "Cat"
+msgstr ""
+
+#: includes/class-desk.php:23
+msgid "Owl"
+msgstr ""
+
+#: includes/class-desk.php:24
+msgid "Dinosaur"
+msgstr ""
+
+#: includes/class-desk.php:110
+msgid "The face diameter does not cover the movement pocket: make the face larger."
+msgstr ""
+
+#. translators: %s: product type name
+#: includes/class-desk.php:115
+#, php-format
+msgid "%s: the body is too thin for the movement (it sticks out more than 3 mm at the back)."
+msgstr ""
+
+#. translators: %s: thickness in mm
+#: includes/class-desk.php:120
+#, php-format
+msgid "Face + front wall %s mm: the shaft thread of most standard movements clamps at most 4-5 mm, choose your movement accordingly."
+msgstr ""
+
+#: includes/class-desk.php:123
+msgid "The grip ribs are much larger than the pocket clearance: the movement may not fit."
+msgstr ""
+
+#: includes/class-desk.php:145
+msgid "Please choose the colors."
+msgstr ""
+
+#: includes/class-desk.php:158
+msgid "The design size does not match this product. Please refresh the page and try again."
+msgstr ""
+
+#: includes/class-desk.php:178
+msgid "Please choose an animal."
+msgstr ""
+
+#: includes/class-desk.php:197
+#: assets/js/desk.js:4226
+msgid "Segment 1"
+msgstr ""
+
+#: includes/class-desk.php:197
+#: assets/js/desk.js:4226
+msgid "Segment 2"
+msgstr ""
+
+#: includes/class-desk.php:197
+#: assets/js/desk.js:4226
+msgid "Segment 3"
+msgstr ""
+
+#: includes/class-desk.php:197
+#: assets/js/desk.js:4226
+msgid "Numbers and text"
+msgstr ""
+
+#: includes/class-desk.php:197
+#: assets/js/desk.js:4226
+msgid "Case and stand"
+msgstr ""
+
+#: includes/class-desk.php:200
+#: assets/js/desk.js:4226
+msgid "Body"
+msgstr ""
+
+#: includes/class-desk.php:200
+#: assets/js/desk.js:4226
+msgid "Light details and face"
+msgstr ""
+
+#: includes/class-desk.php:200
+#: assets/js/desk.js:4226
+msgid "Dark details, numbers and name"
+msgstr ""
+
+#: includes/class-desk.php:200
+#: assets/js/designer.js:4225
+#: assets/js/desk.js:4226
+msgid "Base"
+msgstr ""
+
+#: includes/class-desk.php:202
+#: assets/js/desk.js:4226
+msgid "Body and face"
+msgstr ""
+
+#: includes/class-desk.php:202
+#: assets/js/desk.js:4226
+msgid "Base, text and numbers"
+msgstr ""
+
+#: includes/class-desk.php:202
+#: assets/js/desk.js:4226
+msgid "Logo color 1"
+msgstr ""
+
+#: includes/class-desk.php:202
+#: assets/js/desk.js:4226
+msgid "Logo color 2"
+msgstr ""
+
+#: includes/class-desk.php:202
+#: assets/js/desk.js:4226
+msgid "Logo color 3"
+msgstr ""
+
+#: includes/class-desk.php:208
+msgid "Figure"
+msgstr ""
+
+#: includes/class-desk.php:215
+msgctxt "person name"
+msgid "Name"
+msgstr ""
+
+#: includes/class-desk.php:225
+#: includes/class-frontend.php:403
+msgid "Colors"
+msgstr ""
+
+#: includes/class-desk.php:234
+msgid ""
+"FACE: the parca-* files are combined in place (each color is a separate part; on a multi-head printer each goes to its own head). Print face up, 100% infill.\n"
+""
+msgstr ""
+
+#. translators: 1-3: movement size, 4: shaft hole, 5: face thickness (mm)
+#: includes/class-desk.php:236
+#, php-format
+msgid ""
+"MOVEMENT: quartz (assumed %1$s x %2$s x %3$s mm, shaft hole %4$s mm), AA battery. The face is %5$s mm thick.\n"
+""
+msgstr ""
+
+#: includes/class-desk.php:238
+msgid ""
+"Case and stand: case_round.stl and stand_round.stl (same as the photo desk clock), in the 'Case and stand' color.\n"
+""
+msgstr ""
+
+#. translators: 1-3: movement size, 4: shaft (mm)
+#: includes/class-desk.php:244
+#, php-format
+msgid ""
+"MOVEMENT: standard square quartz (assumed %1$s x %2$s x %3$s mm, shaft %4$s mm), AA battery. Same as the photo desk clock.\n"
+""
+msgstr ""
+
+#. translators: 1: grip rib size, 2: wall thickness (mm)
+#: includes/class-desk.php:246
+#, php-format
+msgid ""
+"BODY: print lying on its back (front up), no supports needed. Movement pocket at the back (with %1$s mm grip ribs at the edges), a %2$s mm wall with a shaft hole in front of it, and a face pocket at the front. Detail parts are combined in place with the body.\n"
+""
+msgstr ""
+
+#. translators: 1: diameter, 2: thickness, 3: relief (mm)
+#: includes/class-desk.php:248
+#, php-format
+msgid ""
+"FACE: the kadran-* parts (diameter %1$s mm, %2$s mm thick + %3$s mm relief) are printed face up and combined in place.\n"
+""
+msgstr ""
+
+#. translators: 1: slot depth, 2: clearance (mm)
+#: includes/class-desk.php:250
+#, php-format
+msgid ""
+"BASE: print as is. The flat bottom edge of the body sits in the %1$s mm slot in the base (%2$s mm clearance); glue it if needed.\n"
+""
+msgstr ""
+
+#: includes/class-desk.php:252
+msgid ""
+"ASSEMBLY: 1) Seat the face in the pocket at the front of the body. 2) Push the movement into the pocket at the back with the shaft facing forward; the shaft comes out through the hole in the middle of the face. 3) Tighten the washer and nut: the face and the front wall of the body are clamped to the movement, which holds the movement in the body. Fit the hands. 4) Fit the body into the base.\n"
+""
+msgstr ""
+
+#: includes/class-desk.php:255
+msgid ""
+"CHILDREN'S PRODUCT: do not use button cells. The product is decorative and not suitable for children under 3.\n"
+""
+msgstr ""
+
+#: includes/class-frontend.php:46
+msgid "Letters and Names"
+msgstr ""
+
+#. translators: 1: minimum size, 2: maximum size (cm)
+#: includes/class-frontend.php:46
+#, php-format
+msgid "Any text you like in %1$s-%2$s cm letters, in any color."
+msgstr ""
+
+#. translators: 1: minimum size, 2: maximum size (cm)
+#: includes/class-frontend.php:47
+msgid "3D Logo"
+msgstr ""
+
+#. translators: 1: minimum size, 2: maximum size (cm)
+#: includes/class-frontend.php:47
+msgid "Upload your logo as JPG or PNG and we turn it into a 3D relief."
+msgstr ""
+
+#: includes/class-frontend.php:48
+msgid "A keychain with your logo or name, with ring and chain."
+msgstr ""
+
+#: includes/class-frontend.php:49
+msgid "Upload your photo and we print the face with the 3D painting technique."
+msgstr ""
+
+#: includes/class-frontend.php:50
+msgid "Your photo on a 15 cm face, standing on your desk."
+msgstr ""
+
+#: includes/class-frontend.php:51
+msgid "A face with colored segments, numbers and minutes that teaches time."
+msgstr ""
+
+#: includes/class-frontend.php:52
+msgid "Bear, cat, owl or dinosaur; you choose the colors and the name."
+msgstr ""
+
+#: includes/class-frontend.php:53
+msgid "An office or gift clock with your logo."
+msgstr ""
+
+#: includes/class-frontend.php:69
+#: includes/class-frontend.php:536
+msgid "Design"
+msgstr ""
+
+#: includes/class-frontend.php:75
+msgid "Design it yourself, see the price instantly"
+msgstr ""
+
+#: includes/class-frontend.php:75
+msgid "Rotate your name, logo or keychain in the 3D preview; choose the size and color and see the price instantly."
+msgstr ""
+
+#. translators: %s: price
+#: includes/class-frontend.php:84
+#, php-format
+msgid "From %s per letter"
+msgstr ""
+
+#. translators: %s: price
+#: includes/class-frontend.php:84
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#: includes/class-frontend.php:259
+msgid "Your logo (JPG or PNG)"
+msgstr ""
+
+#. translators: %s: size in MB
+#: includes/class-frontend.php:261
+#, php-format
+msgid "Up to %s MB. A PNG with a transparent background or a sharp logo on a plain background works best."
+msgstr ""
+
+#: includes/class-frontend.php:291
+msgid "Text to print"
+msgstr ""
+
+#: includes/class-frontend.php:292
+msgid "e.g. Emma Stone"
+msgstr ""
+
+#: includes/class-frontend.php:293
+msgid "Letters A-Z and Ç Ğ İ Ö Ş Ü. Spaces are free."
+msgstr ""
+
+#: includes/class-frontend.php:295
+msgid "Letter height"
+msgstr ""
+
+#: includes/class-frontend.php:298
+msgid "Color each letter separately"
+msgstr ""
+
+#: includes/class-frontend.php:303
+msgid "Logo size (longest side)"
+msgstr ""
+
+#: includes/class-frontend.php:305
+msgid "Number of colors"
+msgstr ""
+
+#: includes/class-frontend.php:307
+#: includes/class-frontend.php:336
+#: includes/class-frontend.php:390
+msgid "1 color"
+msgstr ""
+
+#: includes/class-frontend.php:308
+#: includes/class-frontend.php:337
+#: includes/class-frontend.php:391
+msgid "2 colors"
+msgstr ""
+
+#: includes/class-frontend.php:309
+#: includes/class-frontend.php:338
+#: includes/class-frontend.php:392
+msgid "3 colors"
+msgstr ""
+
+#: includes/class-frontend.php:310
+msgid "4 colors"
+msgstr ""
+
+#: includes/class-frontend.php:312
+msgid "We detect the colors in your logo automatically. You can change each color below."
+msgstr ""
+
+#: includes/class-frontend.php:318
+msgid "On the keychain"
+msgstr ""
+
+#: includes/class-frontend.php:320
+msgid "Text / name"
+msgstr ""
+
+#: includes/class-frontend.php:325
+msgid "e.g. Mia"
+msgstr ""
+
+#: includes/class-frontend.php:330
+msgid "Vertical (ring at the top, text top to bottom)"
+msgstr ""
+
+#: includes/class-frontend.php:334
+#: includes/class-frontend.php:388
+msgid "Logo colors"
+msgstr ""
+
+#: includes/class-frontend.php:341
+msgid "Keychain length (longest side)"
+msgstr ""
+
+#: includes/class-frontend.php:343
+msgid "Relief color"
+msgstr ""
+
+#: includes/class-frontend.php:359
+msgid "Price for this size"
+msgstr ""
+
+#: includes/class-frontend.php:362
+#: includes/class-frontend.php:420
+#: includes/class-frontend.php:497
+msgid "Total"
+msgstr ""
+
+#: includes/class-frontend.php:377
+msgid "1. Animal"
+msgstr ""
+
+#: includes/class-frontend.php:397
+msgid "Slogan or company name (optional)"
+msgstr ""
+
+#: includes/class-frontend.php:397
+msgid "Name (optional)"
+msgstr ""
+
+#: includes/class-frontend.php:398
+msgid "e.g. Studio 3D"
+msgstr ""
+
+#: includes/class-frontend.php:398
+msgid "e.g. Emma"
+msgstr ""
+
+#. translators: %d: maximum characters
+#: includes/class-frontend.php:399
+#, php-format
+msgid "Up to %d characters."
+msgstr ""
+
+#. translators: %d: maximum characters
+#: includes/class-frontend.php:399
+msgid "The name goes on the front of the base."
+msgstr ""
+
+#. translators: %d: maximum characters
+#: includes/class-frontend.php:399
+msgid "The name goes on the lower half of the face."
+msgstr ""
+
+#. translators: %d: maximum characters
+#: includes/class-frontend.php:399
+msgid "It goes below the body."
+msgstr ""
+
+#: includes/class-frontend.php:408
+msgid "Silent movement with one AA battery (battery not included). The clock stands on the desk with its back stand."
+msgstr ""
+
+#: includes/class-frontend.php:410
+msgid "Silent movement with one AA battery (battery not included), with hands. This is a decorative product, not a toy; not suitable for children under 3."
+msgstr ""
+
+#: includes/class-frontend.php:412
+msgid "Silent movement with one AA battery (battery not included), with hands. The body sits in the slot of the base."
+msgstr ""
+
+#: includes/class-frontend.php:444
+msgid "1. Shape"
+msgstr ""
+
+#: includes/class-frontend.php:456
+msgid "2. Photo (JPG or PNG)"
+msgstr ""
+
+#: includes/class-frontend.php:458
+msgid "Choose a sharp, well-lit photo. The face is printed in black-and-white tones, layer by layer with 4 filaments (\"3D painting\")."
+msgstr ""
+
+#: includes/class-frontend.php:462
+msgid "3. Place the photo on the face"
+msgstr ""
+
+#: includes/class-frontend.php:464
+msgid "Drag the photo to move it; zoom with the wheel or two fingers. The area inside the dashed line is printed."
+msgstr ""
+
+#: includes/class-frontend.php:466
+msgid "Zoom"
+msgstr ""
+
+#: includes/class-frontend.php:467
+msgid "Rotate"
+msgstr ""
+
+#: includes/class-frontend.php:468
+msgid "Brightness"
+msgstr ""
+
+#: includes/class-frontend.php:469
+msgid "Contrast"
+msgstr ""
+
+#: includes/class-frontend.php:472
+msgid "Fit to face"
+msgstr ""
+
+#: includes/class-frontend.php:473
+msgid "Turn 90°"
+msgstr ""
+
+#: includes/class-frontend.php:474
+msgid "Hour marks"
+msgstr ""
+
+#: includes/class-frontend.php:479
+msgid "4. Case color (edge, back and stand)"
+msgstr ""
+
+#: includes/class-frontend.php:479
+msgid "4. Case color (edge and back)"
+msgstr ""
+
+#: includes/class-frontend.php:484
+msgid "5. Hands"
+msgstr ""
+
+#: includes/class-frontend.php:490
+msgid "Movement with one AA battery (battery not included). The clock leans back slightly on its stand."
+msgstr ""
+
+#: includes/class-frontend.php:490
+msgid "Silent movement with one AA battery (battery not included). The battery goes in from the back and the clock hangs from the movement's hook."
+msgstr ""
+
+#: includes/class-stl.php:100
+msgid "Print info not found."
+msgstr ""
+
+#: includes/class-stl.php:113
+msgid "File not found."
+msgstr ""
+
+#: includes/class-stl.php:139
+msgid "The STL file for this letter has not been uploaded."
+msgstr ""
+
+#: includes/class-stl.php:143
+msgid "The STL file is not in binary format."
+msgstr ""
+
+#: includes/class-stl.php:150
+msgid "The server has no ZIP support; download the files one by one."
+msgstr ""
+
+#. translators: 1: order number, 2: product type, 3: size in cm
+#: includes/class-stl.php:156
+#, php-format
+msgid ""
+"Order #%1$d\n"
+"Product: %2$s\n"
+"Size: %3$s cm\n"
+""
+msgstr ""
+
+#. translators: 1: text, 2: slicer scale percentage
+#: includes/class-stl.php:161
+#, php-format
+msgid ""
+"Text: %1$s\n"
+"Scale: %2$s%%\n"
+"\n"
+""
+msgstr ""
+
+#. translators: 1: letter, 2: count, 3: color, 4-6: dimensions in mm
+#: includes/class-stl.php:166
+#, php-format
+msgid ""
+"%1$s x%2$d  color %3$s  (%4$s x %5$s x %6$s mm)\n"
+""
+msgstr ""
+
+#. translators: 1: shape, 2-4: dimensions in mm, 5: case color, 6: hands color
+#: includes/class-stl.php:180
+#, php-format
+msgid ""
+"Shape: %1$s\n"
+"Dimensions: %2$s x %3$s x %4$s mm\n"
+"Case color: %5$s\n"
+"Hands: %6$s\n"
+"\n"
+""
+msgstr ""
+
+#: includes/class-stl.php:241
+msgid "Figure:"
+msgstr ""
+
+#: includes/class-stl.php:244
+msgid "Text:"
+msgstr ""
+
+#: includes/class-stl.php:258
+msgid "The face image was not found."
+msgstr ""
+
+#: includes/class-uploads.php:180
+msgid "Too many attempts, please try again a little later."
+msgstr ""
+
+#: includes/class-uploads.php:185
+msgid "We are very busy right now, please try again a little later."
+msgstr ""
+
+#: includes/class-uploads.php:193
+msgid "New designs cannot be accepted right now, please try again later."
+msgstr ""
+
+#: includes/class-uploads.php:199
+msgid "Invalid request."
+msgstr ""
+
+#. translators: %d: size in MB
+#: includes/class-uploads.php:219
+#, php-format
+msgid "The logo could not be uploaded. The file can be at most %d MB."
+msgstr ""
+
+#. translators: %d: size in MB
+#: includes/class-uploads.php:223
+#, php-format
+msgid "The logo can be at most %d MB."
+msgstr ""
+
+#: includes/class-uploads.php:228
+#: assets/js/clock.js:4225
+#: assets/js/designer.js:4225
+#: assets/js/desk.js:4226
+msgid "You can only upload JPG or PNG files."
+msgstr ""
+
+#. translators: %d: pixels
+#: includes/class-uploads.php:232
+#: assets/js/desk.js:4226
+#, php-format,js-format
+msgid "The logo is too small. It must be at least %d pixels."
+msgstr ""
+
+#: includes/class-uploads.php:237
+msgid "The logo could not be saved."
+msgstr ""
+
+#: includes/class-uploads.php:249
+msgid "Invalid shape."
+msgstr ""
+
+#: includes/class-uploads.php:256
+msgid "The clock face could not be created. Please refresh the page and try again."
+msgstr ""
+
+#: includes/class-uploads.php:260
+#: includes/class-uploads.php:271
+msgid "The file could not be saved."
+msgstr ""
+
+#: includes/class-uploads.php:266
+msgid "The photo could not be uploaded. It must be JPG or PNG (at most 8 MB)."
+msgstr ""
+
+#: includes/class-uploads.php:290
+msgid "The model file could not be uploaded (server file size limit). Please try a smaller size."
+msgstr ""
+
+#: includes/class-uploads.php:302
+msgid "The model file is invalid or too large. Please refresh the page and try again."
+msgstr ""
+
+#: includes/class-uploads.php:326
+msgid "The model file could not be created."
+msgstr ""
+
+#: personalized-3d-prints.php:53
+msgid "Personalized 3D Prints requires WooCommerce to be active."
+msgstr ""
+
+#: assets/js/clock.js:4225
+#: assets/js/designer.js:4225
+#: assets/js/desk.js:4226
+msgid "Drag to rotate, zoom with two fingers or the wheel"
+msgstr ""
+
+#: assets/js/clock.js:4225
+#: assets/js/designer.js:4225
+#: assets/js/desk.js:4226
+msgid "Loading…"
+msgstr ""
+
+#: assets/js/clock.js:4225
+#: assets/js/designer.js:4225
+#: assets/js/desk.js:4226
+msgid "Custom color (RGB)"
+msgstr ""
+
+#: assets/js/clock.js:4225
+msgid "Your photo"
+msgstr ""
+
+#: assets/js/clock.js:4225
+#, js-format
+msgid "thickness %s cm"
+msgstr ""
+
+#: assets/js/clock.js:4225
+msgid "The photo can be at most 30 MB."
+msgstr ""
+
+#: assets/js/clock.js:4225
+#, js-format
+msgid "The photo is small (%s). It can be printed, but a larger photo gives a sharper result."
+msgstr ""
+
+#: assets/js/clock.js:4225
+#, js-format
+msgid "%s uploaded. Place it on the face below."
+msgstr ""
+
+#: assets/js/clock.js:4225
+msgid "The photo could not be opened. Try another JPG or PNG."
+msgstr ""
+
+#: assets/js/clock.js:4225
+msgid "Case"
+msgstr ""
+
+#: assets/js/clock.js:4225
+#: assets/js/designer.js:4225
+#: assets/js/desk.js:4226
+msgid "The files could not be uploaded, please try again."
+msgstr ""
+
+#: assets/js/designer.js:4225
+#: assets/js/desk.js:4226
+msgid "The image could not be read."
+msgstr ""
+
+#: assets/js/designer.js:4225
+#, js-format
+msgid "You can type at most %d characters."
+msgstr ""
+
+#: assets/js/designer.js:4225
+msgid "All"
+msgstr ""
+
+#: assets/js/designer.js:4225
+#, js-format
+msgid "Width %1$s cm · Letter height %2$s cm"
+msgstr ""
+
+#: assets/js/designer.js:4225
+#, js-format
+msgid "The file can be at most %s MB."
+msgstr ""
+
+#: assets/js/designer.js:4225
+#, js-format
+msgid "The image is too small. It must be at least %d pixels wide or high."
+msgstr ""
+
+#: assets/js/designer.js:4225
+#: assets/js/desk.js:4226
+#, js-format
+msgid "%d pcs"
+msgstr ""
+
+#: assets/js/designer.js:4225
+msgid "No shape separate from the background was found in the logo. Try an image with a plain or transparent background."
+msgstr ""
+
+#: assets/js/designer.js:4225
+#, js-format
+msgid "Color %d"
+msgstr ""
+
+#: assets/js/desk.js:4226
+msgid "The model could not be created. Please refresh the page."
+msgstr ""
+
+#: assets/js/desk.js:4226
+msgid "Nothing printable was found in the logo. Try a logo with a plain or transparent background."
+msgstr ""
+
+#: assets/js/desk.js:4226
+#, js-format
+msgid "The logo can be at most %s MB."
+msgstr ""

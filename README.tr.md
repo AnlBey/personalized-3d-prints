@@ -9,7 +9,7 @@ Müşterin ürün sayfasında kendi tasarımını yapar, 3D önizlemede çevirip
 
 ![Demo: yazı yaz, boyutu değiştir, modeli çevir, fiyat anında güncellenir](docs/demo.gif)
 
-[**⬇ Eklentiyi indir (zip)**](dist/personalized-3d-prints-1.0.0.zip) · [Harf dosyaları](#harf-dosyaları) · [Kurulum](#kurulum) · [Güvenlik raporu](docs/GUVENLIK.md) · [SSS](#sss)
+[**⬇ Eklentiyi indir (zip)**](dist/personalized-3d-prints-1.1.0.zip) · [Harf dosyaları](#harf-dosyaları) · [Kurulum](#kurulum) · [Güvenlik raporu](docs/GUVENLIK.md) · [SSS](#sss)
 
 ---
 
@@ -44,7 +44,7 @@ Her ürünün sayfasında solda **3D önizleme** (kendi kendine döner; sürükl
 
 ### 🔤 Harf / İsim
 ![Harf / İsim](docs/screenshots/1-harf-isim.jpg)
-- Türk alfabesinin **29 harfi** (Ç Ğ İ Ö Ş Ü dahil) ve Q W X; küçük harf yazılsa da Türkçe kurala göre büyütülür (i → İ).
+- Türk alfabesinin **29 harfi** (Ç Ğ İ Ö Ş Ü dahil) ve Q W X; küçük harf yazılsa da büyütülür (Türkçe sitelerde Türkçe kurala göre: i → İ).
 - **Harf yüksekliği** kaydırma çubuğuyla (varsayılan 2-15 cm, adım ayarlanabilir); model önizlemede canlı büyür.
 - **Renk:** paletten ya da serbest RGB; "Harfleri ayrı ayrı renklendir" ile her harfe ayrı renk.
 - **Fiyat:** harf başına, boyuta göre kademeli (ör. 2-4 cm / 5-9 cm / 10-15 cm); boşluklar ücretsiz; en fazla karakter sayısı ayarlanabilir.
@@ -108,7 +108,7 @@ Sepette ve siparişte tasarımın özeti (yazı, boyut, renk adları ve kodları
 - **İlk kurulumda satış kilidi:** Ayarları bir kez kaydedene kadar tasarım ürünleri satın alınamaz (örnek fiyatlarla yanlışlıkla satış olmasın diye). Yönetici bu sırada deneme yapabilir.
 - **Renk paleti + özel RGB:** Kendi filament renklerini palete yazarsın; müşteri isterse istediği RGB rengini de seçer.
 - **Blok temalar ve klasik temalar:** Blok temalarda (WordPress'in varsayılan teması dahil) ve klasik temalarda ürün görseli yerine 3D sahne açılır.
-- **Tasarım kartları:** `[kisiye_ozel_baski]` kısa kodu (ya da ayarlardan seçilen sayfa) yayındaki tasarım ürünlerini kartlar halinde listeler.
+- **Tasarım kartları:** `[personalized_3d_prints]` kısa kodu (eski adı `[kisiye_ozel_baski]` de çalışır) (ya da ayarlardan seçilen sayfa) yayındaki tasarım ürünlerini kartlar halinde listeler.
 - **Hazır ürün görselleri:** Tek tıkla görseli olmayan tasarım ürünlerine örnek görsel eklenir.
 - **WooCommerce HPOS** (yeni sipariş tabloları) ve blok ödeme sayfası ile uyumlu.
 - **Mobil uyumlu:** iki parmakla döndürme/yakınlaştırma.
@@ -142,7 +142,7 @@ Testleri kendin çalıştırmak için: [`tests/security-tests.py`](tests/securit
 
 ## Kurulum
 
-1. [personalized-3d-prints-1.0.0.zip](dist/personalized-3d-prints-1.0.0.zip) dosyasını indir.
+1. [personalized-3d-prints-1.1.0.zip](dist/personalized-3d-prints-1.1.0.zip) dosyasını indir.
 2. WordPress: **Eklentiler > Yeni Ekle > Eklenti Yükle** > zip'i seç > **Şimdi Yükle** > **Etkinleştir**. (WooCommerce kurulu olmalı.)
 3. **WooCommerce > Kişiye Özel Baskı**: fiyatlarını ve ölçüleri gir, **Kaydet**.
 4. Aynı sayfada istediğin ürün tipleri için **"Ürün oluştur (taslak)"** de, ürünü düzenleyip yayınla. Var olan bir ürünü de tasarım ürünü yapabilirsin: Ürünü düzenle > Genel > "Özel baskı tasarımı".
@@ -165,7 +165,7 @@ Gereksinimler: WordPress 6.0+, PHP 7.4+, WooCommerce. Sunucuda dosya yükleme s�
 
 **Fiyatları nasıl ayarlarım?** Ayarlar sayfasında her ürün için "X cm'ye kadar Y" şeklinde kademeler var. Ara değerler bir üst kademeye girer. Harf/İsim'de fiyat harf başınadır, boşluklar ücretsizdir. Anahtarlık = tasarımın fiyatı + zincir ücreti.
 
-**Arayüz İngilizce olabilir mi?** Şu an arayüz Türkçe. Çeviri katkılarına açığız.
+**Arayüz hangi dillerde?** Ana dil İngilizce, Türkçe çeviri eklentiyle birlikte gelir: site dili Türkçe ise arayüz otomatik Türkçe olur. Başka diller için `languages/personalized-3d-prints.pot` şablonunu kullanabilirsin.
 
 **Temamda 3D önizleme görünmüyor.** Temanın ürün görseli alanı farklı bir sınıf kullanıyor olabilir. `p3dp_gallery_selector` filtresiyle o alanın CSS seçicisini verebilirsin.
 

@@ -18,26 +18,26 @@ class P3DP_Clock {
 	public static function shapes( $c = null ) {
 		if ( $c && ! empty( $c['desk'] ) ) {
 			return array(
-				'round'  => 'Yuvarlak',
-				'sun'    => 'Güneş (dalgalı)',
-				'square' => 'Kare',
+				'round'  => __( 'Round', 'personalized-3d-prints' ),
+				'sun'    => __( 'Sun (wavy)', 'personalized-3d-prints' ),
+				'square' => __( 'Square', 'personalized-3d-prints' ),
 			);
 		}
 		return array(
-			'round'  => 'Yuvarlak',
-			'sun'    => 'Güneş (dalgalı)',
-			'square' => 'Kare',
-			'rect'   => 'Dikdörtgen (yatay)',
-			'rectv'  => 'Dikdörtgen (dikey)',
+			'round'  => __( 'Round', 'personalized-3d-prints' ),
+			'sun'    => __( 'Sun (wavy)', 'personalized-3d-prints' ),
+			'square' => __( 'Square', 'personalized-3d-prints' ),
+			'rect'   => __( 'Rectangle (landscape)', 'personalized-3d-prints' ),
+			'rectv'  => __( 'Rectangle (portrait)', 'personalized-3d-prints' ),
 		);
 	}
 
 	public static function hands() {
 		return array(
-			array( 'name' => 'Siyah', 'hex' => '#1c1c1c' ),
-			array( 'name' => 'Beyaz', 'hex' => '#ffffff' ),
-			array( 'name' => 'Altın', 'hex' => '#d4af37' ),
-			array( 'name' => 'Gümüş', 'hex' => '#c0c0c0' ),
+			array( 'name' => __( 'Black', 'personalized-3d-prints' ), 'hex' => '#1c1c1c' ),
+			array( 'name' => __( 'White', 'personalized-3d-prints' ), 'hex' => '#ffffff' ),
+			array( 'name' => __( 'Gold', 'personalized-3d-prints' ), 'hex' => '#d4af37' ),
+			array( 'name' => __( 'Silver', 'personalized-3d-prints' ), 'hex' => '#c0c0c0' ),
 		);
 	}
 
@@ -76,10 +76,10 @@ class P3DP_Clock {
 			'tilt'       => 15,    // derece: saatin arkaya yatma açısı
 			'leg_angle'  => 25,    // derece: ayağın dikeyle açısı
 			'filaments'  => array(
-				array( 'name' => 'Beyaz', 'hex' => '#f2f2ee', 'td' => 2.6, 'from' => 0 ),
-				array( 'name' => 'Açık gri', 'hex' => '#a8aaad', 'td' => 1.8, 'from' => 1.2 ),
-				array( 'name' => 'Koyu gri', 'hex' => '#5b5e63', 'td' => 1.0, 'from' => 1.6 ),
-				array( 'name' => 'Siyah', 'hex' => '#1c1c1c', 'td' => 0.6, 'from' => 2.16 ),
+				array( 'name' => __( 'White', 'personalized-3d-prints' ), 'hex' => '#f2f2ee', 'td' => 2.6, 'from' => 0 ),
+				array( 'name' => __( 'Light gray', 'personalized-3d-prints' ), 'hex' => '#a8aaad', 'td' => 1.8, 'from' => 1.2 ),
+				array( 'name' => __( 'Dark gray', 'personalized-3d-prints' ), 'hex' => '#5b5e63', 'td' => 1.0, 'from' => 1.6 ),
+				array( 'name' => __( 'Black', 'personalized-3d-prints' ), 'hex' => '#1c1c1c', 'td' => 0.6, 'from' => 2.16 ),
 			),
 		);
 	}
@@ -346,19 +346,34 @@ class P3DP_Clock {
 		if ( ! $face ) {
 			return self::case_notes( $c );
 		}
-		$t = sprintf( "ON YUZ (3D boyama)\nKatman yuksekligi %s mm (ilk katman %s mm), dolgu %%100, duvar 2-3.\nYuz yukari bakacak sekilde, olcek degistirmeden basin. En kalin yer %s mm.\n", self::n( $c['layer'] ), self::n( 2 * $c['layer'] ), self::n( max( self::lut( $c ) ) ) );
-		$t .= sprintf( "Filament 1 (%s %s): 0 mm'den baslar.\n", $f[0]['name'], $f[0]['hex'] );
+		$t = sprintf( /* translators: 1: layer height, 2: first layer height, 3: maximum thickness (mm) */ __( 'FACE (3D painting)
+Layer height %1$s mm (first layer %2$s mm), 100%% infill, 2-3 walls.
+Print face up without changing the scale. Maximum thickness %3$s mm.
+', 'personalized-3d-prints' ), self::n( $c['layer'] ), self::n( 2 * $c['layer'] ), self::n( max( self::lut( $c ) ) ) );
+		$t .= sprintf( /* translators: 1: filament name, 2: color code */ __( 'Filament 1 (%1$s %2$s): starts at 0 mm.
+', 'personalized-3d-prints' ), $f[0]['name'], $f[0]['hex'] );
 		for ( $k = 1; $k < 4; $k++ ) {
-			$t .= sprintf( "Filament %d (%s %s): %s mm'nin ustundeki ilk katmanda gecin.\n", $k + 1, $f[ $k ]['name'], $f[ $k ]['hex'], self::n( $f[ $k ]['from'] ) );
+			$t .= sprintf( /* translators: 1: filament number, 2: filament name, 3: color code, 4: height in mm */ __( 'Filament %1$d (%2$s %3$s): switch at the first layer above %4$s mm.
+', 'personalized-3d-prints' ), $k + 1, $f[ $k ]['name'], $f[ $k ]['hex'], self::n( $f[ $k ]['from'] ) );
 		}
-		$t .= "Snapmaker U1 / Orca: dilimledikten sonra katman kaydirgacinda o katmana sag tiklayip \"Filament degistir\" ile ilgili kafayi secin.\n";
+		$t .= __( 'Snapmaker U1 / Orca: after slicing, right-click that layer on the layer slider and choose the matching head with "Change filament".
+', 'personalized-3d-prints' );
 		return $t . self::case_notes( $c );
 	}
 
 	private static function case_notes( $c ) {
-		$t = sprintf( "\nKASA\nArka yuz tablaya gelecek sekilde basin, destek gerekmez. Mekanizma yuvasi (ic olcu) %s x %s mm, derinlik %s mm.\nMONTAJ: 1) On yuzu kasanin onundeki cebe oturtun (kenarlardan %s mm bosluk), gerekirse kenardan yapistirin.\n2) Mekanizmayi arkadaki yuvaya, mili one bakacak sekilde itin; yuva mekanizmayi yanlardan sikica tutar, mekanizma on yuzun arkasina dayanir.\n3) Mil on yuzdeki %s mm delikten cikar: pulu ve somunu sikin, akrep ve yelkovani takin. Mekanizma, yuva ile somun arasinda sabitlenir. Gevsek gelirse panelden yuva boslugunu azaltin.\n", self::n( $c['mech_w'] + 2 * $c['fit'] ), self::n( $c['mech_h'] + 2 * $c['fit'] ), self::n( $c['depth'] ), self::n( $c['clearance'] ), self::n( $c['shaft'] ) );
+		$t = sprintf( /* translators: 1: pocket width, 2: pocket height, 3: depth, 4: clearance, 5: shaft hole (all mm) */ __( '
+CASE
+Print with the back on the bed, no supports needed. Movement pocket (inside) %1$s x %2$s mm, depth %3$s mm.
+ASSEMBLY: 1) Seat the face in the pocket at the front of the case (%4$s mm clearance at the edges); glue at the edge if needed.
+2) Push the movement into the pocket at the back with the shaft facing forward; the pocket holds it tightly at the sides and the movement rests against the back of the face.
+3) The shaft comes out through the %5$s mm hole in the face: tighten the washer and nut, then fit the hands. The movement is held between the pocket and the nut. If it is loose, reduce the pocket clearance in the settings.
+', 'personalized-3d-prints' ), self::n( $c['mech_w'] + 2 * $c['fit'] ), self::n( $c['mech_h'] + 2 * $c['fit'] ), self::n( $c['depth'] ), self::n( $c['clearance'] ), self::n( $c['shaft'] ) );
 		if ( ! empty( $c['leg'] ) ) {
-			$t .= sprintf( "\nAYAK\nYan yatik basin (genis yuzu tablada), destek gerekmez. Ayagin duz dilini kasanin arkasindaki kanala (mekanizma yuvasinin hemen alti) %s mm itin; mekanizmayi ayaktan sonra takin. Saat %s derece geriye yatik durur.\n", self::n( $c['leg_ins'] ), self::n( $c['tilt'] ) );
+			$t .= sprintf( /* translators: 1: insertion length in mm, 2: tilt in degrees */ __( '
+STAND
+Print on its side (wide face on the bed), no supports needed. Push the straight tab of the stand %1$s mm into the slot at the back of the case (just below the movement pocket); fit the movement after the stand. The clock leans back %2$s degrees.
+', 'personalized-3d-prints' ), self::n( $c['leg_ins'] ), self::n( $c['tilt'] ) );
 		}
 		return $t;
 	}
@@ -419,7 +434,7 @@ class P3DP_Clock {
 		$g  = self::face_grid( $c, $shape );
 		$im = @imagecreatefrompng( $png ); // phpcs:ignore
 		if ( ! $im ) {
-			return new WP_Error( 'p3dp_face', 'Ön yüz resmi okunamadı.' );
+			return new WP_Error( 'p3dp_face', __( 'The face image could not be read.', 'personalized-3d-prints' ) );
 		}
 		if ( ! imageistruecolor( $im ) ) {
 			imagepalettetotruecolor( $im );
@@ -427,7 +442,7 @@ class P3DP_Clock {
 		$W = $g['w'];
 		$H = $g['h'];
 		if ( imagesx( $im ) !== $W || imagesy( $im ) !== $H ) {
-			return new WP_Error( 'p3dp_face', 'Ön yüz resmi ölçüsü bu şekle uymuyor.' );
+			return new WP_Error( 'p3dp_face', __( 'The face image size does not match this shape.', 'personalized-3d-prints' ) );
 		}
 		$lut  = self::lut( $c );
 		$cell = $g['cell'];
@@ -602,13 +617,14 @@ class P3DP_Clock {
 			list( , $r ) = self::case_rings( $c, $sh );
 			foreach ( $r['s'] as $i => $rs ) {
 				if ( $rs > $r['i'][ $i ] - 1 ) {
-					$err[] = $sname . ': mekanizma yuvası iç boşluğa sığmıyor.';
+					/* translators: %s: shape name */
+					$err[] = sprintf( __( '%s: the movement pocket does not fit inside the case.', 'personalized-3d-prints' ), $sname );
 					break;
 				}
 			}
 		}
 		if ( $c['mech_d'] > $c['depth'] ) {
-			$err[] = 'Mekanizma kalınlığı iç derinlikten büyük.';
+			$err[] = __( 'The movement is deeper than the inner depth.', 'personalized-3d-prints' );
 		}
 		return $err;
 	}

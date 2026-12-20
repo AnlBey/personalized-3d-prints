@@ -1,5 +1,5 @@
 #!/bin/sh
-# WordPress'e yüklenecek temiz eklenti zip'ini dist/ klasörüne üretir.
+# Builds the clean plugin zip (for upload to WordPress) in dist/
 set -e
 VERSION=$(sed -n 's/^ \* Version: *//p' personalized-3d-prints/personalized-3d-prints.php)
 mkdir -p dist

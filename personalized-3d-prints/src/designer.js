@@ -15,8 +15,8 @@ function ready(fn) {
 	else document.addEventListener('DOMContentLoaded', fn);
 }
 
-const fmtNum = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString('tr-TR');
-const money = (n) => n.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' ' + cfg.currency;
+const fmtNum = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString(cfg.locale);
+const money = (n) => n.toLocaleString(cfg.locale, { maximumFractionDigits: 2 }) + ' ' + cfg.currency;
 
 function bandPrice(bands, size) {
 	const b = bands.slice().sort((a, c) => a.max - c.max);
@@ -169,7 +169,7 @@ ready(() => {
 	let platePanel = null;
 	if (el.plateColors) {
 		platePanel = new ColorPanel(el.plateColors, (t) => { state.plateColor = t[0].hex; recolor(); });
-		platePanel.setTargets([{ label: 'Taban', hex: state.plateColor }]);
+		platePanel.setTargets([{ label: __('Base', 'personalized-3d-prints'), hex: state.plateColor }]);
 	}
 
 	function recolor() {
@@ -213,7 +213,7 @@ ready(() => {
 		}
 		return geoCache.get(ch);
 	}
-	const normalizeText = (raw) => raw.replace(/\s+/g, ' ').trim().toLocaleUpperCase('tr-TR');
+	const normalizeText = (raw) => raw.replace(/\s+/g, ' ').trim().toLocaleUpperCase(cfg.trUpper ? 'tr-TR' : 'en-US');
 
 	let buildSeq = 0;
 	async function buildText() {
@@ -224,8 +224,8 @@ ready(() => {
 		const letters = chars.filter((c) => c !== ' ' && set.letters[c]);
 		const size = sizeVal();
 		const errs = [];
-		if (missing.length) errs.push('Bu karakterler basılamıyor: ' + missing.join(' '));
-		if (chars.length > tcfg.maxChars) errs.push('En fazla ' + tcfg.maxChars + ' karakter yazabilirsiniz.');
+		if (missing.length) errs.push(__('These characters cannot be printed:', 'personalized-3d-prints') + ' ' + missing.join(' '));
+		if (chars.length > tcfg.maxChars) errs.push(sprintf(/* translators: %d: maximum characters */ __('You can type at most %d characters.', 'personalized-3d-prints'), tcfg.maxChars));
 
 		// Renk hedefleri: harf sayısı değiştikçe mevcut renkleri koru.
 		const base = state.colors[0] || tcfg.defaultColor;
@@ -234,8 +234,8 @@ ready(() => {
 		const per = el.perLetter && el.perLetter.checked;
 		if (!per) state.colors = state.colors.map(() => base);
 		colorPanel.setTargets(per
-			? [{ label: 'Tümü', hex: base, all: true }].concat(letters.map((c, i) => ({ label: c, hex: state.colors[i] })))
-			: [{ label: 'Renk', hex: base, all: true }]);
+			? [{ label: __('All', 'personalized-3d-prints'), hex: base, all: true }].concat(letters.map((c, i) => ({ label: c, hex: state.colors[i] })))
+			: [{ label: __('Color', 'personalized-3d-prints'), hex: base, all: true }]);
 
 		const scale = (size * 10) / set.refHeight;
 		const gap = set.refHeight * 0.06;
@@ -267,7 +267,7 @@ ready(() => {
 		const sz = box.getSize(new THREE.Vector3());
 		state.dimsMm = [sz.x, sz.y];
 		stage.setLoading(false);
-		stage.update(letters.length ? `Genişlik ${fmtNum(sz.x / 10)} cm · Harf yüksekliği ${fmtNum(size)} cm` : '');
+		stage.update(letters.length ? sprintf(/* translators: 1: width, 2: letter height */ __('Width %1$s cm · Letter height %2$s cm', 'personalized-3d-prints'), fmtNum(sz.x / 10), fmtNum(size)) : '');
 
 		state.valid = letters.length > 0 && !errs.length;
 		showError(errs.join(' '));
@@ -288,19 +288,19 @@ ready(() => {
 		const maxB = cfg.maxUploadMb * 1024 * 1024;
 		if (!/^image\/(png|jpeg)$/.test(f.type)) {
 			el.file.value = '';
-			showError('Sadece JPG veya PNG yükleyebilirsiniz.');
+			showError(__('You can only upload JPG or PNG files.', 'personalized-3d-prints'));
 			return;
 		}
 		if (f.size > maxB) {
 			el.file.value = '';
-			showError(`Dosya en fazla ${cfg.maxUploadMb} MB olabilir.`);
+			showError(sprintf(/* translators: %s: size in MB */ __('The file can be at most %s MB.', 'personalized-3d-prints'), cfg.maxUploadMb));
 			return;
 		}
 		try {
 			const { img } = await IM.loadImageFile(f);
 			if (Math.max(img.naturalWidth, img.naturalHeight) < cfg.minPixels) {
 				el.file.value = '';
-				showError(`Görsel çok küçük. En az ${cfg.minPixels} piksel genişlik veya yükseklik olmalı.`);
+				showError(sprintf(/* translators: %d: pixels */ __('The image is too small. It must be at least %d pixels wide or high.', 'personalized-3d-prints'), cfg.minPixels));
 				return;
 			}
 			state.file = f;
@@ -329,7 +329,7 @@ ready(() => {
 
 	function setTotal(v) {
 		const qty = qtyEl ? Math.max(1, parseInt(qtyEl.value, 10) || 1) : 1;
-		el.total.textContent = v ? money(v * qty) + (qty > 1 ? ` (${qty} adet)` : '') : '-';
+		el.total.textContent = v ? money(v * qty) + (qty > 1 ? ' (' + sprintf(/* translators: %d: quantity */ __('%d pcs', 'personalized-3d-prints'), qty) + ')' : '') : '-';
 		if (button) button.disabled = !state.valid;
 	}
 
@@ -357,7 +357,7 @@ ready(() => {
 			const k = el.ncolors ? parseInt(el.ncolors.value, 10) || 1 : 1;
 			if (!state.seg || state.segK !== k) segmentNow();
 			if (state.seg.empty || !state.seg.colors.length) {
-				errs.push('Logoda arka plandan ayrılan bir şekil bulunamadı. Arka planı düz renk ya da saydam bir görsel deneyin.');
+				errs.push(__('No shape separate from the background was found in the logo. Try an image with a plain or transparent background.', 'personalized-3d-prints'));
 			}
 			regions = state.seg;
 		} else {
@@ -367,7 +367,7 @@ ready(() => {
 				stage.update('');
 				el.dims.textContent = '-';
 				setTotal(0);
-				colorPanel.setTargets([{ label: 'Yazı', hex: state.colors[0] || tcfg.defaultColor }]);
+				colorPanel.setTargets([{ label: __('Text', 'personalized-3d-prints'), hex: state.colors[0] || tcfg.defaultColor }]);
 				return;
 			}
 			const m = IM.textMask(t, tcfg.cells, type === 'keychain' ? fam(state.font) : '');
@@ -377,7 +377,7 @@ ready(() => {
 
 		if (!errs.length) {
 			const n = regions.colors.length;
-			colorPanel.setTargets(regions.colors.map((_, i) => ({ label: n > 1 ? `Renk ${i + 1}` : src === 'text' ? 'Yazı' : 'Logo', hex: state.colors[i] })));
+			colorPanel.setTargets(regions.colors.map((_, i) => ({ label: n > 1 ? sprintf(/* translators: %d: color number */ __('Color %d', 'personalized-3d-prints'), i + 1) : src === 'text' ? __('Text', 'personalized-3d-prints') : __('Logo', 'personalized-3d-prints'), hex: state.colors[i] })));
 			if (type === 'keychain' && src === 'text' && orient() === 'dikey') {
 				// Dikey anahtarlık: tasarım saat yönünde 90° döner, yazı yukarıdan aşağı okunur, halka üstte kalır.
 				const { w, h, labels } = regions;
@@ -529,7 +529,7 @@ ready(() => {
 				fd.append('preview', shot, 'onizleme.png');
 				const res = await fetch(cfg.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' });
 				const json = await res.json().catch(() => null);
-				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || 'Dosyalar yüklenemedi, lütfen tekrar deneyin.');
+				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || __('The files could not be uploaded, please try again.', 'personalized-3d-prints'));
 				el.hUpload.value = json.data.token;
 				state.uploadedFor = json.data.token;
 				if (!form.querySelector('input[name="add-to-cart"]') && button && button.name === 'add-to-cart') {

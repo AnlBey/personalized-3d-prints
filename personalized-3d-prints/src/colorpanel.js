@@ -28,7 +28,7 @@ export class ColorPanel {
 		});
 		const custom = document.createElement('label');
 		custom.className = 'p3dp-swatch p3dp-swatch--custom';
-		custom.title = 'Özel renk (RGB)';
+		custom.title = __('Custom color (RGB)', 'personalized-3d-prints');
 		this.input = document.createElement('input');
 		this.input.type = 'color';
 		this.input.addEventListener('input', () => this.pick(this.input.value));

@@ -92,12 +92,12 @@ class P3DP_STL {
 		$item_id = isset( $_GET['item'] ) ? absint( $_GET['item'] ) : 0;
 		check_admin_referer( 'p3dp_file_' . $item_id );
 		if ( ! current_user_can( 'edit_shop_orders' ) ) {
-			wp_die( 'Yetkiniz yok.', '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You do not have permission to do this.', 'personalized-3d-prints' ), '', array( 'response' => 403 ) );
 		}
 		$item = WC_Order_Factory::get_order_item( $item_id );
 		$spec = $item ? $item->get_meta( '_p3dp' ) : null;
 		if ( ! $spec ) {
-			wp_die( 'Baskı bilgisi bulunamadı.', '', array( 'response' => 404 ) );
+			wp_die( esc_html__( 'Print info not found.', 'personalized-3d-prints' ), '', array( 'response' => 404 ) );
 		}
 		$what  = isset( $_GET['what'] ) ? sanitize_text_field( wp_unslash( $_GET['what'] ) ) : '';
 		$order = $item->get_order_id();
@@ -110,9 +110,9 @@ class P3DP_STL {
 		if ( 0 === strpos( $what, 'design:' ) ) {
 			$p = P3DP_Uploads::file_path( $spec['upload'], substr( $what, 7 ) );
 			if ( ! $p ) {
-				wp_die( 'Dosya bulunamadı.', '', array( 'response' => 404 ) );
+				wp_die( esc_html__( 'File not found.', 'personalized-3d-prints' ), '', array( 'response' => 404 ) );
 			}
-			self::send( file_get_contents( $p ), sprintf( 'siparis%d_%s', $order, basename( $p ) ) ); // phpcs:ignore
+			self::send( file_get_contents( $p ), sprintf( 'order%d_%s', $order, basename( $p ) ) ); // phpcs:ignore
 		}
 
 		// Saatler: ön yüz, kasa ya da ayak STL'si (sipariş anındaki ayarlarla üretilir)
@@ -122,7 +122,7 @@ class P3DP_STL {
 			$tmp  = self::clock_part( $spec, $part );
 			nocache_headers();
 			header( 'Content-Type: model/stl' );
-			header( 'Content-Disposition: attachment; filename="' . sprintf( 'siparis%d_%s_%s.stl', $order, $parts[ $part ], sanitize_key( $spec['shape'] ) ) . '"' );
+			header( 'Content-Disposition: attachment; filename="' . sprintf( 'order%d_%s_%s.stl', $order, $parts[ $part ], sanitize_key( $spec['shape'] ) ) . '"' );
 			header( 'Content-Length: ' . filesize( $tmp ) );
 			header( 'X-Content-Type-Options: nosniff' );
 			readfile( $tmp ); // phpcs:ignore
@@ -136,28 +136,35 @@ class P3DP_STL {
 			$ok   = 'text' === ( $spec['type'] ?? '' ) && in_array( $slug, wp_list_pluck( (array) ( $spec['rows'] ?? array() ), 'slug' ), true );
 			$p    = $ok ? self::letter_path( $spec['set'], $slug ) : '';
 			if ( ! $p ) {
-				wp_die( 'Bu harfin STL dosyası yüklenmemiş.', '', array( 'response' => 404 ) );
+				wp_die( esc_html__( 'The STL file for this letter has not been uploaded.', 'personalized-3d-prints' ), '', array( 'response' => 404 ) );
 			}
 			$data = self::scale_binary( file_get_contents( $p ), $spec['scale_pct'] / 100 ); // phpcs:ignore
 			if ( null === $data ) {
-				wp_die( 'STL dosyası binary formatta değil.' );
+				wp_die( esc_html__( 'The STL file is not in binary format.', 'personalized-3d-prints' ) );
 			}
-			self::send( $data, sprintf( 'siparis%d_%s_%scm.stl', $order, $slug, $size ) );
+			self::send( $data, sprintf( 'order%d_%s_%scm.stl', $order, $slug, $size ) );
 		}
 
 		// Hepsi ZIP
 		if ( ! class_exists( 'ZipArchive' ) ) {
-			wp_die( 'Sunucuda ZIP desteği yok, dosyaları tek tek indirin.' );
+			wp_die( esc_html__( 'The server has no ZIP support; download the files one by one.', 'personalized-3d-prints' ) );
 		}
 		$tmp = wp_tempnam( 'p3dp' );
 		$zip = new ZipArchive();
 		$zip->open( $tmp, ZipArchive::OVERWRITE );
 		$clean = array();
-		$notes = sprintf( "Siparis #%d\nUrun: %s\nBoyut: %s cm\n", $order, $spec['type_name'], $size );
+		$notes = sprintf( /* translators: 1: order number, 2: product type, 3: size in cm */ __( 'Order #%1$d
+Product: %2$s
+Size: %3$s cm
+', 'personalized-3d-prints' ), $order, $spec['type_name'], $size );
 		if ( 'text' === $spec['type'] ) {
-			$notes .= sprintf( "Yazi: %s\nOlcek: %%%s\n\n", $spec['text'], $spec['scale_pct'] );
+			$notes .= sprintf( /* translators: 1: text, 2: slicer scale percentage */ __( 'Text: %1$s
+Scale: %2$s%%
+
+', 'personalized-3d-prints' ), $spec['text'], $spec['scale_pct'] );
 			foreach ( $spec['rows'] as $row ) {
-				$notes .= sprintf( "%s x%d  renk %s  (%s x %s x %s mm)\n", $row['letter'], $row['count'], $row['color'], $row['w_mm'], $row['h_mm'], $row['d_mm'] );
+				$notes .= sprintf( /* translators: 1: letter, 2: count, 3: color, 4-6: dimensions in mm */ __( '%1$s x%2$d  color %3$s  (%4$s x %5$s x %6$s mm)
+', 'personalized-3d-prints' ), $row['letter'], $row['count'], $row['color'], $row['w_mm'], $row['h_mm'], $row['d_mm'] );
 				$p = self::letter_path( $spec['set'], $row['slug'] );
 				$n = sprintf( '%s_%s_x%d.stl', $row['slug'], ltrim( $row['color'], '#' ), $row['count'] );
 				if ( $p && ! $zip->locateName( $n ) ) {
@@ -170,7 +177,12 @@ class P3DP_STL {
 		} elseif ( $parts ) {
 			if ( P3DP_Core::is_photo( $spec['type'] ) ) {
 				$c      = P3DP_Clock::normalize( $spec['clock'] );
-				$notes .= sprintf( "Sekil: %s\nOlcu: %s x %s x %s mm\nKasa rengi: %s\nAkrep/yelkovan: %s\n\n", $spec['shape_name'], $spec['dims_mm'][0], $spec['dims_mm'][1], $spec['dims_mm'][2], $spec['case_color'], $spec['hand_name'] );
+				$notes .= sprintf( /* translators: 1: shape, 2-4: dimensions in mm, 5: case color, 6: hands color */ __( 'Shape: %1$s
+Dimensions: %2$s x %3$s x %4$s mm
+Case color: %5$s
+Hands: %6$s
+
+', 'personalized-3d-prints' ), $spec['shape_name'], $spec['dims_mm'][0], $spec['dims_mm'][1], $spec['dims_mm'][2], $spec['case_color'], $spec['hand_name'] );
 				$notes .= P3DP_Clock::print_notes( $c );
 			} else {
 				$notes .= self::desk_header( $spec ) . P3DP_Desk::notes( $spec );
@@ -183,9 +195,9 @@ class P3DP_STL {
 		} elseif ( P3DP_Desk::is_desk( $spec['type'] ) ) {
 			$notes .= self::desk_header( $spec ) . P3DP_Desk::notes( $spec );
 		} else {
-			$notes .= 'Renkler: ' . implode( ', ', $spec['colors'] ) . "\n";
+			$notes .= __( 'Colors:', 'personalized-3d-prints' ) . ' ' . implode( ', ', $spec['colors'] ) . "\n";
 			if ( $spec['plate_color'] ) {
-				$notes .= 'Taban: ' . $spec['plate_color'] . "\n";
+				$notes .= __( 'Base:', 'personalized-3d-prints' ) . ' ' . $spec['plate_color'] . "\n";
 			}
 		}
 		if ( ! empty( $spec['upload'] ) ) {
@@ -197,26 +209,26 @@ class P3DP_STL {
 				}
 			}
 		}
-		$zip->addFromString( 'baski-bilgisi.txt', $notes );
+		$zip->addFromString( 'print-info.txt', $notes );
 		$zip->close();
 		foreach ( $clean as $f ) {
 			@unlink( $f ); // phpcs:ignore
 		}
 		$data = file_get_contents( $tmp ); // phpcs:ignore
 		@unlink( $tmp ); // phpcs:ignore
-		self::send( $data, sprintf( 'siparis%d_%s.zip', $order, $item_id ) );
+		self::send( $data, sprintf( 'order%d_%s.zip', $order, $item_id ) );
 	}
 
 	/** Sunucuda üretilen saat parçaları: anahtar => dosya adı. */
 	public static function clock_parts( $spec ) {
 		$p = array();
 		if ( P3DP_Core::is_photo( $spec['type'] ) ) {
-			$p['face'] = 'on-yuz';
+			$p['face'] = 'face';
 		}
 		if ( P3DP_Core::is_photo( $spec['type'] ) || 'deskdial' === $spec['type'] ) {
-			$p['case'] = 'kasa';
+			$p['case'] = 'case';
 			if ( ! empty( $spec['clock']['leg'] ) ) {
-				$p['leg'] = 'ayak';
+				$p['leg'] = 'stand';
 			}
 		}
 		return $p;
@@ -226,13 +238,13 @@ class P3DP_STL {
 		$roles = P3DP_Desk::color_roles( $spec['type'] );
 		$t     = '';
 		if ( ! empty( $spec['animal_name'] ) ) {
-			$t .= 'Figur: ' . $spec['animal_name'] . "\n";
+			$t .= __( 'Figure:', 'personalized-3d-prints' ) . ' ' . $spec['animal_name'] . "\n";
 		}
 		if ( '' !== $spec['text'] ) {
-			$t .= 'Yazi: ' . $spec['text'] . "\n";
+			$t .= __( 'Text:', 'personalized-3d-prints' ) . ' ' . $spec['text'] . "\n";
 		}
 		foreach ( $spec['colors'] as $i => $c ) {
-			$t .= ( $roles[ $i ] ?? 'Renk ' . ( $i + 1 ) ) . ': ' . $c . "\n";
+			$t .= ( $roles[ $i ] ?? __( 'Color', 'personalized-3d-prints' ) . ' ' . ( $i + 1 ) ) . ': ' . $c . "\n";
 		}
 		return $t . "\n";
 	}
@@ -243,7 +255,7 @@ class P3DP_STL {
 		$tmp = wp_tempnam( 'p3dp-' . $part );
 		if ( 'face' === $part ) {
 			$png = P3DP_Uploads::file_path( $spec['upload'], 'yuz.png' );
-			$r   = $png ? P3DP_Clock::face_stl( $c, $spec['shape'], $png, $tmp ) : new WP_Error( 'x', 'Ön yüz resmi bulunamadı.' );
+			$r   = $png ? P3DP_Clock::face_stl( $c, $spec['shape'], $png, $tmp ) : new WP_Error( 'x', __( 'The face image was not found.', 'personalized-3d-prints' ) );
 		} elseif ( 'leg' === $part ) {
 			$r = P3DP_Clock::leg_stl( $c, $spec['shape'], $tmp );
 		} else {

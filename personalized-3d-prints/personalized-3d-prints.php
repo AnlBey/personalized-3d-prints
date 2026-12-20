@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       Kişiye Özel Baskı (Personalized 3D Prints)
+ * Plugin Name:       Personalized 3D Prints
  * Plugin URI:        https://github.com/AnlBey/personalized-3d-prints
- * Description:       WooCommerce için 3D baskı tasarım sayfası: harf/isim, logo, anahtarlık, fotoğraflı duvar saati ve masa saatleri. 3D önizleme, canlı fiyat, renk seçimi, üyeliksiz logo yükleme ve sipariş detayında baskıya hazır STL dosyaları.
- * Version:           1.0.0
+ * Description:       A 3D print configurator for WooCommerce: letters/names, logos, keychains, photo wall clocks and desk clocks. Live 3D preview, instant price, color choice, logo upload without an account and print-ready STL files in the order screen.
+ * Version:           1.1.0
  * Author:            AnlBey
  * Author URI:        https://github.com/AnlBey
  * License:           GPL-2.0-or-later
@@ -12,13 +12,14 @@
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * Text Domain:       personalized-3d-prints
+ * Domain Path:       /languages
  *
  * @package Personalized3DPrints
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'P3DP_VERSION', '1.0.0' );
+define( 'P3DP_VERSION', '1.1.0' );
 define( 'P3DP_FILE', __FILE__ );
 define( 'P3DP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'P3DP_URL', plugin_dir_url( __FILE__ ) );
@@ -33,6 +34,15 @@ add_action(
 	}
 );
 
+// Bundled translations (Turkish). Language packs from translate.wordpress.org take precedence.
+add_action(
+	'init',
+	function () {
+		load_plugin_textdomain( 'personalized-3d-prints', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	},
+	0
+);
+
 add_action(
 	'plugins_loaded',
 	function () {
@@ -40,7 +50,7 @@ add_action(
 			add_action(
 				'admin_notices',
 				function () {
-					echo '<div class="notice notice-error"><p>Kişiye Özel Baskı eklentisi için WooCommerce etkin olmalı.</p></div>';
+					echo '<div class="notice notice-error"><p>' . esc_html__( 'Personalized 3D Prints requires WooCommerce to be active.', 'personalized-3d-prints' ) . '</p></div>';
 				}
 			);
 			return;

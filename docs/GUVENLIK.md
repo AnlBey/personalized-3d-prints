@@ -1,6 +1,6 @@
 # Güvenlik denetimi ve test sonuçları · Security audit and test results
 
-**Sürüm / Version:** 1.0.0 · **Tarih / Date:** 20 Aralık 2026
+**Sürüm / Version:** 1.0.0 (1.1.0 ile tekrar çalıştırıldı / re-run with 1.1.0: 32/32) · **Tarih / Date:** 20 Aralık 2026
 **Test ortamı / Test environment:** WordPress 7.2, WooCommerce 11.4.1, PHP 8.3, MariaDB, varsayılan blok tema, blok ödeme sayfası / default block theme, block checkout.
 
 **Sonuç / Result: 32/32 otomatik test + 4 elle yapılan test geçti. / 32/32 automated + 4 manual tests passed.**

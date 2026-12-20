@@ -18,10 +18,10 @@ class P3DP_Desk {
 
 	public static function animals() {
 		return array(
-			'bear' => 'Ayı',
-			'cat'  => 'Kedi',
-			'owl'  => 'Baykuş',
-			'dino' => 'Dinozor',
+			'bear' => __( 'Bear', 'personalized-3d-prints' ),
+			'cat'  => __( 'Cat', 'personalized-3d-prints' ),
+			'owl'  => __( 'Owl', 'personalized-3d-prints' ),
+			'dino' => __( 'Dinosaur', 'personalized-3d-prints' ),
 		);
 	}
 
@@ -107,18 +107,20 @@ class P3DP_Desk {
 		$m   = self::mech( $s );
 		$err = array();
 		if ( $m['dial'] < hypot( $m['mech_w'] + 2 * $m['fit'], $m['mech_h'] + 2 * $m['fit'] ) + 6 ) {
-			$err[] = 'Kadran çapı, mekanizma yuvasını örtmüyor: kadranı büyütün.';
+			$err[] = __( 'The face diameter does not cover the movement pocket: make the face larger.', 'personalized-3d-prints' );
 		}
 		foreach ( array( 'deskanimal', 'desklogo' ) as $t ) {
 			if ( $m['mech_d'] + $m['dial_t'] + $m['wall'] > $s[ $t ]['thick'] + 3 ) {
-				$err[] = P3DP_Core::types()[ $t ] . ': gövde, mekanizma için ince (arkadan 3 mm\'den fazla taşar).';
+				/* translators: %s: product type name */
+				$err[] = sprintf( __( '%s: the body is too thin for the movement (it sticks out more than 3 mm at the back).', 'personalized-3d-prints' ), P3DP_Core::types()[ $t ] );
 			}
 		}
 		if ( $m['dial_t'] + $m['wall'] > 5 ) {
-			$err[] = 'Kadran + ön duvar ' . ( $m['dial_t'] + $m['wall'] ) . ' mm: çoğu standart mekanizmanın mil vidası en fazla 4-5 mm sıkar, mekanizmayı buna göre seçin.';
+			/* translators: %s: thickness in mm */
+			$err[] = sprintf( __( 'Face + front wall %s mm: the shaft thread of most standard movements clamps at most 4-5 mm, choose your movement accordingly.', 'personalized-3d-prints' ), $m['dial_t'] + $m['wall'] );
 		}
 		if ( $m['rib'] > $m['fit'] + 0.3 ) {
-			$err[] = 'Tutunma çıkıntısı, yuva boşluğundan çok büyük: mekanizma yuvaya girmeyebilir.';
+			$err[] = __( 'The grip ribs are much larger than the pocket clearance: the movement may not fit.', 'personalized-3d-prints' );
 		}
 		return $err;
 	}
@@ -128,19 +130,19 @@ class P3DP_Desk {
 		$t     = $s[ $type ];
 		$token = preg_replace( '/[^a-f0-9]/', '', (string) ( $in['upload'] ?? '' ) );
 		if ( ! $token || ! P3DP_Uploads::exists( $token ) ) {
-			return new WP_Error( 'p3dp_upload', 'Tasarım dosyaları yüklenemedi, lütfen tekrar deneyin.' );
+			return new WP_Error( 'p3dp_upload', __( 'The design files could not be uploaded, please try again.', 'personalized-3d-prints' ) );
 		}
 		$um = P3DP_Uploads::meta( $token );
 		if ( ( $um['type'] ?? '' ) !== $type || empty( $um['parts'] ) || empty( $um['bbox'] ) ) {
-			return new WP_Error( 'p3dp_upload', 'Tasarım dosyaları bu ürünle eşleşmiyor, lütfen sayfayı yenileyip tekrar deneyin.' );
+			return new WP_Error( 'p3dp_upload', __( 'The design files do not match this product. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 		}
 		$text = trim( preg_replace( '/\s+/u', ' ', sanitize_text_field( (string) ( $in['text'] ?? '' ) ) ) );
 		if ( mb_strlen( $text, 'UTF-8' ) > (int) $t['max_chars'] ) {
-			return new WP_Error( 'p3dp_long', sprintf( 'Yazı en fazla %d karakter olabilir.', (int) $t['max_chars'] ) );
+			return new WP_Error( 'p3dp_long', sprintf( /* translators: %d: maximum number of characters */ __( 'The text can be at most %d characters.', 'personalized-3d-prints' ), (int) $t['max_chars'] ) );
 		}
 		$colors = P3DP_Core::sanitize_colors( $in['colors'] ?? '', count( self::color_roles( $type ) ) );
 		if ( count( $colors ) < ( 'desklogo' === $type ? 3 : count( self::color_roles( $type ) ) ) ) {
-			return new WP_Error( 'p3dp_colors', 'Lütfen renkleri seçin.' );
+			return new WP_Error( 'p3dp_colors', __( 'Please choose the colors.', 'personalized-3d-prints' ) );
 		}
 		$bb = array_map( 'floatval', $um['bbox'] );
 		// Ölçü kontrolü: fiyat sabit olduğu için tasarım beklenen boyutu aşamaz.
@@ -153,7 +155,7 @@ class P3DP_Desk {
 			$ok   = max( $bb[0], $bb[1] ) <= $long && $bb[2] <= max( $t['thick'] + $t['relief'], $p['base_height'] + 2 ) + 0.6;
 		}
 		if ( ! $ok ) {
-			return new WP_Error( 'p3dp_upload', 'Tasarım ölçüsü bu ürünle uyuşmuyor, lütfen sayfayı yenileyip tekrar deneyin.' );
+			return new WP_Error( 'p3dp_upload', __( 'The design size does not match this product. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 		}
 		$spec = array(
 			'type'       => $type,
@@ -173,13 +175,13 @@ class P3DP_Desk {
 		if ( 'deskanimal' === $type ) {
 			$a = (string) ( $in['animal'] ?? '' );
 			if ( ! isset( self::animals()[ $a ] ) ) {
-				return new WP_Error( 'p3dp_animal', 'Lütfen bir hayvan seçin.' );
+				return new WP_Error( 'p3dp_animal', __( 'Please choose an animal.', 'personalized-3d-prints' ) );
 			}
 			$spec['animal']      = $a;
 			$spec['animal_name'] = self::animals()[ $a ];
 		}
 		if ( 'desklogo' === $type && empty( $um['logo'] ) ) {
-			return new WP_Error( 'p3dp_logo', 'Lütfen logonuzu yükleyin.' );
+			return new WP_Error( 'p3dp_logo', __( 'Please upload your logo.', 'personalized-3d-prints' ) );
 		}
 		if ( 'deskdial' === $type ) {
 			$spec['clock'] = $s['deskphoto']; // kasa ve ayak bu ölçülerle üretilir
@@ -192,35 +194,35 @@ class P3DP_Desk {
 
 	public static function color_roles( $type ) {
 		if ( 'deskdial' === $type ) {
-			return array( 'Dilim 1', 'Dilim 2', 'Dilim 3', 'Rakam ve yazı', 'Kasa ve ayak' );
+			return array( __( 'Segment 1', 'personalized-3d-prints' ), __( 'Segment 2', 'personalized-3d-prints' ), __( 'Segment 3', 'personalized-3d-prints' ), __( 'Numbers and text', 'personalized-3d-prints' ), __( 'Case and stand', 'personalized-3d-prints' ) );
 		}
 		if ( 'deskanimal' === $type ) {
-			return array( 'Gövde', 'Açık detay ve kadran', 'Koyu detay, rakamlar ve isim', 'Taban' );
+			return array( __( 'Body', 'personalized-3d-prints' ), __( 'Light details and face', 'personalized-3d-prints' ), __( 'Dark details, numbers and name', 'personalized-3d-prints' ), __( 'Base', 'personalized-3d-prints' ) );
 		}
-		return array( 'Gövde ve kadran', 'Taban, yazı ve rakamlar', 'Logo rengi 1', 'Logo rengi 2', 'Logo rengi 3' );
+		return array( __( 'Body and face', 'personalized-3d-prints' ), __( 'Base, text and numbers', 'personalized-3d-prints' ), __( 'Logo color 1', 'personalized-3d-prints' ), __( 'Logo color 2', 'personalized-3d-prints' ), __( 'Logo color 3', 'personalized-3d-prints' ) );
 	}
 
 	public static function visible_meta( $spec ) {
-		$m = array( 'Ürün' => $spec['type_name'] );
+		$m = array( __( 'Product', 'personalized-3d-prints' ) => $spec['type_name'] );
 		if ( ! empty( $spec['animal_name'] ) ) {
-			$m['Figür'] = $spec['animal_name'];
+			$m[ __( 'Figure', 'personalized-3d-prints' ) ] = $spec['animal_name'];
 		}
 		if ( 'desklogo' === $spec['type'] ) {
 			$meta              = P3DP_Uploads::meta( $spec['upload'] );
-			$m['Logo dosyası'] = $meta['logo_name'] ?? 'logo';
+			$m[ __( 'Logo file', 'personalized-3d-prints' ) ] = $meta['logo_name'] ?? 'logo';
 		}
 		if ( '' !== $spec['text'] ) {
-			$m[ 'desklogo' === $spec['type'] ? 'Yazı' : 'İsim' ] = $spec['text'];
+			$m[ 'desklogo' === $spec['type'] ? __( 'Text', 'personalized-3d-prints' ) : _x( 'Name', 'person name', 'personalized-3d-prints' ) ] = $spec['text'];
 			if ( ! empty( $spec['font_name'] ) ) {
-				$m['Yazı tipi'] = $spec['font_name'];
+				$m[ __( 'Font', 'personalized-3d-prints' ) ] = $spec['font_name'];
 			}
 		}
 		$roles = self::color_roles( $spec['type'] );
 		$cs    = array();
 		foreach ( $spec['colors'] as $i => $c ) {
-			$cs[] = ( $roles[ $i ] ?? 'Renk ' . ( $i + 1 ) ) . ': ' . P3DP_Core::color_name( $c ) . ' (' . strtoupper( $c ) . ')';
+			$cs[] = ( $roles[ $i ] ?? __( 'Color', 'personalized-3d-prints' ) . ' ' . ( $i + 1 ) ) . ': ' . P3DP_Core::color_name( $c ) . ' (' . strtoupper( $c ) . ')';
 		}
-		$m['Renkler'] = implode( ', ', $cs );
+		$m[ __( 'Colors', 'personalized-3d-prints' ) ] = implode( ', ', $cs );
 		return $m;
 	}
 
@@ -229,20 +231,29 @@ class P3DP_Desk {
 		$t = '';
 		if ( 'deskdial' === $spec['type'] ) {
 			$c  = P3DP_Clock::normalize( $spec['clock'], P3DP_Clock::desk_defaults() );
-			$t .= "KADRAN: parca-* dosyalari ayni konumda birlestirilir (her renk ayri parca, U1'de her biri bir kafaya). Yuz yukari basin, dolgu %100.\n";
-			$t .= sprintf( "MEKANIZMA: mini kuvars (varsayim %s x %s x %s mm, mil deligi %s mm), AA pil. Kadran %s mm kalinliginda.\n", $c['mech_w'], $c['mech_h'], $c['mech_d'], $c['shaft'], P3DP_Core::settings()['deskdial']['plate'] + P3DP_Core::settings()['deskdial']['raise'] );
-			$t .= "Kasa ve ayak: kasa_round.stl ve ayak_round.stl (fotografli masa saatiyle ayni), 'Kasa ve ayak' renginde.\n";
+			$t .= __( 'FACE: the parca-* files are combined in place (each color is a separate part; on a multi-head printer each goes to its own head). Print face up, 100% infill.
+', 'personalized-3d-prints' );
+			$t .= sprintf( /* translators: 1-3: movement size, 4: shaft hole, 5: face thickness (mm) */ __( 'MOVEMENT: quartz (assumed %1$s x %2$s x %3$s mm, shaft hole %4$s mm), AA battery. The face is %5$s mm thick.
+', 'personalized-3d-prints' ), $c['mech_w'], $c['mech_h'], $c['mech_d'], $c['shaft'], P3DP_Core::settings()['deskdial']['plate'] + P3DP_Core::settings()['deskdial']['raise'] );
+			$t .= __( 'Case and stand: case_round.stl and stand_round.stl (same as the photo desk clock), in the \'Case and stand\' color.
+', 'personalized-3d-prints' );
 			$t .= P3DP_Clock::print_notes( $c, false );
 			return $t;
 		}
 		$p  = $spec['mech'] ?? self::mech( P3DP_Core::settings() );
-		$t .= sprintf( "MEKANIZMA: standart kare kuvars (varsayim %s x %s x %s mm, mil %s mm), kalem pil. Fotografli masa saatiyle ayni.\n", $p['mech_w'], $p['mech_h'], $p['mech_d'], $p['shaft'] );
-		$t .= sprintf( "GOVDE: sirt ustu yatik basin (on yuz yukari), destek gerekmez. Arkadan mekanizma yuvasi (kenarlarinda %s mm tutunma cikintilari), onunde mil delikli %s mm duvar, onden kadran cebi. Detay parcalari govdeyle ayni konumda birlestirilir.\n", $p['rib'] ?? 0, $p['wall'] ?? 0 );
-		$t .= sprintf( "KADRAN: kadran-* parcalari (cap %s mm, %s mm kalin + %s mm kabartma) yuz yukari, ayni konumda birlestirilir.\n", $p['dial'], $p['dial_t'], $p['dial_raise'] );
-		$t .= sprintf( "TABAN: oldugu gibi basin. Govdenin duz alt kenari tabandaki %s mm'lik yuvaya oturur (%s mm pay); gerekirse yapistirin.\n", $p['slot'], $p['slot_fit'] );
-		$t .= "MONTAJ: 1) Kadrani govdenin onundeki cebe oturtun. 2) Mekanizmayi arkadaki yuvaya mili one bakacak sekilde itin; mil kadranin ortasindaki delikten cikar. 3) Pulu ve somunu sikin: kadran ve govdenin on duvari mekanizmaya sikisir, mekanizma govdeye sabitlenir. Akrep ve yelkovani takin. 4) Govdeyi tabana takin.\n";
+		$t .= sprintf( /* translators: 1-3: movement size, 4: shaft (mm) */ __( 'MOVEMENT: standard square quartz (assumed %1$s x %2$s x %3$s mm, shaft %4$s mm), AA battery. Same as the photo desk clock.
+', 'personalized-3d-prints' ), $p['mech_w'], $p['mech_h'], $p['mech_d'], $p['shaft'] );
+		$t .= sprintf( /* translators: 1: grip rib size, 2: wall thickness (mm) */ __( 'BODY: print lying on its back (front up), no supports needed. Movement pocket at the back (with %1$s mm grip ribs at the edges), a %2$s mm wall with a shaft hole in front of it, and a face pocket at the front. Detail parts are combined in place with the body.
+', 'personalized-3d-prints' ), $p['rib'] ?? 0, $p['wall'] ?? 0 );
+		$t .= sprintf( /* translators: 1: diameter, 2: thickness, 3: relief (mm) */ __( 'FACE: the kadran-* parts (diameter %1$s mm, %2$s mm thick + %3$s mm relief) are printed face up and combined in place.
+', 'personalized-3d-prints' ), $p['dial'], $p['dial_t'], $p['dial_raise'] );
+		$t .= sprintf( /* translators: 1: slot depth, 2: clearance (mm) */ __( 'BASE: print as is. The flat bottom edge of the body sits in the %1$s mm slot in the base (%2$s mm clearance); glue it if needed.
+', 'personalized-3d-prints' ), $p['slot'], $p['slot_fit'] );
+		$t .= __( 'ASSEMBLY: 1) Seat the face in the pocket at the front of the body. 2) Push the movement into the pocket at the back with the shaft facing forward; the shaft comes out through the hole in the middle of the face. 3) Tighten the washer and nut: the face and the front wall of the body are clamped to the movement, which holds the movement in the body. Fit the hands. 4) Fit the body into the base.
+', 'personalized-3d-prints' );
 		if ( 'deskanimal' === $spec['type'] ) {
-			$t .= "COCUK URUNU: dugme pil kullanmayin. Urun dekoratiftir, 3 yas alti icin uygun degildir.\n";
+			$t .= __( 'CHILDREN\'S PRODUCT: do not use button cells. The product is decorative and not suitable for children under 3.
+', 'personalized-3d-prints' );
 		}
 		return $t;
 	}

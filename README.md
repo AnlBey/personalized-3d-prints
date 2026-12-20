@@ -9,9 +9,9 @@ Your customer designs their own item on the product page, rotates it in a live 3
 
 ![Demo: type a name, change the size, rotate the model, the price updates instantly](docs/demo.gif)
 
-[**⬇ Download the plugin (zip)**](dist/personalized-3d-prints-1.0.0.zip) · [Letter files](#letter-files) · [Installation](#installation) · [Security report](docs/GUVENLIK.md) · [FAQ](#faq)
+[**⬇ Download the plugin (zip)**](dist/personalized-3d-prints-1.1.0.zip) · [Letter files](#letter-files) · [Installation](#installation) · [Security report](docs/GUVENLIK.md) · [FAQ](#faq)
 
-> The storefront and admin interface are currently in **Turkish**. Translations are welcome.
+> The interface is in **English** and fully translatable. A **Turkish** translation is included and is used automatically on Turkish sites. The screenshots below show the Turkish interface.
 
 ---
 
@@ -29,7 +29,7 @@ The price is always recalculated on the server; prices sent by the browser are n
 
 | | Product | What the customer does | What you receive |
 |---|---|---|---|
-| 🔤 | **Letters / Name** | Types the text (all 29 letters of the Turkish alphabet, including Ç Ğ İ Ö Ş Ü), picks the letter height (e.g. 2-15 cm) and the color; optionally a different color per letter. | Letter/color/quantity table, slicer scale, letter STLs scaled to the ordered size |
+| 🔤 | **Letters / Name** | Types the text (A-Z plus the Turkish letters Ç Ğ İ Ö Ş Ü), picks the letter height (e.g. 2-15 cm) and the color; optionally a different color per letter. | Letter/color/quantity table, slicer scale, letter STLs scaled to the ordered size |
 | ⭐ | **Logo** | Uploads a JPG/PNG logo **without an account**. The logo is separated from the background, reduced to 1-4 colors and turned into a 3D relief; each color can be changed. | Original logo + a separate STL part per color (they line up in place) |
 | 🔑 | **Keychain** | With a logo or text (10 fonts, vertical/horizontal); separate base and relief colors. Ring and chain are shown in the preview. | Base + relief STLs |
 | 🕰️ | **Photo Wall Clock** | Uploads a photo, picks a shape (round, sun, square, rectangle) and places the photo on the face (pan, zoom, rotate, brightness/contrast). | Face ("3D painting" / HueForge style, with 4-filament swap heights) and case STLs |
@@ -46,7 +46,7 @@ Each product page has the **3D preview** on the left (it spins on its own; drag 
 
 ### 🔤 Letters / Name
 ![Letters / Name](docs/screenshots/1-harf-isim.jpg)
-- All **29 letters** of the Turkish alphabet (including Ç Ğ İ Ö Ş Ü) plus Q W X; lowercase input is uppercased with Turkish rules (i → İ).
+- Letters **A-Z** plus the Turkish letters **Ç Ğ İ Ö Ş Ü**; lowercase input is uppercased (with Turkish rules, i → İ, on Turkish sites).
 - **Letter height** with a slider (default 2-15 cm, configurable step); the model grows live in the preview.
 - **Color:** from the palette or any RGB value; "Color each letter separately" gives every letter its own color.
 - **Price:** per letter, in size tiers (e.g. 2-4 cm / 5-9 cm / 10-15 cm); spaces are free; maximum number of characters is configurable.
@@ -110,7 +110,7 @@ Create-product buttons, ready-made product images, size and price tiers for ever
 - **Sales lock on first install:** design products cannot be bought until you save the settings once (so example prices never go live by accident). Admins can test in the meantime.
 - **Color palette + custom RGB:** list your own filament colors; customers can also pick any RGB color.
 - **Block themes and classic themes:** the 3D scene replaces the product image in block themes (including the WordPress default theme) and classic themes.
-- **Design cards:** the `[kisiye_ozel_baski]` shortcode (or a page chosen in the settings) lists your published design products as cards.
+- **Design cards:** the `[personalized_3d_prints]` shortcode (or a page chosen in the settings) lists your published design products as cards.
 - **Ready-made product images:** one click adds sample images to design products that have none.
 - Compatible with **WooCommerce HPOS** (new order tables) and the **block checkout**.
 - **Mobile friendly:** two-finger rotate and zoom.
@@ -144,12 +144,12 @@ To run the tests yourself: [`tests/security-tests.py`](tests/security-tests.py) 
 
 ## Installation
 
-1. Download [personalized-3d-prints-1.0.0.zip](dist/personalized-3d-prints-1.0.0.zip).
+1. Download [personalized-3d-prints-1.1.0.zip](dist/personalized-3d-prints-1.1.0.zip).
 2. WordPress: **Plugins > Add New > Upload Plugin** > choose the zip > **Install Now** > **Activate**. (WooCommerce must be installed.)
-3. **WooCommerce > Kişiye Özel Baskı**: enter your prices and dimensions, click **Kaydet** (Save).
-4. On the same page, click **"Ürün oluştur (taslak)"** (create draft product) for the product types you want, then edit and publish the product. You can also turn an existing product into a design product: Edit product > General > "Özel baskı tasarımı".
+3. **WooCommerce > Personalized 3D Prints**: enter your prices and dimensions, click **Save**.
+4. On the same page, click **"Create product (draft)"** for the product types you want, then edit and publish the product. You can also turn an existing product into a design product: Edit product > General > "Personalized print design".
 5. For the Letters / Name product, upload the letter ZIPs below.
-6. Place a test order and look at the "Baskı Bilgisi" box under **Orders**.
+6. Place a test order and look at the "Print info" box under **Orders**.
 
 Requirements: WordPress 6.0+, PHP 7.4+, WooCommerce. The server upload limit should be at least 8 MB; ZIP downloads need the PHP `zip` extension.
 
@@ -161,13 +161,13 @@ Lightweight letter models for the preview ship inside the plugin. To download **
 - [balon-harfler-2-n-z.zip](dist/balon-harfler-2-n-z.zip)
 - [balon-harfler-3-turkce.zip](dist/balon-harfler-3-turkce.zip) (Ç Ğ İ Ö Ş Ü)
 
-Upload the ZIPs directly in **WooCommerce > Kişiye Özel Baskı > Harf STL dosyaları** (letter STL files). The page should show "Yüklü: 32/32" (installed: 32/32).
+Upload the ZIPs directly in **WooCommerce > Personalized 3D Prints > Letter STL files**. The page should show "Installed: 32/32".
 
 ## FAQ
 
 **How do I set prices?** The settings page has tiers for each product in the form "up to X cm: Y". In-between values fall into the next tier. Letters / Name are priced per letter, spaces are free. Keychain = price of the design + chain fee.
 
-**Can the interface be in English?** The interface is in Turkish for now. Translation contributions are welcome.
+**Which languages are included?** English (the base language) and Turkish. Translations for other languages are welcome: use the `languages/personalized-3d-prints.pot` template, or translate.wordpress.org once the plugin is listed there.
 
 **The 3D preview does not show up in my theme.** Your theme's product image area may use a different class. Give its CSS selector with the `p3dp_gallery_selector` filter.
 

@@ -11,21 +11,21 @@ class P3DP_Core {
 
 	public static function types() {
 		return array(
-			'text'     => 'Harf / İsim',
-			'logo'     => 'Logo',
-			'keychain' => 'Anahtarlık',
-			'clock'    => 'Duvar Saati',
-			'deskphoto'  => 'Fotoğraflı Masa Saati',
-			'deskdial'   => 'Saat Öğreten Masa Saati',
-			'deskanimal' => 'Hayvan Dostu Masa Saati',
-			'desklogo'   => 'Logolu Masa Saati',
+			'text'       => __( 'Letters / Name', 'personalized-3d-prints' ),
+			'logo'       => __( 'Logo', 'personalized-3d-prints' ),
+			'keychain'   => __( 'Keychain', 'personalized-3d-prints' ),
+			'clock'      => __( 'Wall Clock', 'personalized-3d-prints' ),
+			'deskphoto'  => __( 'Photo Desk Clock', 'personalized-3d-prints' ),
+			'deskdial'   => __( 'Teaching Desk Clock', 'personalized-3d-prints' ),
+			'deskanimal' => __( 'Animal Desk Clock', 'personalized-3d-prints' ),
+			'desklogo'   => __( 'Logo Desk Clock', 'personalized-3d-prints' ),
 		);
 	}
 
 	/** Yazı tipleri (assets/fonts/{anahtar}.woff2). İlk sıradaki varsayılan. */
 	public static function fonts() {
 		return array(
-			'nunito'     => 'Yuvarlak (Nunito)',
+			'nunito'     => __( 'Rounded (Nunito)', 'personalized-3d-prints' ),
 			'montserrat' => 'Montserrat',
 			'poppins'    => 'Poppins',
 			'bebas'      => 'Bebas Neue',
@@ -62,7 +62,7 @@ class P3DP_Core {
 	public static function letter_set() {
 		return array(
 			'key'        => 'bubble',
-			'name'       => 'Balon Harfler',
+			'name'       => __( 'Bubble Letters', 'personalized-3d-prints' ),
 			'ref_height' => 255.8,
 			'letters'    => array(
 					'A' => array( 's' => 'a', 'w' => 256.6, 'h' => 252.2, 'd' => 119.3, 'y0' => 0.0 ),
@@ -103,21 +103,21 @@ class P3DP_Core {
 
 	public static function default_palette() {
 		return array(
-			array( 'name' => 'Beyaz', 'hex' => '#ffffff' ),
-			array( 'name' => 'Siyah', 'hex' => '#1c1c1c' ),
-			array( 'name' => 'Gri', 'hex' => '#8a8d91' ),
-			array( 'name' => 'Kırmızı', 'hex' => '#d7263d' ),
-			array( 'name' => 'Turuncu', 'hex' => '#f46036' ),
-			array( 'name' => 'Sarı', 'hex' => '#ffd23f' ),
-			array( 'name' => 'Yeşil', 'hex' => '#3bb273' ),
-			array( 'name' => 'Açık Mavi', 'hex' => '#4cc9f0' ),
-			array( 'name' => 'Mavi', 'hex' => '#1d4ed8' ),
-			array( 'name' => 'Lacivert', 'hex' => '#1e2a5a' ),
-			array( 'name' => 'Mor', 'hex' => '#7b2cbf' ),
-			array( 'name' => 'Pembe', 'hex' => '#f72585' ),
-			array( 'name' => 'Kahverengi', 'hex' => '#8b5e3c' ),
-			array( 'name' => 'Altın', 'hex' => '#d4af37' ),
-			array( 'name' => 'Gümüş', 'hex' => '#c0c0c0' ),
+			array( 'name' => __( 'White', 'personalized-3d-prints' ), 'hex' => '#ffffff' ),
+			array( 'name' => __( 'Black', 'personalized-3d-prints' ), 'hex' => '#1c1c1c' ),
+			array( 'name' => __( 'Gray', 'personalized-3d-prints' ), 'hex' => '#8a8d91' ),
+			array( 'name' => __( 'Red', 'personalized-3d-prints' ), 'hex' => '#d7263d' ),
+			array( 'name' => __( 'Orange', 'personalized-3d-prints' ), 'hex' => '#f46036' ),
+			array( 'name' => __( 'Yellow', 'personalized-3d-prints' ), 'hex' => '#ffd23f' ),
+			array( 'name' => __( 'Green', 'personalized-3d-prints' ), 'hex' => '#3bb273' ),
+			array( 'name' => __( 'Light Blue', 'personalized-3d-prints' ), 'hex' => '#4cc9f0' ),
+			array( 'name' => __( 'Blue', 'personalized-3d-prints' ), 'hex' => '#1d4ed8' ),
+			array( 'name' => __( 'Navy', 'personalized-3d-prints' ), 'hex' => '#1e2a5a' ),
+			array( 'name' => __( 'Purple', 'personalized-3d-prints' ), 'hex' => '#7b2cbf' ),
+			array( 'name' => __( 'Pink', 'personalized-3d-prints' ), 'hex' => '#f72585' ),
+			array( 'name' => __( 'Brown', 'personalized-3d-prints' ), 'hex' => '#8b5e3c' ),
+			array( 'name' => __( 'Gold', 'personalized-3d-prints' ), 'hex' => '#d4af37' ),
+			array( 'name' => __( 'Silver', 'personalized-3d-prints' ), 'hex' => '#c0c0c0' ),
 		);
 	}
 
@@ -271,9 +271,16 @@ class P3DP_Core {
 		return '' !== self::product_type( $product );
 	}
 
-	/** Türkçe büyük harfe çevirir (i → İ, ı → I). */
+	/** Turkish and Azerbaijani sites use Turkish uppercase rules (i → İ, ı → I). */
+	public static function turkish_upper() {
+		return (bool) preg_match( '/^(tr|az)(_|$)/', get_locale() );
+	}
+
+	/** Uppercases the text the same way as the browser (Turkish rules on Turkish sites). */
 	public static function tr_upper( $s ) {
-		$s = str_replace( array( 'i', 'ı' ), array( 'İ', 'I' ), $s );
+		if ( self::turkish_upper() ) {
+			$s = str_replace( array( 'i', 'ı' ), array( 'İ', 'I' ), $s );
+		}
 		return mb_strtoupper( $s, 'UTF-8' );
 	}
 
@@ -283,7 +290,7 @@ class P3DP_Core {
 				return $p['name'];
 			}
 		}
-		return 'Özel';
+		return __( 'Custom', 'personalized-3d-prints' );
 	}
 
 	public static function sanitize_colors( $json, $max ) {
@@ -310,7 +317,7 @@ class P3DP_Core {
 	public static function build_spec( $type, $in ) {
 		$s = self::settings();
 		if ( ! isset( $s[ $type ] ) ) {
-			return new WP_Error( 'p3dp_type', 'Geçersiz ürün tipi.' );
+			return new WP_Error( 'p3dp_type', __( 'Invalid product type.', 'personalized-3d-prints' ) );
 		}
 		if ( self::is_photo( $type ) ) {
 			return self::clock_spec( $s, $in, $type );
@@ -319,12 +326,12 @@ class P3DP_Core {
 			return P3DP_Desk::spec( $s, $type, $in );
 		}
 		if ( 'deskparts' === $type ) {
-			return new WP_Error( 'p3dp_type', 'Geçersiz ürün tipi.' );
+			return new WP_Error( 'p3dp_type', __( 'Invalid product type.', 'personalized-3d-prints' ) );
 		}
 		$t    = $s[ $type ];
 		$size = (float) str_replace( ',', '.', (string) ( $in['size'] ?? 0 ) );
 		if ( $size < (float) $t['min'] - 1e-6 || $size > (float) $t['max'] + 1e-6 ) {
-			return new WP_Error( 'p3dp_size', sprintf( 'Boyut %s-%s cm arasında olmalı.', $t['min'], $t['max'] ) );
+			return new WP_Error( 'p3dp_size', sprintf( /* translators: 1: minimum size, 2: maximum size */ __( 'The size must be between %1$s and %2$s cm.', 'personalized-3d-prints' ), $t['min'], $t['max'] ) );
 		}
 		$spec = array(
 			'type'      => $type,
@@ -342,10 +349,10 @@ class P3DP_Core {
 			$text = trim( preg_replace( '/\s+/u', ' ', (string) ( $in['text'] ?? '' ) ) );
 			$text = self::tr_upper( $text );
 			if ( '' === $text ) {
-				return new WP_Error( 'p3dp_empty', 'Lütfen basılacak yazıyı girin.' );
+				return new WP_Error( 'p3dp_empty', __( 'Please enter the text to print.', 'personalized-3d-prints' ) );
 			}
 			if ( mb_strlen( $text, 'UTF-8' ) > (int) $t['max_chars'] ) {
-				return new WP_Error( 'p3dp_long', sprintf( 'Yazı en fazla %d karakter olabilir.', (int) $t['max_chars'] ) );
+				return new WP_Error( 'p3dp_long', sprintf( /* translators: %d: maximum number of characters */ __( 'The text can be at most %d characters.', 'personalized-3d-prints' ), (int) $t['max_chars'] ) );
 			}
 			$letters = array();
 			$missing = array();
@@ -360,10 +367,10 @@ class P3DP_Core {
 				}
 			}
 			if ( $missing ) {
-				return new WP_Error( 'p3dp_missing', 'Bu karakterler basılamıyor: ' . implode( ' ', array_keys( $missing ) ) );
+				return new WP_Error( 'p3dp_missing', __( 'These characters cannot be printed:', 'personalized-3d-prints' ) . ' ' . implode( ' ', array_keys( $missing ) ) );
 			}
 			if ( ! $letters ) {
-				return new WP_Error( 'p3dp_empty', 'Lütfen basılacak yazıyı girin.' );
+				return new WP_Error( 'p3dp_empty', __( 'Please enter the text to print.', 'personalized-3d-prints' ) );
 			}
 			$colors = self::sanitize_colors( $in['colors'] ?? '', count( $letters ) );
 			$first  = $colors ? $colors[0] : $s['palette'][0]['hex'];
@@ -406,19 +413,19 @@ class P3DP_Core {
 		$source = 'keychain' === $type && 'text' === ( $in['source'] ?? '' ) ? 'text' : 'logo';
 		$colors = self::sanitize_colors( $in['colors'] ?? '', 6 );
 		if ( ! $colors ) {
-			return new WP_Error( 'p3dp_colors', 'Lütfen renk seçin.' );
+			return new WP_Error( 'p3dp_colors', __( 'Please choose a color.', 'personalized-3d-prints' ) );
 		}
 		if ( 'logo' === $source ) {
 			if ( ! $spec['upload'] || ! P3DP_Uploads::has_logo( $spec['upload'] ) ) {
-				return new WP_Error( 'p3dp_logo', 'Lütfen logonuzu yükleyin.' );
+				return new WP_Error( 'p3dp_logo', __( 'Please upload your logo.', 'personalized-3d-prints' ) );
 			}
 		} else {
 			$kt = trim( sanitize_text_field( (string) ( $in['text'] ?? '' ) ) );
 			if ( '' === $kt ) {
-				return new WP_Error( 'p3dp_empty', 'Lütfen anahtarlık yazısını girin.' );
+				return new WP_Error( 'p3dp_empty', __( 'Please enter the keychain text.', 'personalized-3d-prints' ) );
 			}
 			if ( mb_strlen( $kt, 'UTF-8' ) > 20 ) {
-				return new WP_Error( 'p3dp_long', 'Anahtarlık yazısı en fazla 20 karakter olabilir.' );
+				return new WP_Error( 'p3dp_long', __( 'The keychain text can be at most 20 characters.', 'personalized-3d-prints' ) );
 			}
 			$spec['text']      = $kt;
 			$spec['font']      = self::font( $in );
@@ -428,16 +435,16 @@ class P3DP_Core {
 			$spec['orient'] = 'yatay' === ( $in['orient'] ?? '' ) ? 'yatay' : 'dikey';
 		}
 		if ( ! $spec['upload'] ) {
-			return new WP_Error( 'p3dp_upload', 'Tasarım dosyaları yüklenemedi, lütfen tekrar deneyin.' );
+			return new WP_Error( 'p3dp_upload', __( 'The design files could not be uploaded, please try again.', 'personalized-3d-prints' ) );
 		}
 		// Yüklenen modelin gerçek ölçüsü seçilen boyutla uyuşmalı (fiyat oynamasına karşı).
 		$um = P3DP_Uploads::meta( $spec['upload'] );
 		if ( ( $um['type'] ?? '' ) !== $type || empty( $um['bbox'] ) ) {
-			return new WP_Error( 'p3dp_upload', 'Tasarım dosyaları bu ürünle eşleşmiyor, lütfen sayfayı yenileyip tekrar deneyin.' );
+			return new WP_Error( 'p3dp_upload', __( 'The design files do not match this product. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 		}
 		$longest = max( (float) $um['bbox'][0], (float) $um['bbox'][1] );
 		if ( abs( $longest - $size * 10 ) > max( 1.0, $size * 10 * 0.03 ) ) {
-			return new WP_Error( 'p3dp_upload', 'Tasarım ölçüsü seçilen boyutla uyuşmuyor, lütfen sayfayı yenileyip tekrar deneyin.' );
+			return new WP_Error( 'p3dp_upload', __( 'The design size does not match the selected size. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 		}
 		$dims = array( (float) $um['bbox'][0], (float) $um['bbox'][1] );
 		$plate = (string) ( $in['plate_color'] ?? '' );
@@ -461,25 +468,25 @@ class P3DP_Core {
 		$shapes = P3DP_Clock::shapes( $c );
 		$shape  = (string) ( $in['shape'] ?? '' );
 		if ( ! isset( $shapes[ $shape ] ) ) {
-			return new WP_Error( 'p3dp_shape', 'Lütfen saatin şeklini seçin.' );
+			return new WP_Error( 'p3dp_shape', __( 'Please choose the clock shape.', 'personalized-3d-prints' ) );
 		}
 		$token = preg_replace( '/[^a-f0-9]/', '', (string) ( $in['upload'] ?? '' ) );
 		if ( ! $token || ! P3DP_Uploads::exists( $token ) ) {
-			return new WP_Error( 'p3dp_upload', 'Lütfen fotoğrafınızı yükleyin.' );
+			return new WP_Error( 'p3dp_upload', __( 'Please upload your photo.', 'personalized-3d-prints' ) );
 		}
 		$um = P3DP_Uploads::meta( $token );
 		if ( $type !== ( $um['type'] ?? '' ) || ( $um['shape'] ?? '' ) !== $shape || empty( $um['face'] ) || empty( $um['photo'] ) ) {
-			return new WP_Error( 'p3dp_upload', 'Tasarım dosyaları bu ürünle eşleşmiyor, lütfen sayfayı yenileyip tekrar deneyin.' );
+			return new WP_Error( 'p3dp_upload', __( 'The design files do not match this product. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 		}
 		$grid = P3DP_Clock::face_grid( $c, $shape );
 		$fp   = P3DP_Uploads::file_path( $token, $um['face'] );
 		$fi   = $fp ? @getimagesize( $fp ) : false; // phpcs:ignore
 		if ( ! $fi || (int) $fi[0] !== $grid['w'] || (int) $fi[1] !== $grid['h'] || ! P3DP_Uploads::file_path( $token, $um['photo'] ) ) {
-			return new WP_Error( 'p3dp_upload', 'Tasarım dosyaları güncel değil, lütfen sayfayı yenileyip tekrar deneyin.' );
+			return new WP_Error( 'p3dp_upload', __( 'The design files are out of date. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 		}
 		$case = strtolower( (string) ( $in['case_color'] ?? '' ) );
 		if ( ! preg_match( '/^#[0-9a-f]{6}$/', $case ) ) {
-			return new WP_Error( 'p3dp_colors', 'Lütfen kasa rengini seçin.' );
+			return new WP_Error( 'p3dp_colors', __( 'Please choose the case color.', 'personalized-3d-prints' ) );
 		}
 		$hand = strtolower( (string) ( $in['hand_color'] ?? '' ) );
 		$hn   = '';
@@ -489,7 +496,7 @@ class P3DP_Core {
 			}
 		}
 		if ( ! $hn ) {
-			return new WP_Error( 'p3dp_colors', 'Lütfen akrep ve yelkovan rengini seçin.' );
+			return new WP_Error( 'p3dp_colors', __( 'Please choose the hands color.', 'personalized-3d-prints' ) );
 		}
 		$dims = P3DP_Clock::dims( $c, $shape );
 		return array(

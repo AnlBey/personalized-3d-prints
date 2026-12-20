@@ -8,7 +8,7 @@ export function loadImageFile(file) {
 		img.onload = () => resolve({ img, url });
 		img.onerror = () => {
 			URL.revokeObjectURL(url);
-			reject(new Error('Görsel okunamadı.'));
+			reject(new Error(__('The image could not be read.', 'personalized-3d-prints')));
 		};
 		img.src = url;
 	});
