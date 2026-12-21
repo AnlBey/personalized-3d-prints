@@ -9,7 +9,7 @@ Müşterin ürün sayfasında kendi tasarımını yapar, 3D önizlemede çevirip
 
 ![Demo: yazı yaz, boyutu değiştir, modeli çevir, fiyat anında güncellenir](docs/demo.gif)
 
-[**⬇ Eklentiyi indir (zip)**](dist/personalized-3d-prints-1.1.0.zip) · [Harf dosyaları](#harf-dosyaları) · [Kurulum](#kurulum) · [Güvenlik raporu](docs/GUVENLIK.md) · [SSS](#sss)
+[**⬇ Eklentiyi indir (zip)**](dist/personalized-3d-prints-1.1.1.zip) · [Harf dosyaları](#harf-dosyaları) · [Kurulum](#kurulum) · [Güvenlik raporu](docs/GUVENLIK.md) · [SSS](#sss)
 
 ---
 
@@ -142,7 +142,7 @@ Testleri kendin çalıştırmak için: [`tests/security-tests.py`](tests/securit
 
 ## Kurulum
 
-1. [personalized-3d-prints-1.1.0.zip](dist/personalized-3d-prints-1.1.0.zip) dosyasını indir.
+1. [personalized-3d-prints-1.1.1.zip](dist/personalized-3d-prints-1.1.1.zip) dosyasını indir.
 2. WordPress: **Eklentiler > Yeni Ekle > Eklenti Yükle** > zip'i seç > **Şimdi Yükle** > **Etkinleştir**. (WooCommerce kurulu olmalı.)
 3. **WooCommerce > Kişiye Özel Baskı**: fiyatlarını ve ölçüleri gir, **Kaydet**.
 4. Aynı sayfada istediğin ürün tipleri için **"Ürün oluştur (taslak)"** de, ürünü düzenleyip yayınla. Var olan bir ürünü de tasarım ürünü yapabilirsin: Ürünü düzenle > Genel > "Özel baskı tasarımı".

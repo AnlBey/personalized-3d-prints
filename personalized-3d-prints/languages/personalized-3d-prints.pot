@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Personalized 3D Prints 1.1.0\n"
+"Project-Id-Version: Personalized 3D Prints 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/personalized-3d-prints\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1334,7 +1334,7 @@ msgstr ""
 
 #: includes/class-desk.php:234
 msgid ""
-"FACE: the parca-* files are combined in place (each color is a separate part; on a multi-head printer each goes to its own head). Print face up, 100% infill.\n"
+"FACE: the part-* files are combined in place (each color is a separate part; on a multi-head printer each goes to its own head). Print face up, 100% infill.\n"
 ""
 msgstr ""
 
@@ -1372,7 +1372,7 @@ msgstr ""
 #: includes/class-desk.php:248
 #, php-format
 msgid ""
-"FACE: the kadran-* parts (diameter %1$s mm, %2$s mm thick + %3$s mm relief) are printed face up and combined in place.\n"
+"FACE: the *-dial* parts (diameter %1$s mm, %2$s mm thick + %3$s mm relief) are printed face up and combined in place.\n"
 ""
 msgstr ""
 

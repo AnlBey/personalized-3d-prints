@@ -231,7 +231,7 @@ class P3DP_Desk {
 		$t = '';
 		if ( 'deskdial' === $spec['type'] ) {
 			$c  = P3DP_Clock::normalize( $spec['clock'], P3DP_Clock::desk_defaults() );
-			$t .= __( 'FACE: the parca-* files are combined in place (each color is a separate part; on a multi-head printer each goes to its own head). Print face up, 100% infill.
+			$t .= __( 'FACE: the part-* files are combined in place (each color is a separate part; on a multi-head printer each goes to its own head). Print face up, 100% infill.
 ', 'personalized-3d-prints' );
 			$t .= sprintf( /* translators: 1-3: movement size, 4: shaft hole, 5: face thickness (mm) */ __( 'MOVEMENT: quartz (assumed %1$s x %2$s x %3$s mm, shaft hole %4$s mm), AA battery. The face is %5$s mm thick.
 ', 'personalized-3d-prints' ), $c['mech_w'], $c['mech_h'], $c['mech_d'], $c['shaft'], P3DP_Core::settings()['deskdial']['plate'] + P3DP_Core::settings()['deskdial']['raise'] );
@@ -245,7 +245,7 @@ class P3DP_Desk {
 ', 'personalized-3d-prints' ), $p['mech_w'], $p['mech_h'], $p['mech_d'], $p['shaft'] );
 		$t .= sprintf( /* translators: 1: grip rib size, 2: wall thickness (mm) */ __( 'BODY: print lying on its back (front up), no supports needed. Movement pocket at the back (with %1$s mm grip ribs at the edges), a %2$s mm wall with a shaft hole in front of it, and a face pocket at the front. Detail parts are combined in place with the body.
 ', 'personalized-3d-prints' ), $p['rib'] ?? 0, $p['wall'] ?? 0 );
-		$t .= sprintf( /* translators: 1: diameter, 2: thickness, 3: relief (mm) */ __( 'FACE: the kadran-* parts (diameter %1$s mm, %2$s mm thick + %3$s mm relief) are printed face up and combined in place.
+		$t .= sprintf( /* translators: 1: diameter, 2: thickness, 3: relief (mm) */ __( 'FACE: the *-dial* parts (diameter %1$s mm, %2$s mm thick + %3$s mm relief) are printed face up and combined in place.
 ', 'personalized-3d-prints' ), $p['dial'], $p['dial_t'], $p['dial_raise'] );
 		$t .= sprintf( /* translators: 1: slot depth, 2: clearance (mm) */ __( 'BASE: print as is. The flat bottom edge of the body sits in the %1$s mm slot in the base (%2$s mm clearance); glue it if needed.
 ', 'personalized-3d-prints' ), $p['slot'], $p['slot_fit'] );

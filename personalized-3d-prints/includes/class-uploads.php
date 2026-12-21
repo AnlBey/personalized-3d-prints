@@ -255,7 +255,7 @@ class P3DP_Uploads {
 				self::remove_dir( $dir );
 				self::fail( __( 'The clock face could not be created. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 			}
-			if ( ! self::move( $f['tmp_name'], $dir . 'yuz.png' ) ) {
+			if ( ! self::move( $f['tmp_name'], $dir . 'face.png' ) ) {
 				self::remove_dir( $dir );
 				self::fail( __( 'The file could not be saved.', 'personalized-3d-prints' ), 500 );
 			}
@@ -266,13 +266,13 @@ class P3DP_Uploads {
 				self::fail( __( 'The photo could not be uploaded. It must be JPG or PNG (at most 8 MB).', 'personalized-3d-prints' ) );
 			}
 			$ext = IMAGETYPE_PNG === $info[2] ? 'png' : 'jpg';
-			if ( ! self::move( $f['tmp_name'], $dir . 'foto.' . $ext ) ) {
+			if ( ! self::move( $f['tmp_name'], $dir . 'photo.' . $ext ) ) {
 				self::remove_dir( $dir );
 				self::fail( __( 'The file could not be saved.', 'personalized-3d-prints' ), 500 );
 			}
 			$meta['shape']      = $shape;
-			$meta['face']       = 'yuz.png';
-			$meta['photo']      = 'foto.' . $ext;
+			$meta['face']       = 'face.png';
+			$meta['photo']      = 'photo.' . $ext;
 			$meta['photo_name'] = mb_substr( sanitize_file_name( isset( $_POST['photo_name'] ) && is_string( $_POST['photo_name'] ) ? wp_unslash( $_POST['photo_name'] ) : (string) $f['name'] ), 0, 80, 'UTF-8' );
 			$meta['photo_px']   = array( $info[0], $info[1] );
 		}
@@ -290,7 +290,7 @@ class P3DP_Uploads {
 				self::fail( __( 'The model file could not be uploaded (server file size limit). Please try a smaller size.', 'personalized-3d-prints' ) );
 			}
 			$label = substr( sanitize_key( preg_replace( '/\.stl(\.gz)?$/i', '', (string) $f['name'] ) ), 0, 40 );
-			$name  = sprintf( 'parca-%d-%s.stl', $i, $label ? $label : 'parca' );
+			$name  = sprintf( 'part-%d-%s.stl', $i, $label ? $label : 'part' );
 			$raw   = file_get_contents( $f['tmp_name'] ); // phpcs:ignore
 			if ( "\x1f\x8b" === substr( $raw, 0, 2 ) ) {
 				// Tarayıcı gzip ile sıkıştırdı. Açılmış boyut da sınırlı.
@@ -310,8 +310,8 @@ class P3DP_Uploads {
 		if ( ! empty( $files['preview']['tmp_name'] ) && is_string( $files['preview']['tmp_name'] ) && UPLOAD_ERR_OK === $files['preview']['error'] && $files['preview']['size'] < 6 * 1024 * 1024 ) {
 			$info = @getimagesize( $files['preview']['tmp_name'] ); // phpcs:ignore
 			if ( $info && IMAGETYPE_PNG === $info[2] ) {
-				if ( self::move( $files['preview']['tmp_name'], $dir . 'onizleme.png' ) ) {
-					$meta['preview'] = 'onizleme.png';
+				if ( self::move( $files['preview']['tmp_name'], $dir . 'preview.png' ) ) {
+					$meta['preview'] = 'preview.png';
 				}
 			}
 		}

@@ -254,7 +254,8 @@ Hands: %6$s
 		$c   = P3DP_Clock::normalize( $spec['clock'] ?? array() );
 		$tmp = wp_tempnam( 'p3dp-' . $part );
 		if ( 'face' === $part ) {
-			$png = P3DP_Uploads::file_path( $spec['upload'], 'yuz.png' );
+			// Dosya adı meta'dan okunur: 1.1.0 ve öncesindeki siparişlerde 'yuz.png'.
+			$png = P3DP_Uploads::file_path( $spec['upload'], P3DP_Uploads::meta( $spec['upload'] )['face'] ?? '' );
 			$r   = $png ? P3DP_Clock::face_stl( $c, $spec['shape'], $png, $tmp ) : new WP_Error( 'x', __( 'The face image was not found.', 'personalized-3d-prints' ) );
 		} elseif ( 'leg' === $part ) {
 			$r = P3DP_Clock::leg_stl( $c, $spec['shape'], $tmp );

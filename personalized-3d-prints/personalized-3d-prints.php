@@ -3,7 +3,7 @@
  * Plugin Name:       Personalized 3D Prints
  * Plugin URI:        https://github.com/AnlBey/personalized-3d-prints
  * Description:       A 3D print configurator for WooCommerce: letters/names, logos, keychains, photo wall clocks and desk clocks. Live 3D preview, instant price, color choice, logo upload without an account and print-ready STL files in the order screen.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Author:            AnlBey
  * Author URI:        https://github.com/AnlBey
  * License:           GPL-2.0-or-later
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'P3DP_VERSION', '1.1.0' );
+define( 'P3DP_VERSION', '1.1.1' );
 define( 'P3DP_FILE', __FILE__ );
 define( 'P3DP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'P3DP_URL', plugin_dir_url( __FILE__ ) );

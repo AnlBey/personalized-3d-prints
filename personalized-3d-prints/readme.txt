@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,11 @@ Outside the web root when possible, otherwise in a folder with an unguessable na
 10. Settings: prices, sizes, dimensions, filaments and colors.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed: STL parts of logos, keychains and desk clocks, and the photo, face and preview images, were still saved with Turkish file names. They now have English names (part-0-color1.stl, part-0-body.stl, face.png, preview.png).
+* The print notes refer to the new file names.
+* Orders placed with earlier versions keep their original file names and can still be downloaded.
 
 = 1.1.0 =
 * The interface is now in English and fully translatable; a Turkish translation is included.

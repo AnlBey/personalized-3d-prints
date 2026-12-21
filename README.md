@@ -9,7 +9,7 @@ Your customer designs their own item on the product page, rotates it in a live 3
 
 ![Demo: type a name, change the size, rotate the model, the price updates instantly](docs/demo.gif)
 
-[**⬇ Download the plugin (zip)**](dist/personalized-3d-prints-1.1.0.zip) · [Letter files](#letter-files) · [Installation](#installation) · [Security report](docs/GUVENLIK.md) · [FAQ](#faq)
+[**⬇ Download the plugin (zip)**](dist/personalized-3d-prints-1.1.1.zip) · [Letter files](#letter-files) · [Installation](#installation) · [Security report](docs/GUVENLIK.md) · [FAQ](#faq)
 
 > The interface is in **English** and fully translatable. A **Turkish** translation is included and is used automatically on Turkish sites. The screenshots below show the Turkish interface.
 
@@ -144,7 +144,7 @@ To run the tests yourself: [`tests/security-tests.py`](tests/security-tests.py) 
 
 ## Installation
 
-1. Download [personalized-3d-prints-1.1.0.zip](dist/personalized-3d-prints-1.1.0.zip).
+1. Download [personalized-3d-prints-1.1.1.zip](dist/personalized-3d-prints-1.1.1.zip).
 2. WordPress: **Plugins > Add New > Upload Plugin** > choose the zip > **Install Now** > **Activate**. (WooCommerce must be installed.)
 3. **WooCommerce > Personalized 3D Prints**: enter your prices and dimensions, click **Save**.
 4. On the same page, click **"Create product (draft)"** for the product types you want, then edit and publish the product. You can also turn an existing product into a design product: Edit product > General > "Personalized print design".

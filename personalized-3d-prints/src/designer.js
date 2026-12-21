@@ -400,7 +400,7 @@ ready(() => {
 				const ox = (-union.w * cell) / 2;
 				for (let i = 0; i < n; i++) {
 					const pos = IM.gridMesh({ w: union.w, h: union.h, mask: crop(i) }, cell, 0, tcfg.thickness, ox, 0);
-					state.built.push({ positions: pos, colorIndex: i, label: `renk${i + 1}` });
+					state.built.push({ positions: pos, colorIndex: i, label: `color${i + 1}` });
 				}
 				state.dimsMm = [union.w * cell, union.h * cell];
 			} else {
@@ -416,13 +416,13 @@ ready(() => {
 				const pc = IM.cropMask(plate);
 				const cell = (size * 10) / Math.max(pc.w, pc.h);
 				const ox = (-pc.w * cell) / 2;
-				state.built.push({ positions: IM.gridMesh(pc, cell, 0, tcfg.plate, ox, 0), colorIndex: 'plate', label: 'taban' });
+				state.built.push({ positions: IM.gridMesh(pc, cell, 0, tcfg.plate, ox, 0), colorIndex: 'plate', label: 'base' });
 				for (let i = 0; i < n; i++) {
 					const lm = IM.padMask({ w: union.w, h: union.h, mask: crop(i) }, pad, top, pad, pad);
 					// plaka kırpmasıyla hizala
 					const cm = new Uint8Array(pc.w * pc.h);
 					for (let y = 0; y < pc.h; y++) for (let x = 0; x < pc.w; x++) cm[y * pc.w + x] = lm.mask[(y + pc.y0) * lm.w + x + pc.x0] || 0;
-					state.built.push({ positions: IM.gridMesh({ w: pc.w, h: pc.h, mask: cm }, cell, tcfg.plate, tcfg.plate + tcfg.relief, ox, 0), colorIndex: i, label: `kabartma${i + 1}` });
+					state.built.push({ positions: IM.gridMesh({ w: pc.w, h: pc.h, mask: cm }, cell, tcfg.plate, tcfg.plate + tcfg.relief, ox, 0), colorIndex: i, label: `relief${i + 1}` });
 				}
 				state.dimsMm = [pc.w * cell, pc.h * cell];
 				// Halka ve zincir (sadece önizleme)
@@ -523,10 +523,10 @@ ready(() => {
 				for (let i = 0; i < state.built.length; i++) {
 					const b = state.built[i];
 					const blob = await gzip(stlBlob(b.positions));
-					fd.append('stl_' + i, blob, (b.label || 'parca' + i) + (blob.type === 'application/gzip' ? '.stl.gz' : '.stl'));
+					fd.append('stl_' + i, blob, (b.label || 'part' + i) + (blob.type === 'application/gzip' ? '.stl.gz' : '.stl'));
 				}
 				const shot = await (await fetch(stage.snapshot())).blob();
-				fd.append('preview', shot, 'onizleme.png');
+				fd.append('preview', shot, 'preview.png');
 				const res = await fetch(cfg.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' });
 				const json = await res.json().catch(() => null);
 				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || __('The files could not be uploaded, please try again.', 'personalized-3d-prints'));

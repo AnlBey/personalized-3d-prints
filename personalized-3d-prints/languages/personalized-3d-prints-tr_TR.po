@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Personalized 3D Prints 1.1.0\n"
+"Project-Id-Version: Personalized 3D Prints 1.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/personalized-3d-prints\n"
 "Last-Translator: AnlBey\n"
 "Language-Team: Turkish\n"
@@ -1336,9 +1336,9 @@ msgstr "Renkler"
 
 #: includes/class-desk.php:234
 msgid ""
-"FACE: the parca-* files are combined in place (each color is a separate part; on a multi-head printer each goes to its own head). Print face up, 100% infill.\n"
+"FACE: the part-* files are combined in place (each color is a separate part; on a multi-head printer each goes to its own head). Print face up, 100% infill.\n"
 ""
-msgstr "KADRAN: parca-* dosyalari ayni konumda birlestirilir (her renk ayri parca, U1'de her biri bir kafaya). Yuz yukari basin, dolgu %100.\n"
+msgstr "KADRAN: part-* dosyalari ayni konumda birlestirilir (her renk ayri parca, U1'de her biri bir kafaya). Yuz yukari basin, dolgu %100.\n"
 
 #. translators: 1-3: movement size, 4: shaft hole, 5: face thickness (mm)
 #: includes/class-desk.php:236
@@ -1374,9 +1374,9 @@ msgstr "GOVDE: sirt ustu yatik basin (on yuz yukari), destek gerekmez. Arkadan m
 #: includes/class-desk.php:248
 #, php-format
 msgid ""
-"FACE: the kadran-* parts (diameter %1$s mm, %2$s mm thick + %3$s mm relief) are printed face up and combined in place.\n"
+"FACE: the *-dial* parts (diameter %1$s mm, %2$s mm thick + %3$s mm relief) are printed face up and combined in place.\n"
 ""
-msgstr "KADRAN: kadran-* parcalari (cap %1$s mm, %2$s mm kalin + %3$s mm kabartma) yuz yukari, ayni konumda birlestirilir.\n"
+msgstr "KADRAN: *-dial* parcalari (cap %1$s mm, %2$s mm kalin + %3$s mm kabartma) yuz yukari, ayni konumda birlestirilir.\n"
 
 #. translators: 1: slot depth, 2: clearance (mm)
 #: includes/class-desk.php:250

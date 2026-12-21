@@ -350,7 +350,7 @@ function figureWithBase(bodyMP, clockXY, details, nameText, nameColorIndex, stat
 	const h1 = thick - P.dial_t;
 	const hw = h1 - P.wall;
 	const shaftHole = [circle(cx, cy, P.shaft / 2, 48)];
-	parts.push({ label: 'govde', colorIndex: 0, positions: bodyWithPocket(bodyMP, mechWindow(cx, cy), shaftHole, [circle(cx, cy, pocketR(), 120)], hw, h1, thick) });
+	parts.push({ label: 'body', colorIndex: 0, positions: bodyWithPocket(bodyMP, mechWindow(cx, cy), shaftHole, [circle(cx, cy, pocketR(), 120)], hw, h1, thick) });
 	const keepOut = [circle(cx, cy, pocketR() + 1)];
 	for (const d of details) {
 		const mp = minus(inter(d.mp, bodyMP), keepOut, rect(-1000, -10, 1000, P.slot + 1));
@@ -367,13 +367,13 @@ function figureWithBase(bodyMP, clockXY, details, nameText, nameColorIndex, stat
 	const Y0 = -10 - Bd; // baskı düzeninde taban figürün altında
 	const sx = (foot[0] + foot[2]) / 2;
 	parts.push({
-		label: 'taban',
+		label: 'base',
 		colorIndex: state.baseColorIndex,
 		positions: pocketBox(-W / 2, Y0, W / 2, Y0 + Bd, Hb, [sx - slotL / 2, Y0 + dSlot - slotT / 2, sx + slotL / 2, Y0 + dSlot + slotT / 2], P.slot),
 	});
 	const front = dSlot - slotT / 2 - 3;
 	const name = textRelief(nameText, W - 12, Math.min(11, front - 4), 0, Y0 + front / 2 + 1, Hb, Hb + relief, state.font);
-	if (name) parts.push({ label: 'isim', colorIndex: nameColorIndex, positions: name.positions });
+	if (name) parts.push({ label: 'name', colorIndex: nameColorIndex, positions: name.positions });
 
 	// Kadran: ayrı basılır (baskı düzeninde figürün sağında), gövdenin önündeki cebe oturur.
 	const dR = P.dial / 2;
@@ -384,8 +384,8 @@ function figureWithBase(bodyMP, clockXY, details, nameText, nameColorIndex, stat
 	const dx = bx1 + 10 + dR, dy = cy;
 	const shift = (pos) => { const o = Float32Array.from(pos); for (let i = 0; i < o.length; i += 3) { o[i] += dx; o[i + 1] += dy; } return o; };
 	const dialParts = [
-		{ label: 'kadran', colorIndex: state.dialColors[0], positions: shift(dialBase), local: dialBase },
-		{ label: 'kadran-rakam', colorIndex: state.dialColors[1], positions: shift(marks), local: marks },
+		{ label: 'dial', colorIndex: state.dialColors[0], positions: shift(dialBase), local: dialBase },
+		{ label: 'dial-numbers', colorIndex: state.dialColors[1], positions: shift(marks), local: marks },
 	];
 	parts.push(...dialParts);
 
@@ -396,7 +396,7 @@ function figureWithBase(bodyMP, clockXY, details, nameText, nameColorIndex, stat
 		const m = meshOf(p.local || p.positions, state.mats[p.colorIndex]);
 		if (p.local) {
 			m.position.set(cx, cy + lift, -thick / 2 + h1);
-		} else if (p.label === 'taban' || p.label === 'isim') {
+		} else if (p.label === 'base' || p.label === 'name') {
 			m.rotation.x = -Math.PI / 2;
 			// (x, Y, z) → (x, z, -Y); taban derinliği d = Y - Y0, dünyada z = dSlot - d
 			m.position.z = Y0 + dSlot;
@@ -423,8 +423,8 @@ function buildAnimal(state) {
 	const dark = scaleMP(union(...a.dark()), k);
 	const light = minus(scaleMP(union(...a.light()), k), dark);
 	return figureWithBase(body, [a.clock[0] * k, a.clock[1] * k], [
-		{ label: 'acik-detay', colorIndex: 1, mp: light },
-		{ label: 'koyu-detay', colorIndex: 2, mp: dark },
+		{ label: 'light-detail', colorIndex: 1, mp: light },
+		{ label: 'dark-detail', colorIndex: 2, mp: dark },
 	], state.text, 2, state);
 }
 
@@ -441,7 +441,7 @@ function buildLogo(state) {
 	if (state.text) {
 		const t = textRelief(state.text, W - 16, 9, 0, bottom + 4.5, thick, thick + relief, state.font);
 		if (t) {
-			res.parts.push({ label: 'yazi', colorIndex: 1, positions: t.positions });
+			res.parts.push({ label: 'text', colorIndex: 1, positions: t.positions });
 			const m = meshOf(t.positions, state.mats[1]);
 			m.position.set(0, lift, -thick / 2);
 			res.preview.add(m);
@@ -484,11 +484,11 @@ function buildDial(state) {
 			for (let i = 8; i >= 0; i--) { const a = (a0 + (30 * i) / 8) * RAD; pts.push([rIn * Math.cos(a), rIn * Math.sin(a)]); }
 			wedges.push(poly(pts));
 		}
-		parts.push({ label: `dilim${k + 1}`, colorIndex: k, positions: extrudeMP(wedges.map((w) => w), 0, D.plate) });
+		parts.push({ label: `segment${k + 1}`, colorIndex: k, positions: extrudeMP(wedges.map((w) => w), 0, D.plate) });
 	}
 	const cell = 0.3;
 	const m = dialMask(fw, cell, { numR: 0.6, numSize: 0.2, minutes: true, name: state.text, fam: state.text ? 'P3DPF-' + state.font : '', shaft: C.shaft });
-	parts.push({ label: 'rakamlar', colorIndex: 3, positions: IM.gridMesh(m, cell, D.plate, D.plate + D.raise, -R, -R) });
+	parts.push({ label: 'numbers', colorIndex: 3, positions: IM.gridMesh(m, cell, D.plate, D.plate + D.raise, -R, -R) });
 
 	// Önizleme: yuvarlak kasa (fotoğraflı masa saatiyle aynı), ayak, kadran ve akrep-yelkovan.
 	const grp = new THREE.Group();
@@ -705,7 +705,7 @@ ready(() => {
 					fd.append('stl_' + i, blob, b.label + (blob.type === 'application/gzip' ? '.stl.gz' : '.stl'));
 				}
 				const shot = await (await fetch(stage.snapshot())).blob();
-				fd.append('preview', shot, 'onizleme.png');
+				fd.append('preview', shot, 'preview.png');
 				const res = await fetch(cfg.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' });
 				const json = await res.json().catch(() => null);
 				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || __('The files could not be uploaded, please try again.', 'personalized-3d-prints'));

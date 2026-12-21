@@ -427,7 +427,7 @@ Print on its side (wide face on the bed), no supports needed. Push the straight 
 	}
 
 	/**
-	 * Ön yüz STL'si: gri resimden (yuz.png) yükseklik alanı. Alt yüz düz (z=0), üst yüz resim.
+	 * Ön yüz STL'si: gri resimden (face.png) yükseklik alanı. Alt yüz düz (z=0), üst yüz resim.
 	 * Şeklin dışı ve mil deliği boş bırakılır. Kenarlar dik duvarla kapatılır (kapalı, su geçirmez model).
 	 */
 	public static function face_stl( $c, $shape, $png, $out ) {

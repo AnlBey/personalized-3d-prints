@@ -565,11 +565,11 @@ ready(() => {
 				fd.append('action', 'p3dp_upload');
 				fd.append('type', cfg.type === 'deskphoto' ? 'deskphoto' : 'clock');
 				fd.append('shape', state.shape);
-				fd.append('face', face, 'yuz.png');
-				fd.append('photo', state.photoBlob, 'foto.jpg');
+				fd.append('face', face, 'face.png');
+				fd.append('photo', state.photoBlob, 'photo.jpg');
 				fd.append('photo_name', state.photoName);
 				const shot = await (await fetch(stage.snapshot())).blob();
-				fd.append('preview', shot, 'onizleme.png');
+				fd.append('preview', shot, 'preview.png');
 				const res = await fetch(cfg.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' });
 				const json = await res.json().catch(() => null);
 				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || __('The files could not be uploaded, please try again.', 'personalized-3d-prints'));
