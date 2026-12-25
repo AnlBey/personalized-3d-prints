@@ -171,7 +171,7 @@ Gereksinimler: WordPress 6.0+, PHP 7.4+, WooCommerce. Sunucuda dosya yükleme s�
 
 **Cloudflare / başka proxy arkasındayım.** Cloudflare otomatik tanınır. Başka bir proxy için gerçek ziyaretçi IP'sini `p3dp_client_ip` filtresiyle ver; aksi halde yükleme sınırı proxy'nin IP'sine uygulanır.
 
-**Geliştirici filtreleri:** `p3dp_hourly_limit`, `p3dp_hourly_global_limit`, `p3dp_client_ip`, `p3dp_cloudflare_ranges`, `p3dp_private_root`, `p3dp_gallery_selector`.
+**Geliştirici filtreleri:** `p3dp_hourly_limit`, `p3dp_hourly_global_limit`, `p3dp_client_ip`, `p3dp_cloudflare_ranges`, `p3dp_gallery_selector`.
 
 ## Geliştirme
 

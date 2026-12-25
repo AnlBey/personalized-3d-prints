@@ -521,10 +521,6 @@ msgstr ""
 msgid "inside the uploads folder, in a folder with an unguessable name"
 msgstr ""
 
-#: includes/class-admin.php:311
-msgid "in the folder set by the p3dp_private_root filter"
-msgstr ""
-
 #: includes/class-uploads.php
 msgid "The page has expired. Please refresh it and try again."
 msgstr ""

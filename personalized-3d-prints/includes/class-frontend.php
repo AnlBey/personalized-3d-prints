@@ -101,7 +101,7 @@ class P3DP_Frontend {
 			add_action(
 				'woocommerce_before_single_product_summary',
 				function () {
-					echo self::stage_html(); // phpcs:ignore
+					echo wp_kses_post( self::stage_html() );
 				},
 				20
 			);
@@ -282,7 +282,7 @@ class P3DP_Frontend {
 		}
 		$s = P3DP_Core::settings();
 		$t = $s[ $type ];
-		echo self::tabs( $type ); // phpcs:ignore
+		echo wp_kses_post( self::tabs( $type ) );
 		if ( P3DP_Core::is_photo( $type ) ) {
 			self::render_clock( $s, $type );
 			return;
@@ -456,7 +456,16 @@ class P3DP_Frontend {
 				<div class="p3dp-shapes">
 					<?php foreach ( P3DP_Clock::shapes( $c ) as $k => $name ) : ?>
 						<button type="button" class="p3dp-shape<?php echo 'round' === $k ? ' is-active' : ''; ?>" data-p3dp-shape="<?php echo esc_attr( $k ); ?>" title="<?php echo esc_attr( $name ); ?>">
-							<svg viewBox="0 0 40 40" aria-hidden="true"><?php echo $icons[ $k ]; // phpcs:ignore ?></svg>
+							<svg viewBox="0 0 40 40" aria-hidden="true"><?php
+							echo wp_kses(
+								$icons[ $k ],
+								array(
+									'circle' => array( 'cx' => true, 'cy' => true, 'r' => true ),
+									'path'   => array( 'd' => true ),
+									'rect'   => array( 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true ),
+								)
+							);
+							?></svg>
 							<span><?php echo esc_html( $name ); ?></span>
 						</button>
 					<?php endforeach; ?>

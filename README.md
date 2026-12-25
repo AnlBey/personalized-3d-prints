@@ -173,7 +173,7 @@ Upload the ZIPs directly in **WooCommerce > Personalized 3D Prints > Letter STL 
 
 **I am behind Cloudflare / another proxy.** Cloudflare is detected automatically. For another proxy, pass the real visitor IP with the `p3dp_client_ip` filter; otherwise the upload limit applies to the proxy's IP.
 
-**Developer filters:** `p3dp_hourly_limit`, `p3dp_hourly_global_limit`, `p3dp_client_ip`, `p3dp_cloudflare_ranges`, `p3dp_private_root`, `p3dp_gallery_selector`.
+**Developer filters:** `p3dp_hourly_limit`, `p3dp_hourly_global_limit`, `p3dp_client_ip`, `p3dp_cloudflare_ranges`, `p3dp_gallery_selector`.
 
 ## Development
 

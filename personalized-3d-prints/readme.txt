@@ -86,7 +86,7 @@ In `uploads/personalized-3d-prints/`, in a folder with an unguessable name that 
 
 = Which filters are available? =
 
-`p3dp_hourly_limit`, `p3dp_hourly_global_limit`, `p3dp_client_ip`, `p3dp_cloudflare_ranges`, `p3dp_private_root` and `p3dp_gallery_selector`.
+`p3dp_hourly_limit`, `p3dp_hourly_global_limit`, `p3dp_client_ip`, `p3dp_cloudflare_ranges` and `p3dp_gallery_selector`.
 
 == Screenshots ==
 
@@ -107,6 +107,7 @@ In `uploads/personalized-3d-prints/`, in a folder with an unguessable name that 
 * Customer files are now always kept inside the uploads folder. Files stored elsewhere by earlier versions are moved automatically.
 * Uploads use the WordPress upload handler and are protected with a nonce (cached pages are handled).
 * Memory and time limits are raised only for downloads that generate or scale STL files.
+* Removed the p3dp_private_root filter.
 * Card styles are loaded with wp_enqueue_style.
 * Removed the old [kisiye_ozel_baski] shortcode; use [personalized_3d_prints].
 * Translations now come from translate.wordpress.org instead of the plugin package.

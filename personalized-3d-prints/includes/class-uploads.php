@@ -35,16 +35,10 @@ class P3DP_Uploads {
 	/**
 	 * Korumalı kök klasör: uploads/personalized-3d-prints/ içinde, tahmin edilemeyen adlı bir klasör.
 	 * Nginx .htaccess dosyasını okumadığı için klasör adı da gizlidir ve hiçbir sayfada gösterilmez.
-	 * Yol 'p3dp_private_root' filtresiyle de verilebilir.
 	 */
 	public static function root() {
 		static $root = null;
 		if ( null !== $root ) {
-			return $root;
-		}
-		$forced = (string) apply_filters( 'p3dp_private_root', '' );
-		if ( $forced && ( is_dir( $forced ) || wp_mkdir_p( $forced ) ) ) {
-			$root = trailingslashit( $forced );
 			return $root;
 		}
 		$saved = (string) get_option( 'p3dp_private_root' );
@@ -499,7 +493,7 @@ class P3DP_Uploads {
 	public static function remove_dir( $dir ) {
 		foreach ( (array) glob( trailingslashit( $dir ) . '*' ) as $f ) {
 			if ( is_file( $f ) ) {
-				@unlink( $f ); // phpcs:ignore
+				wp_delete_file( $f );
 			}
 		}
 		@rmdir( $dir ); // phpcs:ignore

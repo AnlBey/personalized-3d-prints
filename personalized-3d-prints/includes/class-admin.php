@@ -313,7 +313,7 @@ class P3DP_Admin {
 				$diag_cf     = isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : '-';
 				?>
 				<p class="description" id="p3dp-ipdiag"><?php esc_html_e( 'IP check (for the upload limit): seen by the server', 'personalized-3d-prints' ); ?> <code><?php echo esc_html( $diag_remote ); ?></code> · CF-Connecting-IP <code><?php echo esc_html( $diag_cf ); ?></code> · <?php esc_html_e( 'used by the plugin', 'personalized-3d-prints' ); ?> <code><?php echo esc_html( P3DP_Uploads::client_ip() ); ?></code></p>
-				<p class="description" id="p3dp-storage"><?php esc_html_e( 'File storage:', 'personalized-3d-prints' ); ?> <?php echo 0 === strpos( P3DP_Uploads::root(), trailingslashit( wp_upload_dir()['basedir'] ) ) ? esc_html__( 'inside the uploads folder, in a folder with an unguessable name', 'personalized-3d-prints' ) : esc_html__( 'in the folder set by the p3dp_private_root filter', 'personalized-3d-prints' ); ?></p>
+				<p class="description" id="p3dp-storage"><?php esc_html_e( 'File storage:', 'personalized-3d-prints' ); ?> <?php esc_html_e( 'inside the uploads folder, in a folder with an unguessable name', 'personalized-3d-prints' ); ?></p>
 
 				<h2><?php esc_html_e( 'Colors and uploads', 'personalized-3d-prints' ); ?></h2>
 				<table class="form-table">
@@ -614,7 +614,7 @@ class P3DP_Admin {
 					set_post_thumbnail( $pid, $att );
 					$done[] = get_the_title( $pid );
 				} else {
-					@unlink( $tmp ); // phpcs:ignore
+					wp_delete_file( $tmp );
 				}
 			}
 		}
@@ -651,8 +651,9 @@ class P3DP_Admin {
 		add_meta_box( 'p3dp-print', __( 'Print info (Personalized 3D Prints)', 'personalized-3d-prints' ), array( __CLASS__, 'render_box' ), $screen, 'normal', 'high' );
 	}
 
+	/** Renk noktası ve adını yazdırır. */
 	private static function swatch( $hex ) {
-		return '<span style="display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #bbb;vertical-align:-2px;background:' . esc_attr( $hex ) . '"></span> ' . esc_html( P3DP_Core::color_name( $hex ) . ' ' . strtoupper( $hex ) );
+		echo '<span style="display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #bbb;vertical-align:-2px;background:' . esc_attr( $hex ) . '"></span> ' . esc_html( P3DP_Core::color_name( $hex ) . ' ' . strtoupper( $hex ) );
 	}
 
 	public static function render_box( $post_or_order ) {
@@ -678,7 +679,9 @@ class P3DP_Admin {
 				echo ' <strong>' . esc_html__( 'Quantity:', 'personalized-3d-prints' ) . ' ' . esc_html( $qty ) . '</strong>';
 			}
 			echo '</p>';
-			echo '<div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin:10px 0">' . P3DP_STL::inline_preview( $spec ) . '<div>'; // phpcs:ignore
+			echo '<div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin:10px 0">';
+			P3DP_STL::inline_preview( $spec );
+			echo '<div>';
 
 			if ( P3DP_Desk::is_desk( $spec['type'] ) ) {
 				$meta = P3DP_Uploads::meta( $spec['upload'] );
@@ -690,7 +693,9 @@ class P3DP_Admin {
 				echo '<p>';
 				$roles = P3DP_Desk::color_roles( $spec['type'] );
 				foreach ( $spec['colors'] as $i => $c ) {
-					echo esc_html( $roles[ $i ] ?? '' ) . ': ' . self::swatch( $c ) . '<br>'; // phpcs:ignore
+					echo esc_html( $roles[ $i ] ?? '' ) . ': ';
+					self::swatch( $c );
+					echo '<br>';
 				}
 				echo '</p></div></div><p>';
 				echo '<a class="button button-primary" href="' . esc_url( P3DP_STL::url( $item_id, 'zip' ) ) . '">' . esc_html__( 'Download all as ZIP', 'personalized-3d-prints' ) . '</a> ';
@@ -710,10 +715,14 @@ class P3DP_Admin {
 				$c    = P3DP_Clock::normalize( $spec['clock'] ?? array() );
 				$meta = P3DP_Uploads::meta( $spec['upload'] );
 				echo '<p style="font-size:18px;margin:0 0 6px"><strong>' . esc_html( $spec['shape_name'] ) . '</strong> · ' . esc_html( P3DP_Cart::num( $spec['dims_mm'][0] ) . ' × ' . P3DP_Cart::num( $spec['dims_mm'][1] ) . ' × ' . P3DP_Cart::num( $spec['dims_mm'][2] ) ) . ' mm</p>';
-				echo '<p>' . esc_html__( 'Case:', 'personalized-3d-prints' ) . ' ' . self::swatch( $spec['case_color'] ) . '<br>' . esc_html__( 'Hands:', 'personalized-3d-prints' ) . ' <strong>' . esc_html( $spec['hand_name'] ) . '</strong></p>'; // phpcs:ignore
+				echo '<p>' . esc_html__( 'Case:', 'personalized-3d-prints' ) . ' ';
+				self::swatch( $spec['case_color'] );
+				echo '<br>' . esc_html__( 'Hands:', 'personalized-3d-prints' ) . ' <strong>' . esc_html( $spec['hand_name'] ) . '</strong></p>';
 				echo '<p><strong>' . esc_html__( 'Face filaments', 'personalized-3d-prints' ) . '</strong> (' . esc_html( sprintf( /* translators: %s: layer height in mm */ __( 'layer %s mm, 100%% infill', 'personalized-3d-prints' ), P3DP_Cart::num( $c['layer'] ) ) ) . '):<br>';
 				foreach ( $c['filaments'] as $i => $f ) {
-					echo esc_html__( 'Head', 'personalized-3d-prints' ) . ' ' . ( (int) $i + 1 ) . ': ' . self::swatch( $f['hex'] ) . ' ' . esc_html( $f['name'] ) . ' · ' . ( $i ? esc_html( sprintf( /* translators: %s: height in mm */ __( 'after %s mm', 'personalized-3d-prints' ), P3DP_Cart::num( $f['from'] ) ) ) : esc_html__( 'start', 'personalized-3d-prints' ) ) . '<br>'; // phpcs:ignore
+					echo esc_html__( 'Head', 'personalized-3d-prints' ) . ' ' . ( (int) $i + 1 ) . ': ';
+					self::swatch( $f['hex'] );
+					echo ' ' . esc_html( $f['name'] ) . ' · ' . ( $i ? esc_html( sprintf( /* translators: %s: height in mm */ __( 'after %s mm', 'personalized-3d-prints' ), P3DP_Cart::num( $f['from'] ) ) ) : esc_html__( 'start', 'personalized-3d-prints' ) ) . '<br>';
 				}
 				echo '</p></div></div><p>';
 				echo '<a class="button button-primary" href="' . esc_url( P3DP_STL::url( $item_id, 'zip' ) ) . '">' . esc_html__( 'Download all as ZIP', 'personalized-3d-prints' ) . '</a> ';
@@ -739,7 +748,13 @@ class P3DP_Admin {
 					$slug = $row['slug'] ?? strtolower( $row['letter'] );
 					$has  = (bool) P3DP_STL::letter_path( $spec['set'], $slug );
 					$all  = $all && $has;
-					echo '<tr><td><strong>' . esc_html( $row['letter'] ) . '</strong></td><td>' . esc_html( $row['count'] * $qty ) . '</td><td>' . ( ! empty( $row['color'] ) ? self::swatch( $row['color'] ) : '-' ) . '</td>'; // phpcs:ignore
+					echo '<tr><td><strong>' . esc_html( $row['letter'] ) . '</strong></td><td>' . esc_html( $row['count'] * $qty ) . '</td><td>';
+					if ( ! empty( $row['color'] ) ) {
+						self::swatch( $row['color'] );
+					} else {
+						echo '-';
+					}
+					echo '</td>';
 					echo '<td>' . esc_html( P3DP_Cart::num( $row['w_mm'] ) ) . ' mm</td><td>' . esc_html( P3DP_Cart::num( $row['h_mm'] ) ) . ' mm</td><td>' . esc_html( P3DP_Cart::num( $row['d_mm'] ) ) . ' mm</td>';
 					echo '<td>' . ( $has ? '<a href="' . esc_url( P3DP_STL::url( $item_id, 'letter:' . $slug ) ) . '">' . esc_html__( 'Scaled STL', 'personalized-3d-prints' ) . '</a>' : '<span style="color:#999">' . esc_html__( 'not uploaded', 'personalized-3d-prints' ) . '</span>' ) . '</td></tr>';
 				}
@@ -760,10 +775,14 @@ class P3DP_Admin {
 				}
 				echo '</p><p>' . esc_html__( 'Colors:', 'personalized-3d-prints' ) . '<br>';
 				foreach ( $spec['colors'] as $i => $c ) {
-					echo ( count( $spec['colors'] ) > 1 ? esc_html__( 'Color', 'personalized-3d-prints' ) . ' ' . ( (int) $i + 1 ) . ': ' : '' ) . self::swatch( $c ) . '<br>'; // phpcs:ignore
+					echo count( $spec['colors'] ) > 1 ? esc_html( __( 'Color', 'personalized-3d-prints' ) . ' ' . ( (int) $i + 1 ) . ': ' ) : '';
+					self::swatch( $c );
+					echo '<br>';
 				}
 				if ( $spec['plate_color'] ) {
-					echo esc_html__( 'Base:', 'personalized-3d-prints' ) . ' ' . self::swatch( $spec['plate_color'] ) . '<br>'; // phpcs:ignore
+					echo esc_html__( 'Base:', 'personalized-3d-prints' ) . ' ';
+					self::swatch( $spec['plate_color'] );
+					echo '<br>';
 				}
 				echo '</p></div></div><p>';
 				if ( ! empty( $meta['logo'] ) ) {

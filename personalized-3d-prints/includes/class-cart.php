@@ -25,7 +25,8 @@ class P3DP_Cart {
 	private static function posted() {
 		$in = array();
 		foreach ( self::FIELDS as $f ) {
-			// phpcs:ignore WordPress.Security.NonceVerification
+			// WooCommerce'in herkese açık sepete ekleme isteğidir; WooCommerce bu istekte nonce kullanmaz. Değerler temizlenir ve build_spec() ile doğrulanır.
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing
 			$in[ $f ] = isset( $_POST[ 'p3dp_' . $f ] ) ? sanitize_text_field( wp_unslash( $_POST[ 'p3dp_' . $f ] ) ) : '';
 		}
 		return $in;

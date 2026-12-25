@@ -9,31 +9,6 @@ class P3DP_STL {
 
 	public static function init() {
 		add_action( 'admin_post_p3dp_file', array( __CLASS__, 'download' ) );
-		add_action( 'admin_init', array( __CLASS__, 'install_bundled_letters' ) );
-	}
-
-	/**
-	 * Eklentiyle gelen tam çözünürlüklü harf STL'lerini korumalı yükleme klasörüne taşır
-	 * (eklenti klasörü herkese açık olabileceği için orada bırakılmaz).
-	 */
-	public static function install_bundled_letters() {
-		$src = P3DP_DIR . 'letters-full/';
-		if ( ! is_dir( $src ) ) {
-			return;
-		}
-		foreach ( glob( $src . '*', GLOB_ONLYDIR ) as $set_dir ) {
-			$set = sanitize_key( basename( $set_dir ) );
-			$dst = self::letters_dir( $set );
-			foreach ( glob( $set_dir . '/*.stl' ) as $f ) {
-				$target = $dst . sanitize_file_name( basename( $f ) );
-				if ( ! file_exists( $target ) ) {
-					copy( $f, $target ); // phpcs:ignore
-				}
-				if ( file_exists( $target ) && filesize( $target ) === filesize( $f ) ) {
-					wp_delete_file( $f );
-				}
-			}
-		}
 	}
 
 	public static function letters_dir( $set ) {
@@ -126,7 +101,7 @@ class P3DP_STL {
 			header( 'Content-Length: ' . filesize( $tmp ) );
 			header( 'X-Content-Type-Options: nosniff' );
 			readfile( $tmp ); // phpcs:ignore
-			@unlink( $tmp ); // phpcs:ignore
+			wp_delete_file( $tmp );
 			exit;
 		}
 
@@ -214,10 +189,10 @@ Hands: %6$s
 		$zip->addFromString( 'print-info.txt', $notes );
 		$zip->close();
 		foreach ( $clean as $f ) {
-			@unlink( $f ); // phpcs:ignore
+			wp_delete_file( $f );
 		}
 		$data = file_get_contents( $tmp ); // phpcs:ignore
-		@unlink( $tmp ); // phpcs:ignore
+		wp_delete_file( $tmp );
 		self::send( $data, sprintf( 'order%d_%s.zip', $order, $item_id ) );
 	}
 
@@ -230,7 +205,7 @@ Hands: %6$s
 		wp_raise_memory_limit( 'p3dp_stl' );
 		remove_filter( 'p3dp_stl_memory_limit', $limit );
 		if ( function_exists( 'set_time_limit' ) ) {
-			set_time_limit( 300 );
+			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- only for STL generation, scaling and ZIP downloads by shop managers.
 		}
 	}
 
@@ -278,7 +253,7 @@ Hands: %6$s
 			$r = P3DP_Clock::case_stl( $c, $spec['shape'], $tmp );
 		}
 		if ( is_wp_error( $r ) ) {
-			@unlink( $tmp ); // phpcs:ignore
+			wp_delete_file( $tmp );
 			wp_die( esc_html( $r->get_error_message() ) );
 		}
 		return $tmp;
@@ -308,10 +283,9 @@ Hands: %6$s
 	/** Yönetimde önizleme resmini satır içi göstermek için. */
 	public static function inline_preview( $spec ) {
 		if ( empty( $spec['upload'] ) ) {
-			return '';
+			return;
 		}
 		$m = P3DP_Uploads::meta( $spec['upload'] );
-		$out = '';
 		foreach ( array( 'preview', 'logo', 'face' ) as $k ) {
 			if ( empty( $m[ $k ] ) ) {
 				continue;
@@ -319,9 +293,8 @@ Hands: %6$s
 			$p = P3DP_Uploads::file_path( $spec['upload'], $m[ $k ] );
 			if ( $p && filesize( $p ) < 3 * 1024 * 1024 ) {
 				$mime = 'logo' === $k && 'jpg' === pathinfo( $p, PATHINFO_EXTENSION ) ? 'image/jpeg' : 'image/png';
-				$out .= '<img src="data:' . $mime . ';base64,' . base64_encode( file_get_contents( $p ) ) . '" style="max-width:220px;max-height:220px;border:1px solid #ddd;border-radius:6px;margin-right:10px;background:#fafafa">'; // phpcs:ignore
+				echo '<img src="' . esc_attr( 'data:' . $mime . ';base64,' . base64_encode( file_get_contents( $p ) ) ) . '" alt="" style="max-width:220px;max-height:220px;border:1px solid #ddd;border-radius:6px;margin-right:10px;background:#fafafa">'; // phpcs:ignore
 			}
 		}
-		return $out;
 	}
 }
