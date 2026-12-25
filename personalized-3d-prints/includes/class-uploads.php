@@ -8,6 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 class P3DP_Uploads {
 
+	const NONCE          = 'p3dp_design_upload';
 	const MAX_PARTS      = 8;
 	const MAX_STL_BYTES  = 20 * 1024 * 1024; // tek parça (açılmış hali)
 	const MAX_TOTAL      = 40 * 1024 * 1024; // bir yüklemedeki bütün parçalar
@@ -18,6 +19,8 @@ class P3DP_Uploads {
 	public static function init() {
 		add_action( 'wp_ajax_p3dp_upload', array( __CLASS__, 'ajax_upload' ) );
 		add_action( 'wp_ajax_nopriv_p3dp_upload', array( __CLASS__, 'ajax_upload' ) );
+		add_action( 'wp_ajax_p3dp_nonce', array( __CLASS__, 'ajax_nonce' ) );
+		add_action( 'wp_ajax_nopriv_p3dp_nonce', array( __CLASS__, 'ajax_nonce' ) );
 		add_action( 'p3dp_cleanup', array( __CLASS__, 'cleanup' ) );
 		add_action(
 			'init',
@@ -30,8 +33,8 @@ class P3DP_Uploads {
 	}
 
 	/**
-	 * Korumalı kök klasör. Nginx gibi sunucularda .htaccess çalışmadığı için dosyalar mümkünse
-	 * site kökünün (ABSPATH) dışında, değilse yükleme klasöründe tahmin edilemeyen adlı bir klasörde tutulur.
+	 * Korumalı kök klasör: uploads/personalized-3d-prints/ içinde, tahmin edilemeyen adlı bir klasör.
+	 * Nginx .htaccess dosyasını okumadığı için klasör adı da gizlidir ve hiçbir sayfada gösterilmez.
 	 * Yol 'p3dp_private_root' filtresiyle de verilebilir.
 	 */
 	public static function root() {
@@ -44,28 +47,51 @@ class P3DP_Uploads {
 			$root = trailingslashit( $forced );
 			return $root;
 		}
-		$saved = get_option( 'p3dp_private_root' );
+		$saved = (string) get_option( 'p3dp_private_root' );
 		if ( $saved && is_dir( $saved ) ) {
+			if ( ! self::in_uploads( $saved ) ) {
+				$saved = self::move_into_uploads( $saved );
+			}
 			$root = trailingslashit( $saved );
 			return $root;
 		}
-		$up      = wp_upload_dir();
-		$outside = trailingslashit( dirname( untrailingslashit( ABSPATH ) ) ) . 'p3dp-private-' . bin2hex( random_bytes( 6 ) );
-		$hidden  = trailingslashit( $up['basedir'] ) . 'p3dp-' . bin2hex( random_bytes( 16 ) );
-		$target  = '';
-		foreach ( array( $outside, $hidden ) as $cand ) {
-			if ( @wp_mkdir_p( $cand ) && wp_is_writable( $cand ) ) { // phpcs:ignore
-				$target = $cand;
-				break;
-			}
-		}
-		if ( ! $target ) {
-			$target = $hidden;
-			wp_mkdir_p( $target );
-		}
+		$target = self::new_root();
+		wp_mkdir_p( $target );
 		update_option( 'p3dp_private_root', $target, false );
 		$root = trailingslashit( $target );
 		return $root;
+	}
+
+	private static function in_uploads( $path ) {
+		$base = trailingslashit( wp_normalize_path( wp_upload_dir()['basedir'] ) );
+		return 0 === strpos( trailingslashit( wp_normalize_path( $path ) ), $base );
+	}
+
+	private static function new_root() {
+		return trailingslashit( wp_upload_dir()['basedir'] ) . 'personalized-3d-prints/private-' . bin2hex( random_bytes( 16 ) );
+	}
+
+	/**
+	 * 1.1.1 ve öncesi dosyaları site kökünün dışında tutabiliyordu: bir kez uploads klasörüne taşınır.
+	 * Taşıma tamamlanamazsa hiçbir dosya silinmez ve eski klasör kullanılmaya devam eder.
+	 */
+	private static function move_into_uploads( $old ) {
+		if ( get_transient( 'p3dp_moving' ) ) {
+			return $old;
+		}
+		set_transient( 'p3dp_moving', 1, 10 * MINUTE_IN_SECONDS );
+		$new = self::new_root();
+		$ok  = wp_mkdir_p( dirname( $new ) ) && @rename( untrailingslashit( $old ), $new ); // phpcs:ignore
+		if ( ! $ok ) {
+			// Farklı disk: önce kopyala. Eski klasör yedek olarak yerinde kalır.
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			$ok = WP_Filesystem() && wp_mkdir_p( $new ) && true === copy_dir( $old, $new );
+		}
+		if ( $ok ) {
+			update_option( 'p3dp_private_root', $new, false );
+		}
+		delete_transient( 'p3dp_moving' );
+		return $ok ? $new : $old;
 	}
 
 	public static function base_dir() {
@@ -169,7 +195,23 @@ class P3DP_Uploads {
 		return $ip;
 	}
 
+	/** Önbellekten gelen ürün sayfalarında eskimiş olabilecek güvenlik anahtarının yenisi. */
+	public static function ajax_nonce() {
+		nocache_headers();
+		wp_send_json_success( array( 'nonce' => wp_create_nonce( self::NONCE ) ) );
+	}
+
+	/** Herkese açık (üyeliksiz müşteriler tasarım yükler): yetki yerine nonce, hız sınırı ve disk kotası uygulanır. */
 	public static function ajax_upload() {
+		if ( ! check_ajax_referer( self::NONCE, 'nonce', false ) ) {
+			wp_send_json_error(
+				array(
+					'code'    => 'p3dp_nonce',
+					'message' => __( 'The page has expired. Please refresh it and try again.', 'personalized-3d-prints' ),
+				),
+				403
+			);
+		}
 		$s = P3DP_Core::settings();
 
 		// Basit kötüye kullanım sınırı: aynı IP'den (IPv6'da aynı /64 ağından) saatte en fazla N yükleme.
@@ -194,7 +236,7 @@ class P3DP_Uploads {
 			}
 		}
 
-		$type = isset( $_POST['type'] ) ? sanitize_key( wp_unslash( $_POST['type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$type = isset( $_POST['type'] ) ? sanitize_key( wp_unslash( $_POST['type'] ) ) : '';
 		if ( ! isset( P3DP_Core::types()[ $type ] ) ) {
 			self::fail( __( 'Invalid request.', 'personalized-3d-prints' ) );
 		}
@@ -208,7 +250,6 @@ class P3DP_Uploads {
 			'parts'   => array(),
 		);
 
-		// phpcs:disable WordPress.Security.NonceVerification
 		$files = $_FILES;
 		// Logo (JPG/PNG)
 		$photo = P3DP_Core::is_photo( $type );
@@ -232,7 +273,7 @@ class P3DP_Uploads {
 				self::fail( sprintf( /* translators: %d: pixels */ __( 'The logo is too small. It must be at least %d pixels.', 'personalized-3d-prints' ), (int) $s['min_pixels'] ) );
 			}
 			$ext = IMAGETYPE_PNG === $info[2] ? 'png' : 'jpg';
-			if ( ! self::move( $f['tmp_name'], $dir . 'logo.' . $ext ) ) {
+			if ( ! self::store_image( $f, $dir . 'logo.' . $ext ) ) {
 				self::remove_dir( $dir );
 				self::fail( __( 'The logo could not be saved.', 'personalized-3d-prints' ), 500 );
 			}
@@ -255,7 +296,7 @@ class P3DP_Uploads {
 				self::remove_dir( $dir );
 				self::fail( __( 'The clock face could not be created. Please refresh the page and try again.', 'personalized-3d-prints' ) );
 			}
-			if ( ! self::move( $f['tmp_name'], $dir . 'face.png' ) ) {
+			if ( ! self::store_image( $f, $dir . 'face.png' ) ) {
 				self::remove_dir( $dir );
 				self::fail( __( 'The file could not be saved.', 'personalized-3d-prints' ), 500 );
 			}
@@ -266,7 +307,7 @@ class P3DP_Uploads {
 				self::fail( __( 'The photo could not be uploaded. It must be JPG or PNG (at most 8 MB).', 'personalized-3d-prints' ) );
 			}
 			$ext = IMAGETYPE_PNG === $info[2] ? 'png' : 'jpg';
-			if ( ! self::move( $f['tmp_name'], $dir . 'photo.' . $ext ) ) {
+			if ( ! self::store_image( $f, $dir . 'photo.' . $ext ) ) {
 				self::remove_dir( $dir );
 				self::fail( __( 'The file could not be saved.', 'personalized-3d-prints' ), 500 );
 			}
@@ -310,12 +351,11 @@ class P3DP_Uploads {
 		if ( ! empty( $files['preview']['tmp_name'] ) && is_string( $files['preview']['tmp_name'] ) && UPLOAD_ERR_OK === $files['preview']['error'] && $files['preview']['size'] < 6 * 1024 * 1024 ) {
 			$info = @getimagesize( $files['preview']['tmp_name'] ); // phpcs:ignore
 			if ( $info && IMAGETYPE_PNG === $info[2] ) {
-				if ( self::move( $files['preview']['tmp_name'], $dir . 'preview.png' ) ) {
+				if ( self::store_image( $files['preview'], $dir . 'preview.png' ) ) {
 					$meta['preview'] = 'preview.png';
 				}
 			}
 		}
-		// phpcs:enable
 
 		if ( $bbox ) {
 			// Gerçek ölçü sunucuda STL'den okunur; fiyat kontrolü buna göre yapılır.
@@ -337,9 +377,53 @@ class P3DP_Uploads {
 		wp_send_json_success( array( 'token' => $token ) );
 	}
 
-	/** Yüklenen geçici dosyayı taşır; sadece gerçekten bu istekle yüklenmiş dosyaları kabul eder. */
-	private static function move( $tmp, $dest ) {
-		return is_string( $tmp ) && is_uploaded_file( $tmp ) && @move_uploaded_file( $tmp, $dest ); // phpcs:ignore
+	/**
+	 * Yüklenen dosyayı WordPress'in yükleyicisiyle (wp_handle_upload) korumalı klasöre kaydeder.
+	 * Dosya adını her zaman sunucu belirler; aynı adlı dosya varsa üzerine yazılır.
+	 *
+	 * @param array  $file  Tek bir $_FILES kaydı.
+	 * @param string $dest  Hedef dosyanın tam yolu.
+	 * @param array  $mimes İzin verilen uzantı => tür listesi.
+	 */
+	public static function store( $file, $dest, $mimes ) {
+		if ( ! is_array( $file ) || ! is_string( $file['tmp_name'] ?? null ) ) {
+			return false;
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		$dir          = untrailingslashit( dirname( $dest ) );
+		$name         = basename( $dest );
+		$file['name'] = $name;
+		$to_private   = function ( $up ) use ( $dir ) {
+			$up['path']   = $dir;
+			$up['url']    = '';
+			$up['subdir'] = '';
+			$up['error']  = false;
+			return $up;
+		};
+		add_filter( 'upload_dir', $to_private, 999 );
+		$r = wp_handle_upload(
+			$file,
+			array(
+				'test_form'                => false,
+				'mimes'                    => $mimes,
+				'unique_filename_callback' => function () use ( $name ) {
+					return $name;
+				},
+			)
+		);
+		remove_filter( 'upload_dir', $to_private, 999 );
+		return empty( $r['error'] ) && is_file( $dest );
+	}
+
+	private static function store_image( $file, $dest ) {
+		return self::store(
+			$file,
+			$dest,
+			array(
+				'png' => 'image/png',
+				'jpg' => 'image/jpeg',
+			)
+		);
 	}
 
 	/** Hız sınırı anahtarı: IPv4 olduğu gibi, IPv6 /64 ağına indirgenir (tek kişinin elinde binlerce adres olabilir). */

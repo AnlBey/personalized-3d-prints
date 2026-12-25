@@ -1,6 +1,7 @@
 // Kişiye Özel Baskı: fotoğraflı duvar saati tasarım ekranı.
 // Kadran "3D boyama" ile basılır: gri ton → yükseklik (sunucudaki tabloyla aynı), yükseklik → filament karışım rengi.
 // Fiyat burada sadece gösterim içindir; sunucu yeniden hesaplar.
+import { sendDesign } from './upload.js';
 import * as THREE from 'three';
 import { Stage } from './stage.js';
 import { ColorPanel } from './colorpanel.js';
@@ -570,8 +571,7 @@ ready(() => {
 				fd.append('photo_name', state.photoName);
 				const shot = await (await fetch(stage.snapshot())).blob();
 				fd.append('preview', shot, 'preview.png');
-				const res = await fetch(cfg.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' });
-				const json = await res.json().catch(() => null);
+				const json = await sendDesign(cfg, fd);
 				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || __('The files could not be uploaded, please try again.', 'personalized-3d-prints'));
 				el.hUpload.value = json.data.token;
 				state.uploadedFor = json.data.token;

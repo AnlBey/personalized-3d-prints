@@ -1,9 +1,9 @@
 # Güvenlik denetimi ve test sonuçları · Security audit and test results
 
-**Sürüm / Version:** 1.0.0 (1.1.0 ile tekrar çalıştırıldı / re-run with 1.1.0: 32/32) · **Tarih / Date:** 20 Aralık 2026
+**Sürüm / Version:** 1.0.0 (1.1.0 ile tekrar çalıştırıldı / re-run with 1.1.0: 34/34) · **Tarih / Date:** 20 Aralık 2026
 **Test ortamı / Test environment:** WordPress 7.2, WooCommerce 11.4.1, PHP 8.3, MariaDB, varsayılan blok tema, blok ödeme sayfası / default block theme, block checkout.
 
-**Sonuç / Result: 32/32 otomatik test + 4 elle yapılan test geçti. / 32/32 automated + 4 manual tests passed.**
+**Sonuç / Result: 34/34 otomatik test + 4 elle yapılan test geçti. / 34/34 automated + 4 manual tests passed.**
 
 Testler [`tests/security-tests.py`](../tests/security-tests.py) ile tekrar çalıştırılabilir. **Sadece yerel bir test sitesine karşı çalıştırın**; sahte yüklemeler, sepetler ve kullanıcı istekleri üretir.
 
@@ -19,7 +19,7 @@ P3DP_BASE=http://localhost:8080 P3DP_ROOT=/özel/klasör/yolu P3DP_TEXT=11 P3DP_
 | Girdi temizleme / Input sanitization | Form alanları `sanitize_text_field`, renkler `#RRGGBB` regex, boyutlar sayıya çevrilip aralık kontrolü, tipler beyaz listeden, dizi olarak gelen parametreler. |
 | Çıktı kaçışı / Output escaping | Sepet, ödeme, sipariş ekranı ve ayarlar sayfasında `esc_html` / `esc_attr` / `esc_url`; JSON yapılandırma `wp_json_encode`. |
 | Dosya yükleme / File uploads | Sadece `getimagesize` ile doğrulanmış JPG/PNG ve yapısı doğrulanmış binary STL; dosya adlarını sunucu verir; `is_uploaded_file` kontrolü; gzip açılmış boyut sınırı; yükleme başına toplam 40 MB. |
-| Depolama / Storage | Mümkünse site kökünün dışında, değilse tahmin edilemeyen adlı klasörde; `.htaccess` + `index.php` koruması; indirme sadece `meta.json`'da kayıtlı dosyaları verir. |
+| Depolama / Storage | Yükleme klasörünün içinde, tahmin edilemeyen adlı klasörde; `.htaccess` + `index.php` koruması; indirme sadece `meta.json`'da kayıtlı dosyaları verir. |
 | Fiyat bütünlüğü / Price integrity | Fiyat her istekte sunucuda yeniden hesaplanır; yüklenen modelin ölçüsü STL'den okunur ve seçilen boyutla karşılaştırılır; tasarımı silinen ürün sepetten çıkar. |
 | Kötüye kullanım / Abuse | IP başına (IPv6'da /64 ağı başına) ve site geneli saatlik yükleme sınırı; bekleyen yüklemeler için disk kotası; 3 günde otomatik temizlik. |
 | SQL | Eklenti doğrudan SQL kullanmıyor; tüm veri WordPress/WooCommerce API'leriyle. / No direct SQL. |
@@ -81,7 +81,7 @@ All 8 product types were designed in a real browser and added to the cart; an or
 ## Bilinen sınırlar / Known limitations
 
 - Üyeliksiz yükleme ucunda nonce yok: sayfa önbellekleme eklentileriyle uyum için bilinçli tercih. Koruma hız sınırı, kota ve sıkı dosya doğrulamasıyla sağlanıyor. / The guest upload endpoint has no nonce (page-cache compatibility); it is protected by rate limits, quota and strict validation.
-- Nginx'te `.htaccess` çalışmaz; bu yüzden dosyalar mümkünse site kökünün dışında tutulur. Yükleme klasöründe tutuluyorsa sunucuda dizin listelemenin kapalı olduğundan emin olun. / On nginx, keep directory listing disabled if files end up inside the uploads folder.
+- Nginx'te `.htaccess` çalışmaz; bu yüzden klasör adı tahmin edilemez ve hiçbir sayfada gösterilmez. Sunucuda dizin listelemenin kapalı olduğundan emin olun. / On nginx, keep directory listing disabled.
 - Başka bir reverse proxy arkasındaysanız gerçek IP'yi `p3dp_client_ip` filtresiyle verin. / Behind a non-Cloudflare proxy, provide the real IP via `p3dp_client_ip`.
 
 Bir güvenlik açığı bulursanız lütfen herkese açık issue yerine GitHub'daki "Report a vulnerability" (Security) sekmesini kullanın. / Please report vulnerabilities privately via GitHub's Security tab.

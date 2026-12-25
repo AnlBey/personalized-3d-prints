@@ -1,0 +1,9 @@
+.p3dp-cards{max-width:1040px;margin:32px auto;padding:0 16px}
+.p3dp-cards h2{margin:0 0 6px}
+.p3dp-cards>p{margin:0 0 18px}
+.p3dp-cards__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.p3dp-card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid #ddd;border-radius:14px;text-decoration:none!important;color:inherit!important;background:#f4f4f4}
+.p3dp-card strong{font-size:22px}
+.p3dp-card em{font-style:normal;font-weight:600}
+.p3dp-card b{margin-top:auto;align-self:flex-start;background:#0d0d0d;color:#fff;padding:9px 18px;font-weight:600}
+.p3dp-card:hover{border-color:#0d0d0d}

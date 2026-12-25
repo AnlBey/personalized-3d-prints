@@ -117,7 +117,7 @@ Create-product buttons, ready-made product images, size and price tiers for ever
 
 ## Security and test results
 
-Because the plugin will be installed on many different stores, it was audited end to end and tested against attack scenarios. **Result: 32/32 automated tests + 4 manual tests passed.** Full report: **[docs/GUVENLIK.md](docs/GUVENLIK.md)**
+Because the plugin will be installed on many different stores, it was audited end to end and tested against attack scenarios. **Result: 34/34 automated tests + 4 manual tests passed.** Full report: **[docs/GUVENLIK.md](docs/GUVENLIK.md)**
 
 | Attack scenario | Result |
 |---|---|
@@ -135,7 +135,7 @@ How it is protected:
 
 - **Prices are calculated on the server.** Prices from the browser are never trusted; the real size of the uploaded model is read from the STL and compared with the selected size.
 - **Strict file validation:** only real JPG/PNG and binary STL; file names are assigned by the server; decompressed gzip size is limited.
-- **Private storage:** files are stored **outside** the web root when possible, otherwise in a folder with an unguessable name; downloads only serve registered files.
+- **Private storage:** files are stored in a protected folder with an unguessable name inside the uploads folder; downloads only serve registered files.
 - **Abuse limits:** hourly limits per IP (per /64 network for IPv6) and site-wide, a disk quota for pending files, abandoned uploads are deleted after 3 days.
 - **Capabilities and nonces:** on every admin action; download links are bound to the order item.
 - **Personal data:** optional retention period for order files.
@@ -161,13 +161,13 @@ Lightweight letter models for the preview ship inside the plugin. To download **
 - [balon-harfler-2-n-z.zip](dist/balon-harfler-2-n-z.zip)
 - [balon-harfler-3-turkce.zip](dist/balon-harfler-3-turkce.zip) (Ç Ğ İ Ö Ş Ü)
 
-Upload the ZIPs directly in **WooCommerce > Personalized 3D Prints > Letter STL files**. The page should show "Installed: 32/32".
+Upload the ZIPs directly in **WooCommerce > Personalized 3D Prints > Letter STL files**. The page should show "Installed: 34/34".
 
 ## FAQ
 
 **How do I set prices?** The settings page has tiers for each product in the form "up to X cm: Y". In-between values fall into the next tier. Letters / Name are priced per letter, spaces are free. Keychain = price of the design + chain fee.
 
-**Which languages are included?** English (the base language) and Turkish. Translations for other languages are welcome: use the `languages/personalized-3d-prints.pot` template, or translate.wordpress.org once the plugin is listed there.
+**Which languages are included?** English is the base language; the Turkish translation is in [`translations/`](translations/) (copy the files to `wp-content/languages/plugins/`). Translations for other languages are welcome: use the `languages/personalized-3d-prints.pot` template, or translate.wordpress.org once the plugin is listed there.
 
 **The 3D preview does not show up in my theme.** Your theme's product image area may use a different class. Give its CSS selector with the `p3dp_gallery_selector` filter.
 

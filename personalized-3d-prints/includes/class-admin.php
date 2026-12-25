@@ -65,7 +65,11 @@ class P3DP_Admin {
 	}
 
 	public static function save_product( $product ) {
-		$t = isset( $_POST['_p3dp_type'] ) ? sanitize_key( wp_unslash( $_POST['_p3dp_type'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$nonce = isset( $_POST['woocommerce_meta_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['woocommerce_meta_nonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'woocommerce_save_data' ) || ! current_user_can( 'edit_products' ) ) {
+			return;
+		}
+		$t = isset( $_POST['_p3dp_type'] ) ? sanitize_key( wp_unslash( $_POST['_p3dp_type'] ) ) : '';
 		$product->update_meta_data( '_p3dp_type', isset( P3DP_Core::types()[ $t ] ) ? $t : '' );
 		$product->delete_meta_data( '_p3dp_enabled' );
 	}
@@ -308,7 +312,7 @@ class P3DP_Admin {
 				$diag_cf     = isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : '-';
 				?>
 				<p class="description" id="p3dp-ipdiag"><?php esc_html_e( 'IP check (for the upload limit): seen by the server', 'personalized-3d-prints' ); ?> <code><?php echo esc_html( $diag_remote ); ?></code> · CF-Connecting-IP <code><?php echo esc_html( $diag_cf ); ?></code> · <?php esc_html_e( 'used by the plugin', 'personalized-3d-prints' ); ?> <code><?php echo esc_html( P3DP_Uploads::client_ip() ); ?></code></p>
-				<p class="description" id="p3dp-storage"><?php esc_html_e( 'File storage:', 'personalized-3d-prints' ); ?> <?php echo 0 === strpos( P3DP_Uploads::root(), trailingslashit( wp_upload_dir()['basedir'] ) ) ? esc_html__( 'inside the uploads folder, in a folder with an unguessable name', 'personalized-3d-prints' ) : esc_html__( 'outside the site root (not reachable from the web)', 'personalized-3d-prints' ); ?></p>
+				<p class="description" id="p3dp-storage"><?php esc_html_e( 'File storage:', 'personalized-3d-prints' ); ?> <?php echo 0 === strpos( P3DP_Uploads::root(), trailingslashit( wp_upload_dir()['basedir'] ) ) ? esc_html__( 'inside the uploads folder, in a folder with an unguessable name', 'personalized-3d-prints' ) : esc_html__( 'in the folder set by the p3dp_private_root filter', 'personalized-3d-prints' ); ?></p>
 
 				<h2><?php esc_html_e( 'Colors and uploads', 'personalized-3d-prints' ); ?></h2>
 				<table class="form-table">
@@ -494,7 +498,23 @@ class P3DP_Admin {
 				$skip[] = $name;
 				continue;
 			}
-			if ( @move_uploaded_file( $tmp, $dir . $slug . '.stl' ) ) { // phpcs:ignore
+			$one = array(
+				'name'     => $slug . '.stl',
+				'type'     => 'model/stl',
+				'tmp_name' => $tmp,
+				'error'    => UPLOAD_ERR_OK,
+				'size'     => filesize( $tmp ),
+			);
+			// WordPress STL türünü tanımaz; içerik yukarıda doğrulandığı için yalnızca bu yüklemede tanıtılır.
+			$as_stl = function ( $r ) {
+				$r['ext']  = 'stl';
+				$r['type'] = 'model/stl';
+				return $r;
+			};
+			add_filter( 'wp_check_filetype_and_ext', $as_stl, 999 );
+			$ok = P3DP_Uploads::store( $one, $dir . $slug . '.stl', array( 'stl' => 'model/stl' ) );
+			remove_filter( 'wp_check_filetype_and_ext', $as_stl, 999 );
+			if ( $ok ) {
 				$done[] = $slug;
 			} else {
 				$skip[] = $name;

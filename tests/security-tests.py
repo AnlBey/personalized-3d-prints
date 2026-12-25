@@ -25,8 +25,9 @@ from PIL import Image
 _b=io.BytesIO(); Image.new('RGB',(400,300),(200,30,30)).save(_b,'PNG'); PNG=_b.getvalue()
 _b=io.BytesIO(); Image.new('RGB',(400,300),(30,30,200)).save(_b,'JPEG'); JPG=_b.getvalue()
 
-def upload(files, typ='logo', ip=None):
-    r=requests.post(AJ,data={'action':'p3dp_upload','type':typ},files=files)
+NONCE=requests.post(AJ,data={'action':'p3dp_nonce'}).json()['data']['nonce']
+def upload(files, typ='logo', ip=None, nonce=None):
+    r=requests.post(AJ,data={'action':'p3dp_upload','type':typ,'nonce':NONCE if nonce is None else nonce},files=files)
     try: return r.status_code, r.json()
     except Exception: return r.status_code, r.text[:200]
 
@@ -143,6 +144,10 @@ rec('Bir kalemin nonce\'u başka kalem için geçmez', r.status_code==403 or 'ex
 r=a.get(B+'/wp-admin/admin.php?page=personalized-3d-prints&p3dp_msg=SAHTE_MESAJ_12345')
 rec('Ayarlar sayfası adres çubuğundaki metni bildirim olarak göstermez', not re.search(r'class="notice[^"]*"><p>[^<]*SAHTE_MESAJ', r.text), str(r.status_code))
 # 19 Dizi parametreleri 500 hatası vermez
-r=requests.post(AJ,data={'action':'p3dp_upload','type':'clock','shape':'round','photo_name[]':'x'})
+r=requests.post(AJ,data={'action':'p3dp_upload','type':'clock','shape':'round','photo_name[]':'x','nonce':NONCE})
 rec('Dizi parametresi sunucu hatası vermez', r.status_code<500, str(r.status_code))
+# 20 Güvenlik anahtarı olmadan / yanlış anahtarla yükleme
+for bad in ['','yanlis']:
+    c,j=upload({'stl_0':('a.stl',stl_box(50,20,4),'model/stl')},typ='text',nonce=bad)
+    rec(f'Geçersiz nonce ile yükleme reddedilir ({bad or "boş"})', c==403, str(j)[:80])
 print('---'); print(sum(1 for r in results if r[1]),'/',len(results),'geçti')

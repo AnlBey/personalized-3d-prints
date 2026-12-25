@@ -1,6 +1,7 @@
 // Kişiye Özel Baskı: masa saatleri (saat öğreten kadran, hayvan dostu, logolu).
 // Renkli parçalar burada, gerçek ölçüsünde (mm) üretilir ve STL olarak yüklenir; sunucu ölçüleri kontrol eder.
 // Fiyat burada sadece gösterim içindir; sunucu yeniden hesaplar.
+import { sendDesign } from './upload.js';
 import * as THREE from 'three';
 import pc from 'polygon-clipping';
 import { Stage } from './stage.js';
@@ -706,8 +707,7 @@ ready(() => {
 				}
 				const shot = await (await fetch(stage.snapshot())).blob();
 				fd.append('preview', shot, 'preview.png');
-				const res = await fetch(cfg.ajaxUrl, { method: 'POST', body: fd, credentials: 'same-origin' });
-				const json = await res.json().catch(() => null);
+				const json = await sendDesign(cfg, fd);
 				if (!json || !json.success) throw new Error((json && json.data && json.data.message) || __('The files could not be uploaded, please try again.', 'personalized-3d-prints'));
 				el.hUpload.value = json.data.token;
 				state.uploadedFor = json.data.token;

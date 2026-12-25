@@ -108,14 +108,14 @@ Sepette ve siparişte tasarımın özeti (yazı, boyut, renk adları ve kodları
 - **İlk kurulumda satış kilidi:** Ayarları bir kez kaydedene kadar tasarım ürünleri satın alınamaz (örnek fiyatlarla yanlışlıkla satış olmasın diye). Yönetici bu sırada deneme yapabilir.
 - **Renk paleti + özel RGB:** Kendi filament renklerini palete yazarsın; müşteri isterse istediği RGB rengini de seçer.
 - **Blok temalar ve klasik temalar:** Blok temalarda (WordPress'in varsayılan teması dahil) ve klasik temalarda ürün görseli yerine 3D sahne açılır.
-- **Tasarım kartları:** `[personalized_3d_prints]` kısa kodu (eski adı `[kisiye_ozel_baski]` de çalışır) (ya da ayarlardan seçilen sayfa) yayındaki tasarım ürünlerini kartlar halinde listeler.
+- **Tasarım kartları:** `[personalized_3d_prints]` kısa kodu (ya da ayarlardan seçilen sayfa) yayındaki tasarım ürünlerini kartlar halinde listeler.
 - **Hazır ürün görselleri:** Tek tıkla görseli olmayan tasarım ürünlerine örnek görsel eklenir.
 - **WooCommerce HPOS** (yeni sipariş tabloları) ve blok ödeme sayfası ile uyumlu.
 - **Mobil uyumlu:** iki parmakla döndürme/yakınlaştırma.
 
 ## Güvenlik ve test sonuçları
 
-Eklenti herkesin mağazasına kurulacağı için baştan sona denetlendi ve saldırı senaryolarıyla test edildi. **Sonuç: 32/32 otomatik test + 4 elle yapılan test geçti.** Ayrıntılı rapor: **[docs/GUVENLIK.md](docs/GUVENLIK.md)**
+Eklenti herkesin mağazasına kurulacağı için baştan sona denetlendi ve saldırı senaryolarıyla test edildi. **Sonuç: 34/34 otomatik test + 4 elle yapılan test geçti.** Ayrıntılı rapor: **[docs/GUVENLIK.md](docs/GUVENLIK.md)**
 
 | Saldırı senaryosu | Sonuç |
 |---|---|
@@ -133,7 +133,7 @@ Nasıl korunuyor:
 
 - **Fiyat sunucuda hesaplanır.** Tarayıcıdan gelen fiyata güvenilmez; yüklenen modelin gerçek ölçüsü STL'den okunur ve seçilen boyutla karşılaştırılır.
 - **Sıkı dosya doğrulaması:** sadece gerçek JPG/PNG ve binary STL; dosya adlarını sunucu verir; gzip açılmış boyutu sınırlı.
-- **Özel depolama:** dosyalar mümkünse site kökünün **dışında**, değilse tahmin edilemeyen adlı klasörde; indirme sadece kayıtlı dosyaları verir.
+- **Özel depolama:** dosyalar yükleme klasörünün içinde, tahmin edilemeyen adlı korumalı bir klasörde; indirme sadece kayıtlı dosyaları verir.
 - **Kötüye kullanım sınırları:** IP başına (IPv6'da /64 ağı başına) ve site geneli saatlik sınır, bekleyen dosyalar için disk kotası, terk edilen yüklemeler 3 günde silinir.
 - **Yetki ve nonce:** her yönetici işleminde; indirme bağlantıları sipariş kalemine bağlı.
 - **Kişisel veri:** sipariş dosyaları için isteğe bağlı saklama süresi.
@@ -159,13 +159,13 @@ Gereksinimler: WordPress 6.0+, PHP 7.4+, WooCommerce. Sunucuda dosya yükleme s�
 - [balon-harfler-2-n-z.zip](dist/balon-harfler-2-n-z.zip)
 - [balon-harfler-3-turkce.zip](dist/balon-harfler-3-turkce.zip) (Ç Ğ İ Ö Ş Ü)
 
-**WooCommerce > Kişiye Özel Baskı > Harf STL dosyaları** bölümünden ZIP'leri doğrudan seçip yükleyebilirsin. Sayfa "Yüklü: 32/32" göstermeli.
+**WooCommerce > Kişiye Özel Baskı > Harf STL dosyaları** bölümünden ZIP'leri doğrudan seçip yükleyebilirsin. Sayfa "Yüklü: 34/34" göstermeli.
 
 ## SSS
 
 **Fiyatları nasıl ayarlarım?** Ayarlar sayfasında her ürün için "X cm'ye kadar Y" şeklinde kademeler var. Ara değerler bir üst kademeye girer. Harf/İsim'de fiyat harf başınadır, boşluklar ücretsizdir. Anahtarlık = tasarımın fiyatı + zincir ücreti.
 
-**Arayüz hangi dillerde?** Ana dil İngilizce, Türkçe çeviri eklentiyle birlikte gelir: site dili Türkçe ise arayüz otomatik Türkçe olur. Başka diller için `languages/personalized-3d-prints.pot` şablonunu kullanabilirsin.
+**Arayüz hangi dillerde?** Ana dil İngilizce, Türkçe çeviri [`translations/`](translations/) klasöründedir: dosyaları `wp-content/languages/plugins/` klasörüne kopyalarsan arayüz Türkçe olur. Başka diller için `languages/personalized-3d-prints.pot` şablonunu kullanabilirsin.
 
 **Temamda 3D önizleme görünmüyor.** Temanın ürün görseli alanı farklı bir sınıf kullanıyor olabilir. `p3dp_gallery_selector` filtresiyle o alanın CSS seçicisini verebilirsin.
 

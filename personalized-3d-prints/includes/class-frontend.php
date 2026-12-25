@@ -19,7 +19,6 @@ class P3DP_Frontend {
 		add_filter( 'woocommerce_product_supports', array( __CLASS__, 'no_ajax_add' ), 20, 3 );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
 		add_shortcode( 'personalized_3d_prints', array( __CLASS__, 'cards' ) );
-		add_shortcode( 'kisiye_ozel_baski', array( __CLASS__, 'cards' ) ); // Older name, kept as an alias.
 		add_filter( 'the_content', array( __CLASS__, 'page_cards' ), 20 );
 	}
 
@@ -39,7 +38,7 @@ class P3DP_Frontend {
 		return self::cards() . $content;
 	}
 
-	/** [personalized_3d_prints] (alias [kisiye_ozel_baski]): cards for the published design products. */
+	/** [personalized_3d_prints]: cards for the published design products. */
 	public static function cards() {
 		$s     = P3DP_Core::settings();
 		$info  = array(
@@ -71,8 +70,8 @@ class P3DP_Frontend {
 		if ( ! $items ) {
 			return '';
 		}
-		return '<style>.p3dp-cards{max-width:1040px;margin:32px auto;padding:0 16px}.p3dp-cards h2{margin:0 0 6px}.p3dp-cards>p{margin:0 0 18px}.p3dp-cards__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.p3dp-card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid #ddd;border-radius:14px;text-decoration:none!important;color:inherit!important;background:#f4f4f4}.p3dp-card strong{font-size:22px}.p3dp-card em{font-style:normal;font-weight:600}.p3dp-card b{margin-top:auto;align-self:flex-start;background:#0d0d0d;color:#fff;padding:9px 18px;font-weight:600}.p3dp-card:hover{border-color:#0d0d0d}</style>'
-			. '<section class="p3dp-cards"><h2>' . esc_html__( 'Design it yourself, see the price instantly', 'personalized-3d-prints' ) . '</h2><p>' . esc_html__( 'Rotate your name, logo or keychain in the 3D preview; choose the size and color and see the price instantly.', 'personalized-3d-prints' ) . '</p><div class="p3dp-cards__grid">' . $items . '</div></section>';
+		wp_enqueue_style( 'p3dp-cards' );
+		return '<section class="p3dp-cards"><h2>' . esc_html__( 'Design it yourself, see the price instantly', 'personalized-3d-prints' ) . '</h2><p>' . esc_html__( 'Rotate your name, logo or keychain in the 3D preview; choose the size and color and see the price instantly.', 'personalized-3d-prints' ) . '</p><div class="p3dp-cards__grid">' . $items . '</div></section>';
 	}
 
 	/** "From X" price text (per letter for letters); fixed prices are shown as is. */
@@ -120,7 +119,18 @@ class P3DP_Frontend {
 		return $html;
 	}
 
+	/** Card styles: loaded in the head where we know the cards will appear, otherwise when they are rendered. */
+	private static function cards_style() {
+		wp_register_style( 'p3dp-cards', P3DP_URL . 'assets/css/cards.css', array(), P3DP_VERSION );
+		$page = (int) ( P3DP_Core::settings()['cards_page'] ?? 0 );
+		$post = is_singular() ? get_queried_object() : null;
+		if ( ( $page && is_page( $page ) ) || ( $post instanceof WP_Post && has_shortcode( $post->post_content, 'personalized_3d_prints' ) ) ) {
+			wp_enqueue_style( 'p3dp-cards' );
+		}
+	}
+
 	public static function enqueue() {
+		self::cards_style();
 		$type = self::current_type();
 		if ( ! $type ) {
 			return;
@@ -128,7 +138,7 @@ class P3DP_Frontend {
 		wp_enqueue_style( 'p3dp', P3DP_URL . 'assets/css/personalized-3d-prints.css', array(), P3DP_VERSION );
 		$js = P3DP_Core::is_photo( $type ) ? 'clock.js' : ( P3DP_Desk::is_desk( $type ) ? 'desk.js' : 'designer.js' );
 		wp_enqueue_script( 'p3dp', P3DP_URL . 'assets/js/' . $js, array( 'wp-i18n' ), P3DP_VERSION, true );
-		wp_set_script_translations( 'p3dp', 'personalized-3d-prints', P3DP_DIR . 'languages' );
+		wp_set_script_translations( 'p3dp', 'personalized-3d-prints' );
 
 		$s   = P3DP_Core::settings();
 		$set = P3DP_Core::letter_set();
@@ -146,6 +156,7 @@ class P3DP_Frontend {
 			'trUpper'     => P3DP_Core::turkish_upper(),
 			'currency'    => html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ),
 			'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+			'nonce'       => wp_create_nonce( P3DP_Uploads::NONCE ),
 			'maxUploadMb' => (float) $s['max_upload_mb'],
 			'minPixels'   => (int) $s['min_pixels'],
 			'palette'     => array_values( $s['palette'] ),

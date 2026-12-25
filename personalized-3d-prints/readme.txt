@@ -5,7 +5,7 @@ Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
 Requires Plugins: woocommerce
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,11 +41,11 @@ The clocks are designed around the common square quartz movement (56×56×16 mm,
 * Color palette with your own filament colors, plus any custom RGB color.
 * Works with block themes (including the default theme) and classic themes, the block checkout and HPOS.
 * The `[personalized_3d_prints]` shortcode (or a page chosen in the settings) lists your design products as cards.
-* Fully translatable. English and Turkish are included.
+* Fully translatable through translate.wordpress.org.
 
 = Security =
 
-Uploads are strictly validated (real JPG/PNG and binary STL only, server-assigned file names, gzip limits), files are stored outside the web root when possible, download links require order-management rights and only serve files registered for that order item, and uploads are rate-limited per IP and site-wide with a disk quota. Abandoned uploads are deleted after 3 days, and order files can be deleted after a retention period you choose. The plugin was tested with 32 automated attack tests; the report and test script are on GitHub.
+Uploads are strictly validated (real JPG/PNG and binary STL only, server-assigned file names, gzip limits), files are stored in a protected folder with an unguessable name inside the uploads folder, uploads carry a security token (nonce), download links require order-management rights and only serve files registered for that order item, and uploads are rate-limited per IP and site-wide with a disk quota. Abandoned uploads are deleted after 3 days, and order files can be deleted after a retention period you choose. The plugin was tested with 34 automated attack tests; the report and test script are on GitHub.
 
 = No external services =
 
@@ -82,7 +82,7 @@ Cloudflare is detected automatically. For other proxies, pass the real visitor I
 
 = Where are the customer files stored? =
 
-Outside the web root when possible, otherwise in a folder with an unguessable name inside the uploads folder. The settings page shows which one is used.
+In `uploads/personalized-3d-prints/`, in a folder with an unguessable name that is protected with .htaccess. On nginx, keep directory listing disabled.
 
 = Which filters are available? =
 
@@ -102,6 +102,14 @@ Outside the web root when possible, otherwise in a folder with an unguessable na
 10. Settings: prices, sizes, dimensions, filaments and colors.
 
 == Changelog ==
+
+= 1.1.2 =
+* Customer files are now always kept inside the uploads folder. Files stored elsewhere by earlier versions are moved automatically.
+* Uploads use the WordPress upload handler and are protected with a nonce (cached pages are handled).
+* Memory and time limits are raised only for downloads that generate or scale STL files.
+* Card styles are loaded with wp_enqueue_style.
+* Removed the old [kisiye_ozel_baski] shortcode; use [personalized_3d_prints].
+* Translations now come from translate.wordpress.org instead of the plugin package.
 
 = 1.1.1 =
 * Fixed: STL parts of logos, keychains and desk clocks, and the photo, face and preview images, were still saved with Turkish file names. They now have English names (part-0-color1.stl, part-0-body.stl, face.png, preview.png).

@@ -103,21 +103,21 @@ class P3DP_STL {
 		$order = $item->get_order_id();
 		$size  = str_replace( ',', '_', P3DP_Cart::num( $spec['size_cm'] ) );
 
-		@set_time_limit( 300 ); // phpcs:ignore
-		@ini_set( 'memory_limit', '512M' ); // phpcs:ignore
-
 		// Tasarım klasöründeki bir dosya (logo, parça STL, önizleme)
 		if ( 0 === strpos( $what, 'design:' ) ) {
 			$p = P3DP_Uploads::file_path( $spec['upload'], substr( $what, 7 ) );
 			if ( ! $p ) {
 				wp_die( esc_html__( 'File not found.', 'personalized-3d-prints' ), '', array( 'response' => 404 ) );
 			}
-			self::send( file_get_contents( $p ), sprintf( 'order%d_%s', $order, basename( $p ) ) ); // phpcs:ignore
+			self::headers( sprintf( 'order%d_%s', $order, basename( $p ) ), filesize( $p ) );
+			readfile( $p ); // phpcs:ignore
+			exit;
 		}
 
 		// Saatler: ön yüz, kasa ya da ayak STL'si (sipariş anındaki ayarlarla üretilir)
 		$parts = self::clock_parts( $spec );
 		if ( 0 === strpos( $what, 'clock:' ) && isset( $parts[ substr( $what, 6 ) ] ) ) {
+			self::heavy_task();
 			$part = substr( $what, 6 );
 			$tmp  = self::clock_part( $spec, $part );
 			nocache_headers();
@@ -138,6 +138,7 @@ class P3DP_STL {
 			if ( ! $p ) {
 				wp_die( esc_html__( 'The STL file for this letter has not been uploaded.', 'personalized-3d-prints' ), '', array( 'response' => 404 ) );
 			}
+			self::heavy_task();
 			$data = self::scale_binary( file_get_contents( $p ), $spec['scale_pct'] / 100 ); // phpcs:ignore
 			if ( null === $data ) {
 				wp_die( esc_html__( 'The STL file is not in binary format.', 'personalized-3d-prints' ) );
@@ -149,6 +150,7 @@ class P3DP_STL {
 		if ( ! class_exists( 'ZipArchive' ) ) {
 			wp_die( esc_html__( 'The server has no ZIP support; download the files one by one.', 'personalized-3d-prints' ) );
 		}
+		self::heavy_task();
 		$tmp = wp_tempnam( 'p3dp' );
 		$zip = new ZipArchive();
 		$zip->open( $tmp, ZipArchive::OVERWRITE );
@@ -219,6 +221,19 @@ Hands: %6$s
 		self::send( $data, sprintf( 'order%d_%s.zip', $order, $item_id ) );
 	}
 
+	/** Yalnızca STL üreten/ölçekleyen ve ZIP hazırlayan indirmelerde: bellek ve süre sınırını bu istek için yükseltir. */
+	private static function heavy_task() {
+		$limit = function () {
+			return '512M';
+		};
+		add_filter( 'p3dp_stl_memory_limit', $limit );
+		wp_raise_memory_limit( 'p3dp_stl' );
+		remove_filter( 'p3dp_stl_memory_limit', $limit );
+		if ( function_exists( 'set_time_limit' ) ) {
+			set_time_limit( 300 );
+		}
+	}
+
 	/** Sunucuda üretilen saat parçaları: anahtar => dosya adı. */
 	public static function clock_parts( $spec ) {
 		$p = array();
@@ -269,7 +284,7 @@ Hands: %6$s
 		return $tmp;
 	}
 
-	private static function send( $data, $name ) {
+	private static function headers( $name, $length ) {
 		$types = array(
 			'stl' => 'model/stl',
 			'zip' => 'application/zip',
@@ -280,8 +295,12 @@ Hands: %6$s
 		nocache_headers();
 		header( 'Content-Type: ' . ( $types[ $ext ] ?? 'application/octet-stream' ) );
 		header( 'Content-Disposition: attachment; filename="' . $name . '"' );
-		header( 'Content-Length: ' . strlen( $data ) );
+		header( 'Content-Length: ' . $length );
 		header( 'X-Content-Type-Options: nosniff' );
+	}
+
+	private static function send( $data, $name ) {
+		self::headers( $name, strlen( $data ) );
 		echo $data; // phpcs:ignore
 		exit;
 	}
