@@ -39,8 +39,9 @@ class P3DP_Admin {
 
 	/** Ayarlar hiç kaydedilmediyse yöneticiye hatırlatma. */
 	public static function setup_notice() {
+		// Yalnızca ilgili ekranlarda: eklentiler, ürün listesi ve ürün düzenleme.
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( P3DP_Core::is_configured() || ! current_user_can( 'manage_woocommerce' ) || ( $screen && false !== strpos( (string) $screen->id, 'personalized-3d-prints' ) ) ) {
+		if ( ! $screen || ! in_array( $screen->id, array( 'plugins', 'edit-product', 'product' ), true ) || P3DP_Core::is_configured() || ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
 		}
 		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Personalized 3D Prints:', 'personalized-3d-prints' ) . '</strong> ' . esc_html__( 'Design products cannot be purchased until you set and save your prices.', 'personalized-3d-prints' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=personalized-3d-prints' ) ) . '">' . esc_html__( 'Go to settings', 'personalized-3d-prints' ) . '</a></p></div>';
